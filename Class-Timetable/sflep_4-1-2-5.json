@@ -1,0 +1,123 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/1-2-5.html",
+  "sections": [
+    {
+      "name": "Questions",
+      "questions": [
+        {
+          "number": 1,
+          "section": "Questions",
+          "type": "indexed_choice",
+          "question": null,
+          "options": {
+            "1": "fact",
+            "2": "opinion"
+          },
+          "answer": "fact",
+          "answers": [
+            "fact"
+          ],
+          "answer_indices": [
+            1
+          ],
+          "answer_text": "fact",
+          "multiple": true,
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P1_G.mp3"
+        },
+        {
+          "number": 2,
+          "section": "Questions",
+          "type": "indexed_choice",
+          "question": null,
+          "options": {
+            "1": "fact",
+            "2": "opinion"
+          },
+          "answer": "opinion",
+          "answers": [
+            "opinion"
+          ],
+          "answer_indices": [
+            2
+          ],
+          "answer_text": "opinion",
+          "multiple": true,
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P1_G.mp3"
+        },
+        {
+          "number": 3,
+          "section": "Questions",
+          "type": "multi_select",
+          "question": null,
+          "options": {
+            "1": "fact",
+            "2": "opinion"
+          },
+          "answer": [
+            "fact",
+            "opinion"
+          ],
+          "answers": [
+            "fact",
+            "opinion"
+          ],
+          "answer_indices": [
+            1,
+            2
+          ],
+          "answer_text": "fact, opinion",
+          "multiple": true,
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P1_G.mp3"
+        },
+        {
+          "number": 4,
+          "section": "Questions",
+          "type": "indexed_choice",
+          "question": null,
+          "options": {
+            "1": "fact",
+            "2": "opinion"
+          },
+          "answer": "fact",
+          "answers": [
+            "fact"
+          ],
+          "answer_indices": [
+            1
+          ],
+          "answer_text": "fact",
+          "multiple": true,
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P1_G.mp3"
+        },
+        {
+          "number": 5,
+          "section": "Questions",
+          "type": "multi_select",
+          "question": null,
+          "options": {
+            "1": "fact",
+            "2": "opinion"
+          },
+          "answer": [
+            "fact",
+            "opinion"
+          ],
+          "answers": [
+            "fact",
+            "opinion"
+          ],
+          "answer_indices": [
+            1,
+            2
+          ],
+          "answer_text": "fact, opinion",
+          "multiple": true,
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P1_G.mp3"
+        }
+      ],
+      "fill_options": [],
+      "direction": "Listen to Segment 2, which includes five excerpts from the lecture. Check [✓] whether each excerpt includes a fact, an opinion, or both."
+    }
+  ],
+  "question_count": 5
+}

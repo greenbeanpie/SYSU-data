@@ -1,0 +1,65 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/3/2-1-5.html",
+  "sections": [
+    {
+      "name": "Questions",
+      "questions": [
+        {
+          "number": 1,
+          "section": "Questions",
+          "type": "true_false",
+          "question": "Chinese billionaire Jack Ma was awarded a degree at Peking University.",
+          "options": {
+            "T": "True",
+            "F": "False"
+          },
+          "answer": "F",
+          "answer_text": "False",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/3/U3_P2_C.mp3"
+        },
+        {
+          "number": 2,
+          "section": "Questions",
+          "type": "true_false",
+          "question": "Jack Ma said that earning money was much harder than giving donations.",
+          "options": {
+            "T": "True",
+            "F": "False"
+          },
+          "answer": "F",
+          "answer_text": "False",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/3/U3_P2_C.mp3"
+        },
+        {
+          "number": 3,
+          "section": "Questions",
+          "type": "true_false",
+          "question": "The middle class in China did not exist 20 years ago.",
+          "options": {
+            "T": "True",
+            "F": "False"
+          },
+          "answer": "T",
+          "answer_text": "True",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/3/U3_P2_C.mp3"
+        },
+        {
+          "number": 4,
+          "section": "Questions",
+          "type": "true_false",
+          "question": "Chinese philanthropy will take on unique characteristics in its development.",
+          "options": {
+            "T": "True",
+            "F": "False"
+          },
+          "answer": "T",
+          "answer_text": "True",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/3/U3_P2_C.mp3"
+        }
+      ],
+      "fill_options": [],
+      "direction": "Read the statements. Then listen to Segment 2. Choose T for true and F for false."
+    }
+  ],
+  "question_count": 4
+}

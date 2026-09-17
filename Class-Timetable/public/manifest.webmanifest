@@ -1,0 +1,15 @@
+{
+  "name": "课程台 · 动态日历",
+  "short_name": "课程台",
+  "lang": "zh-CN",
+  "start_url": "/#/week",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#0a84ff",
+  "description": "支持离线编辑和云端同步的个人课程日历。",
+  "icons": [
+    { "src": "/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

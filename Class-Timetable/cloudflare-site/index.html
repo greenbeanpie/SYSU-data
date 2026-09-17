@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="课程台周视图课程表原型">
+  <title>课程台 · 周视图</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f7;
+      --surface-warm: #fbfbfd;
+      --fg: #1d1d1f;
+      --fg-2: #424245;
+      --muted: #6e6e73;
+      --meta: #86868b;
+      --border: #d2d2d7;
+      --border-soft: #e8e8ed;
+      --accent: #0071e3;
+      --accent-on: #ffffff;
+      --accent-hover: #0077ed;
+      --accent-active: #0066cc;
+      --success: #16a34a;
+      --warn: #eab308;
+      --danger: #dc2626;
+      --font-display: "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-body: "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+      --text-xs: 12px;
+      --text-sm: 14px;
+      --text-base: 17px;
+      --text-lg: 21px;
+      --text-xl: 28px;
+      --text-2xl: 40px;
+      --text-3xl: 56px;
+      --text-4xl: 80px;
+      --leading-body: 1.47;
+      --leading-tight: 1.05;
+      --tracking-display: -0.015em;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-12: 48px;
+      --section-y-desktop: 100px;
+      --section-y-tablet: 64px;
+      --section-y-phone: 40px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 980px;
+      --elev-flat: none;
+      --elev-ring: 0 0 0 1px var(--border);
+      --elev-raised: 0 12px 32px rgb(0 0 0 / 8%);
+      --focus-ring: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 65%);
+      --motion-fast: 150ms;
+      --motion-base: 220ms;
+      --ease-standard: cubic-bezier(0.28, 0, 0.22, 1);
+      --container-max: 1180px;
+      --container-gutter-desktop: 32px;
+      --container-gutter-tablet: 24px;
+      --container-gutter-phone: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: rgb(0 0 0);
+        --surface: rgb(28 28 30);
+        --surface-warm: rgb(22 22 24);
+        --fg: rgb(245 245 247);
+        --fg-2: rgb(210 210 215);
+        --muted: rgb(174 174 178);
+        --meta: rgb(142 142 147);
+        --border: rgb(58 58 60);
+        --border-soft: rgb(44 44 46);
+        --accent: rgb(41 151 255);
+        --accent-hover: rgb(82 169 255);
+        --accent-active: rgb(10 132 255);
+        --accent-on: rgb(0 0 0);
+        --success: rgb(48 209 88);
+        --warn: rgb(255 214 10);
+        --danger: rgb(255 69 58);
+        --elev-raised: 0 12px 32px rgb(0 0 0 / 35%);
+      }
+    }
+    @layer od-layout {
+      :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+      .od-stack { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+      .od-row { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+      .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+      .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+      .od-fill { flex: 1 1 0; min-width: 0; }
+      .od-fixed { flex: none; }
+      .od-grid { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+      .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+      :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+      .od-tile { display: grid; grid-template-rows: auto 1fr; }
+      :where(.od-tile) > :where(*) { display: block; }
+      .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+      .od-media-cover { object-fit: cover; }
+      .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+      .od-clamp-2 { -webkit-line-clamp: 2; }
+      .od-clamp-3 { -webkit-line-clamp: 3; }
+      .od-lines-2 { min-height: calc(2 * 1.4em); }
+      .od-nowrap { white-space: nowrap; }
+      .od-keep { word-break: keep-all; overflow-wrap: anywhere; }
+      .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+      .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+      .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+      .od-rail::-webkit-scrollbar { display: none; }
+      :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+      :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+      .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+      .od-touch { min-width: 44px; min-height: 44px; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: var(--text-base); line-height: var(--leading-body); letter-spacing: -0.022em; -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button, a, select, input { -webkit-tap-highlight-color: transparent; }
+    button, select, input[type="date"] { min-height: 44px; }
+    button { border: 0; cursor: pointer; }
+    a { color: var(--accent-active); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { font-family: var(--font-display); color: var(--fg); }
+    h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: var(--tracking-display); font-weight: 600; }
+    h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; letter-spacing: var(--tracking-display); font-weight: 600; }
+    h3 { font-size: var(--text-lg); line-height: 1.2; font-weight: 600; }
+    .container { width: min(100% - 2 * var(--container-gutter-desktop), var(--container-max)); margin-inline: auto; }
+    .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in oklab, var(--bg), transparent 12%); border-bottom: 1px solid var(--border-soft); backdrop-filter: blur(20px); }
+    .nav-inner { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
+    .brand { color: var(--fg); font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; }
+    .nav-links { display: flex; align-items: center; gap: var(--space-6); font-size: var(--text-sm); }
+    .nav-links a { color: var(--fg-2); }
+    .nav-links a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    main { overflow: clip; }
+    .hero { padding-block: clamp(52px, 8vw, 100px) 48px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr); gap: 64px; align-items: end; }
+    .eyebrow { color: var(--accent); font-size: var(--text-xs); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .lead { max-width: 58ch; margin-top: var(--space-5); color: var(--fg-2); font-size: var(--text-lg); line-height: 1.42; }
+    .hero-copy { display: grid; gap: var(--space-3); }
+    .hero-note { padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-warm); }
+    .hero-note strong, .hero-note span { display: block; }
+    .hero-note strong { font-size: var(--text-xl); letter-spacing: -.02em; }
+    .hero-note span { margin-top: var(--space-2); color: var(--muted); font-size: var(--text-sm); }
+    .toolbar-section { padding-block: 0 32px; }
+    .toolbar { display: grid; grid-template-columns: auto auto minmax(180px, 1fr) minmax(180px, 1.3fr); gap: var(--space-3); align-items: center; padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-warm); box-shadow: var(--elev-ring); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 8px 16px; border-radius: var(--radius-sm); background: transparent; color: var(--fg); border: 1px solid var(--border); transition: background-color var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard), transform var(--motion-fast) var(--ease-standard); }
+    .btn:hover { background: var(--surface); border-color: var(--meta); text-decoration: none; }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-quiet { border-color: transparent; }
+    .select, .search { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); }
+    .search::placeholder { color: var(--muted); }
+    .section-heading { display: flex; justify-content: space-between; gap: var(--space-4); align-items: end; margin-bottom: var(--space-5); }
+    .section-heading p { color: var(--muted); font-size: var(--text-sm); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-bottom: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--border); overflow: hidden; }
+    .stat-card { padding: 16px 20px; border: 0; background: var(--surface); }
+    .stat-card .value { display: block; color: var(--fg); font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; }
+    .stat-card .label { display: block; margin-top: 8px; color: var(--muted); font-size: var(--text-sm); }
+    .calendar-wrap { padding-bottom: var(--section-y-desktop); }
+    .week-grid { --slot-height: 10px; --break-height: 72px; display: grid; grid-template-columns: 64px repeat(7, minmax(0, 1fr)); grid-template-rows: 78px var(--calendar-height); gap: 1px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--border); overflow: hidden; }
+    .calendar-corner, .calendar-day-head { min-height: 78px; padding: 14px 12px; background: var(--surface); }
+    .calendar-corner { display: flex; grid-column: 1; grid-row: 1; align-items: end; color: var(--muted); font-size: var(--text-xs); }
+    .calendar-day-head { grid-row: 1; min-width: 0; }
+    .calendar-day-head.is-today { background: color-mix(in oklab, var(--accent), var(--surface) 92%); }
+    .calendar-day-head .weekday, .calendar-day-head .date { display: block; }
+    .calendar-day-head .weekday { color: var(--muted); font-size: var(--text-sm); }
+    .calendar-day-head .date { margin-top: 3px; font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1; }
+    .calendar-day-head button { display: block; width: 100%; padding: 0; text-align: left; color: inherit; background: transparent; }
+    .calendar-day-head button:hover .date { color: var(--accent); }
+    .time-rail { position: relative; display: block; grid-column: 1; grid-row: 2; min-height: 0; background: var(--bg); color: var(--muted); font-size: 10px; }
+    .time-label { position: absolute; inset-inline: 0; padding-right: 8px; transform: translateY(-50%); text-align: right; line-height: 1; }
+    .time-break-label { position: absolute; inset-inline: 0; display: flex; align-items: center; justify-content: end; padding-inline: 6px; color: var(--muted); font-family: var(--font-body); font-size: 10px; line-height: 1.2; text-align: right; }
+    .day-column { display: block; grid-row: 2; min-width: 0; background: var(--bg); }
+    .day-column.is-today { background: color-mix(in oklab, var(--accent), var(--bg) 94%); }
+    .calendar-track { height: var(--calendar-height); min-height: 0; position: relative; background: var(--bg); }
+    .calendar-course-layer { grid-column: 1; grid-row: 1 / -1; display: block; min-height: var(--calendar-height); padding: 0; gap: 0; position: absolute; inset: 0; z-index: 2; }
+    .calendar-course-layer .state { grid-column: 1; grid-row: 1 / -1; align-self: start; margin: 16px 8px; padding: 18px 8px; }
+    .calendar-break { position: absolute; inset-inline: 0; display: flex; align-items: center; justify-content: center; min-width: 0; padding-inline: 4px; background: var(--surface); color: var(--muted); font-size: 10px; line-height: 1.2; text-align: center; }
+    .calendar-break span { display: block; }
+    .course-card { display: grid; gap: 8px; width: 100%; padding: 14px; border: 1px solid var(--border); border-left: 3px solid var(--course-accent, var(--accent)); border-radius: var(--radius-md); background: var(--surface-warm); color: var(--fg); text-align: left; transition: transform var(--motion-fast) var(--ease-standard), box-shadow var(--motion-fast) var(--ease-standard), border-color var(--motion-fast) var(--ease-standard); }
+    .calendar-track .course-card { position: absolute; top: var(--course-top); left: var(--course-left); width: var(--course-width); height: var(--course-height); min-height: 0; margin: 4px 0; padding: 6px 9px; gap: 2px; overflow: hidden; }
+    .calendar-track .course-card .course-time { font-size: 11px; line-height: 1.1; }
+    .calendar-track .course-card .course-name { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 14px; line-height: 1.15; }
+    .calendar-track .course-card .course-meta { max-height: 1.2em; overflow: hidden; font-size: 11px; line-height: 1.2; }
+    .calendar-track .course-card .badge { max-width: 100%; overflow: hidden; padding: 3px 6px; font-size: 10px; line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+    .course-card:hover { box-shadow: var(--elev-raised); border-color: var(--meta); }
+    .course-card .course-time, .course-card .course-meta { color: var(--muted); font-size: var(--text-xs); }
+    .course-card .course-name { color: var(--fg); font-weight: 600; line-height: 1.3; }
+    .course-card .course-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 4px 8px; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--accent), transparent 88%); color: var(--accent-active); font-size: var(--text-xs); font-weight: 600; }
+    .badge::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; content: ""; }
+    .mobile-schedule { display: none; }
+    .state { padding: 40px 20px; border: 1px dashed var(--border); border-radius: var(--radius-md); color: var(--muted); text-align: center; }
+    dialog { width: min(520px, calc(100% - 32px)); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); color: var(--fg); box-shadow: 0 24px 80px rgb(0 0 0 / 28%); }
+    dialog::backdrop { background: rgb(0 0 0 / 52%); backdrop-filter: blur(4px); }
+    .dialog-inner { display: grid; gap: var(--space-5); padding: var(--space-6); }
+    .dialog-head { display: flex; align-items: start; justify-content: space-between; gap: var(--space-4); }
+    .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--surface); color: var(--fg); }
+    .icon-btn:hover { background: var(--border-soft); }
+    .detail-list { display: grid; gap: 0; border-top: 1px solid var(--border); }
+    .detail-row { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: var(--space-4); padding-block: 12px; border-bottom: 1px solid var(--border-soft); }
+    .detail-row dt { color: var(--muted); font-size: var(--text-sm); }
+    .detail-row dd { margin: 0; color: var(--fg); }
+    .form { display: grid; gap: var(--space-4); }
+    .form label { display: grid; gap: 8px; color: var(--fg-2); font-size: var(--text-sm); font-weight: 600; }
+    .form input, .form select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); }
+    .form-error { min-height: 24px; color: var(--danger); font-size: var(--text-sm); }
+    .dialog-actions { display: flex; justify-content: end; gap: var(--space-3); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .footer { padding-block: 24px 40px; color: var(--muted); font-size: var(--text-sm); }
+    @media (max-width: 1023px) {
+      .container { width: min(100% - 2 * var(--container-gutter-tablet), var(--container-max)); }
+      .hero-grid { gap: 40px; }
+      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .week-grid { grid-template-columns: 64px repeat(4, minmax(0, 1fr)); }
+      .week-grid > [data-calendar-day="4"], .week-grid > [data-calendar-day="5"], .week-grid > [data-calendar-day="6"] { display: none; }
+    }
+    @media (max-width: 639px) {
+      .container { width: min(100% - 2 * var(--container-gutter-phone), var(--container-max)); }
+      .nav-inner { min-height: 56px; }
+      .nav-links { gap: 12px; }
+      .nav-links a:not([aria-current="page"]) { display: none; }
+      .hero { padding-block: 48px 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      h1 { font-size: clamp(40px, 13vw, 60px); }
+      .lead { font-size: 19px; }
+      .toolbar { grid-template-columns: 1fr 1fr; padding: 8px; }
+      .toolbar > :nth-child(3), .toolbar > :nth-child(4) { grid-column: span 2; }
+      .stats { gap: 8px; }
+      .stat-card { padding: 14px 12px; }
+      .stat-card .value { font-size: 25px; }
+      .week-grid { display: none; }
+      .mobile-schedule { display: grid; gap: 16px; }
+      .mobile-day-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+      .mobile-day-head p { color: var(--muted); font-size: var(--text-sm); }
+      .mobile-day-head h3 { font-size: 24px; }
+      .mobile-list { display: grid; gap: 10px; }
+      .mobile-list .course-card { padding: 16px; }
+      .calendar-wrap { padding-bottom: 48px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+      .dialog-actions { flex-direction: column-reverse; }
+      .dialog-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner container">
+      <a class="brand" href="./index.html" aria-label="课程台首页">课程台</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#schedule" aria-current="page">周视图</a>
+        <a href="./table-view.html">表格视图</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">2026 · 春季学期</p>
+          <h1>本周安排，<br>一眼看清。</h1>
+          <p class="lead">把课程、时间与地点放在同一个稳定的阅读节奏里。桌面端看完整一周，手机端聚焦今天。</p>
+        </div>
+        <aside class="hero-note" aria-label="本周概览">
+          <strong id="heroCount">0 节课程</strong>
+          <span id="heroRange">正在加载本周日期</span>
+          <span>浅色与深色配色跟随系统</span>
+        </aside>
+      </div>
+    </section>
+    <section class="toolbar-section" id="schedule">
+      <div class="container">
+        <div class="toolbar" aria-label="课程表工具栏">
+          <button class="btn btn-quiet od-touch" id="prevWeek" type="button" aria-label="上一周">← 上周</button>
+          <button class="btn btn-primary od-touch" id="todayBtn" type="button">回到今天</button>
+          <label class="sr-only" for="datePicker">选择日期</label>
+          <input class="select" id="datePicker" type="date" aria-label="选择日期">
+          <label class="sr-only" for="courseSearch">搜索课程</label>
+          <input class="search" id="courseSearch" type="search" placeholder="搜索课程、老师或地点">
+          <label class="sr-only" for="categoryFilter">课程类别</label>
+          <select class="select" id="categoryFilter" aria-label="课程类别">
+            <option value="all">全部类别</option>
+            <option value="必修">必修</option>
+            <option value="选修">选修</option>
+            <option value="实践">实践</option>
+          </select>
+          <button class="btn btn-quiet od-touch" id="nextWeek" type="button" aria-label="下一周">下周 →</button>
+          <button class="btn od-touch" id="addCourse" type="button">＋ 新增课程</button>
+        </div>
+        <p id="feedback" class="sr-only" aria-live="polite"></p>
+      </div>
+    </section>
+    <section class="calendar-wrap">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Weekly rhythm</p>
+            <h2 id="weekTitle">本周课程</h2>
+          </div>
+          <p id="resultSummary">共 0 节课程</p>
+        </div>
+        <div class="stats" aria-label="课程统计">
+          <div class="stat-card od-stat"><span class="value" id="statCount">0</span><span class="label">本周课程</span></div>
+          <div class="stat-card od-stat"><span class="value" id="statHours">0h</span><span class="label">预计学习时长</span></div>
+          <div class="stat-card od-stat"><span class="value" id="statDays">0</span><span class="label">有课天数</span></div>
+        </div>
+        <div class="week-grid" id="weekGrid" aria-label="周课程表"></div>
+        <div class="mobile-schedule" id="mobileSchedule">
+          <div class="mobile-day-head">
+            <div><p id="mobileDate">星期一</p><h3 id="mobileTitle">今日课程</h3></div>
+            <button class="btn" id="mobilePrevDay" type="button">前一天</button>
+          </div>
+          <div class="mobile-list" id="mobileList"></div>
+          <button class="btn" id="mobileNextDay" type="button">后一天</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer container">课程台原型 · 数据仅保存在当前页面</footer>
+
+  <dialog id="detailDialog" aria-labelledby="detailTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head"><div><p class="eyebrow">Course detail</p><h2 id="detailTitle">课程详情</h2></div><button class="icon-btn" type="button" data-close="detailDialog" aria-label="关闭详情">×</button></div>
+      <dl class="detail-list" id="detailList"></dl>
+      <div class="dialog-actions"><button class="btn" type="button" data-close="detailDialog">关闭</button></div>
+    </div>
+  </dialog>
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head"><div><p class="eyebrow">Add course</p><h2 id="addTitle">新增课程</h2></div><button class="icon-btn" type="button" data-close="addDialog" aria-label="关闭新增课程">×</button></div>
+      <form class="form" id="addForm">
+        <label>课程名称<input name="name" required maxlength="24" placeholder="例如：设计史"></label>
+        <label>星期<select name="day" required><option value="0">星期一</option><option value="1">星期二</option><option value="2">星期三</option><option value="3">星期四</option><option value="4">星期五</option><option value="5">星期六</option><option value="6">星期日</option></select></label>
+        <label>时间<input name="time" required placeholder="09:00–10:30"></label>
+        <label>教师与地点<input name="meta" required placeholder="教师 · 地点"></label>
+        <label>类别<select name="category"><option>必修</option><option>选修</option><option>实践</option></select></label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="dialog-actions"><button class="btn" type="button" data-close="addDialog">取消</button><button class="btn btn-primary" type="submit">保存课程</button></div>
+      </form>
+    </div>
+  </dialog>
+  <script>
+    const courses = [
+      { id: 1, day: 0, name: "高等数学", time: "08:30–10:00", teacher: "林老师", location: "A203", category: "必修", status: "进行中", accent: "var(--accent)" },
+      { id: 2, day: 0, name: "英语写作", time: "14:00–15:30", teacher: "周老师", location: "B108", category: "必修", status: "正常", accent: "var(--success)" },
+      { id: 3, day: 1, name: "交互设计基础", time: "10:20–11:50", teacher: "陈老师", location: "设计楼 302", category: "选修", status: "正常", accent: "var(--accent)" },
+      { id: 4, day: 1, name: "中国近现代史", time: "15:40–17:10", teacher: "何老师", location: "C116", category: "必修", status: "正常", accent: "var(--warn)" },
+      { id: 5, day: 2, name: "数据结构", time: "08:30–10:00", teacher: "沈老师", location: "实验楼 204", category: "必修", status: "正常", accent: "var(--danger)" },
+      { id: 6, day: 3, name: "摄影实践", time: "13:30–16:00", teacher: "许老师", location: "艺术中心", category: "实践", status: "需带相机", accent: "var(--success)" },
+      { id: 7, day: 4, name: "产品研究方法", time: "09:50–11:20", teacher: "顾老师", location: "B205", category: "选修", status: "正常", accent: "var(--accent)" },
+      { id: 8, day: 4, name: "体育 · 羽毛球", time: "16:00–17:30", teacher: "王老师", location: "体育馆 1 号场", category: "实践", status: "自带球拍", accent: "var(--warn)" },
+      { id: 9, day: 2, name: "文学导论", time: "14:00–15:30", teacher: "赵老师", location: "D102", category: "选修", status: "正常", accent: "var(--accent)" },
+      { id: 10, day: 3, name: "计算机网络", time: "08:30–10:00", teacher: "罗老师", location: "实验楼 108", category: "必修", status: "带耳机", accent: "var(--danger)" },
+      { id: 11, day: 5, name: "学术演讲", time: "10:20–11:50", teacher: "梁老师", location: "报告厅 2", category: "选修", status: "正常", accent: "var(--success)" },
+      { id: 12, day: 6, name: "心理学导论", time: "09:00–10:30", teacher: "苏老师", location: "线上课堂", category: "选修", status: "线上", accent: "var(--accent)" },
+      { id: 13, day: 6, name: "志愿服务实践", time: "14:00–16:00", teacher: "吴老师", location: "青年活动中心", category: "实践", status: "集合", accent: "var(--warn)" },
+      { id: 14, day: 0, name: "人工智能导论", time: "18:30–20:00", teacher: "邓老师", location: "线上课堂", category: "选修", status: "需预习", accent: "var(--accent)" },
+      { id: 15, day: 3, name: "数据可视化工作坊", time: "10:20–11:50", teacher: "陆老师", location: "创新楼 401", category: "实践", status: "带电脑", accent: "var(--success)" },
+      { id: 16, day: 4, name: "学术诚信与规范", time: "19:00–20:30", teacher: "郑老师", location: "报告厅 1", category: "必修", status: "正常", accent: "var(--warn)" }
+    ];
+    const dayNames = ["星期一","星期二","星期三","星期四","星期五","星期六","星期日"];
+    let weekOffset = 0;
+    let selectedDay = 0;
+    let nextId = 20;
+    const $ = (id) => document.getElementById(id);
+    const startOfWeek = (offset = 0) => {
+      const d = new Date(2026, 8, 7);
+      d.setDate(d.getDate() + offset * 7);
+      return d;
+    };
+    const formatDate = (d) => `${d.getMonth() + 1}月${d.getDate()}日`;
+    const formatInputDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const scheduleStart = 8 * 60;
+    const scheduleEnd = 21 * 60;
+    const restPeriods = [
+      { start: 12 * 60, end: 13 * 60, label: "午休" },
+      { start: 17 * 60 + 30, end: 18 * 60 + 30, label: "晚饭" }
+    ];
+    const calendarStepMinutes = 15;
+    const minuteHeight = 1.2;
+    const breakHeight = 72;
+    const restMinutes = restPeriods.reduce((total, period) => total + period.end - period.start, 0);
+    const calendarHeight = (scheduleEnd - scheduleStart - restMinutes) * minuteHeight + restPeriods.length * breakHeight;
+    const timeToOffset = (minute) => {
+      const bounded = Math.max(scheduleStart, Math.min(scheduleEnd, minute));
+      let cursor = scheduleStart;
+      let offset = 0;
+      for (const period of restPeriods) {
+        if (bounded < period.start) return offset + (bounded - cursor) * minuteHeight;
+        offset += (period.start - cursor) * minuteHeight;
+        if (bounded <= period.end) return offset + ((bounded - period.start) / (period.end - period.start)) * breakHeight;
+        offset += breakHeight;
+        cursor = period.end;
+      }
+      return offset + (bounded - cursor) * minuteHeight;
+    };
+    const parseTimeRange = (time) => time.replace(/\s/g, "").split(/[–—-]/).map(value => {
+      const [hours, minutes] = value.split(":").map(Number);
+      return hours * 60 + minutes;
+    });
+    const clockLabel = (minute) => `${String(Math.floor(minute / 60)).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+    const isRestMinute = (minute) => restPeriods.some(period => minute > period.start && minute < period.end);
+    const timelineLabels = Array.from({ length: Math.floor((scheduleEnd - scheduleStart) / calendarStepMinutes) + 1 }, (_, index) => scheduleStart + index * calendarStepMinutes)
+      .filter(minute => !isRestMinute(minute))
+      .map(minute => `<span class="time-label" style="top:${timeToOffset(minute)}px">${clockLabel(minute)}</span>`).join("");
+    const restSlots = restPeriods.map(period => `<div class="calendar-break" style="top:${timeToOffset(period.start)}px;height:${breakHeight}px"><span>${period.label}</span></div>`).join("");
+    const placeCalendarCourses = (dayCourses) => {
+      const placed = [];
+      dayCourses.slice().sort((a, b) => parseTimeRange(a.time)[0] - parseTimeRange(b.time)[0]).forEach(course => {
+        const [start, end] = parseTimeRange(course.time);
+        let lane = 0;
+        while (placed.some(item => item.lane === lane && item.start < end && start < item.end)) lane += 1;
+        placed.push({ course, start, end, lane });
+      });
+      const laneCount = Math.max(1, ...placed.map(item => item.lane + 1));
+      return placed.map(item => ({ ...item, laneCount }));
+    };
+    const durationHours = (time) => {
+      const [start, end] = parseTimeRange(time);
+      return (end - start) / 60;
+    };
+    const visibleCourses = () => {
+      const q = $("courseSearch").value.trim().toLowerCase();
+      const category = $("categoryFilter").value;
+      return courses.filter(c => (category === "all" || c.category === category) && [c.name,c.teacher,c.location,c.status].some(v => v.toLowerCase().includes(q)));
+    };
+    const card = (course) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "course-card";
+      button.style.setProperty("--course-accent", course.accent || "var(--accent)");
+      button.innerHTML = `<span class="course-time">${course.time}</span><span class="course-name">${course.name}</span><span class="course-meta"><span>${course.teacher}</span><span>${course.location}</span></span><span class="badge">${course.category} · ${course.status}</span>`;
+      button.addEventListener("click", () => openDetail(course));
+      return button;
+    };
+    const openDetail = (course) => {
+      $("detailTitle").textContent = course.name;
+      $("detailList").innerHTML = [["时间",course.time],["教师",course.teacher],["地点",course.location],["类别",course.category],["状态",course.status]].map(([k,v]) => `<div class="detail-row"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+      $("detailDialog").showModal();
+    };
+    const render = () => {
+      const start = startOfWeek(weekOffset);
+      const list = visibleCourses();
+      const todayIndex = 0;
+      $("weekTitle").textContent = `${formatDate(start)} – ${formatDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6))}`;
+      $("heroRange").textContent = `${formatDate(start)} – ${formatDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6))}`;
+      $("heroCount").textContent = `${list.length} 节课程`;
+      $("resultSummary").textContent = list.length ? `已显示 ${list.length} 节课程` : "没有匹配的课程";
+      $("statCount").textContent = list.length;
+      $("statHours").textContent = `${list.reduce((total, course) => total + durationHours(course.time), 0).toFixed(1).replace(".0", "")}h`;
+      $("statDays").textContent = new Set(list.map(c => c.day)).size;
+      $("datePicker").value = formatInputDate(new Date(start.getFullYear(), start.getMonth(), start.getDate() + selectedDay));
+      $("weekGrid").style.setProperty("--calendar-height", `${calendarHeight}px`);
+      $("weekGrid").innerHTML = `<div class="calendar-corner">时间</div><div class="time-rail">${timelineLabels}</div>${dayNames.map((name, day) => {
+        const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + day);
+        return `<div class="calendar-day-head ${day === todayIndex && weekOffset === 0 ? "is-today" : ""}" data-calendar-day="${day}"><button type="button" data-day="${day}" aria-label="查看${name}课程"><span class="weekday">${name}</span><span class="date">${date.getDate()}</span></button></div>`;
+      }).join("")}${dayNames.map((_, day) => `<article class="day-column ${day === todayIndex && weekOffset === 0 ? "is-today" : ""}" data-calendar-day="${day}" style="grid-column:${day + 2}"><div class="calendar-track">${restSlots}<div class="day-list" data-day-list="${day}"></div></div></article>`).join("")}`;
+      dayNames.forEach((_, day) => {
+        const target = document.querySelector(`[data-day-list="${day}"]`);
+        const dayCourses = list.filter(c => c.day === day);
+        target.className = dayCourses.length ? "day-list calendar-course-layer" : "day-list calendar-course-layer is-empty";
+        if (!dayCourses.length) target.innerHTML = '<div class="state">暂无课程</div>';
+        else placeCalendarCourses(dayCourses).forEach(({ course, start, end, lane, laneCount }) => {
+          const courseCard = card(course);
+          const top = timeToOffset(start);
+          const height = Math.max(16, timeToOffset(end) - top - 8);
+          courseCard.style.setProperty("--course-top", `${top}px`);
+          courseCard.style.setProperty("--course-height", `${height}px`);
+          courseCard.style.setProperty("--course-left", `calc(${lane * 100 / laneCount}% + 4px)`);
+          courseCard.style.setProperty("--course-width", `calc(${100 / laneCount}% - 8px)`);
+          target.appendChild(courseCard);
+        });
+      });
+      document.querySelectorAll("[data-day]").forEach(btn => btn.addEventListener("click", () => { selectedDay = Number(btn.dataset.day); renderMobile(); }));
+      renderMobile();
+      $("feedback").textContent = `课程表已更新，共 ${list.length} 节课程`;
+    };
+    const renderMobile = () => {
+      const list = visibleCourses().filter(c => c.day === selectedDay);
+      const start = startOfWeek(weekOffset);
+      const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + selectedDay);
+      $("mobileDate").textContent = `${dayNames[selectedDay]} · ${formatDate(date)}`;
+      $("mobileTitle").textContent = list.length ? `${list.length} 节课程` : "今天没有课程";
+      $("mobileList").innerHTML = "";
+      if (!list.length) $("mobileList").innerHTML = '<div class="state">今天没有匹配课程<br><small>可以切换日期或清除筛选条件</small></div>';
+      else list.forEach(c => $("mobileList").appendChild(card(c)));
+    };
+    $("prevWeek").addEventListener("click", () => { weekOffset--; render(); });
+    $("nextWeek").addEventListener("click", () => { weekOffset++; render(); });
+    $("todayBtn").addEventListener("click", () => { weekOffset = 0; selectedDay = 0; $("courseSearch").value = ""; $("categoryFilter").value = "all"; render(); });
+    $("courseSearch").addEventListener("input", render);
+    $("categoryFilter").addEventListener("change", render);
+    $("datePicker").addEventListener("change", e => { const picked = new Date(e.target.value + "T00:00:00"); const base = startOfWeek(weekOffset); const diff = Math.round((picked - base) / 86400000); if (diff >= 0 && diff <= 6) { selectedDay = diff; renderMobile(); } });
+    $("mobilePrevDay").addEventListener("click", () => { selectedDay = (selectedDay + 6) % 7; renderMobile(); });
+    $("mobileNextDay").addEventListener("click", () => { selectedDay = (selectedDay + 1) % 7; renderMobile(); });
+    $("addCourse").addEventListener("click", () => { $("formError").textContent = ""; $("addDialog").showModal(); });
+    $("addForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const data = new FormData(e.currentTarget);
+      const name = String(data.get("name")).trim();
+      const meta = String(data.get("meta")).split("·").map(s => s.trim());
+      if (!name || meta.length < 2 || !String(data.get("time")).includes("–")) { $("formError").textContent = "请填写课程名称、时间，并用“·”分隔教师与地点。"; return; }
+      courses.push({ id: nextId++, day: Number(data.get("day")), name, time: String(data.get("time")).trim(), teacher: meta[0], location: meta.slice(1).join(" · "), category: String(data.get("category")), status: "待确认", accent: "var(--accent)" });
+      e.currentTarget.reset(); $("addDialog").close(); render();
+    });
+    document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", () => $(btn.dataset.close).close()));
+    window.addEventListener("click", e => { if (e.target.matches("dialog")) e.target.close(); });
+    render();
+  </script>
+</body>
+</html>

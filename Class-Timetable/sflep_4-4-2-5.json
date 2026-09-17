@@ -1,0 +1,128 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/4-2-5.html",
+  "sections": [
+    {
+      "name": "Questions",
+      "questions": [
+        {
+          "number": 1,
+          "section": "Questions",
+          "type": "example",
+          "question": "sprmrkts sell 11 cm pies → apple pie sales fall to 4th/5th",
+          "options": [],
+          "answer": null,
+          "answer_text": null,
+          "example": true
+        },
+        {
+          "number": 2,
+          "section": "Questions",
+          "type": "fill_blank",
+          "question": "society will advance _____ _____ = imprtnt tool",
+          "options": [
+            "big data",
+            "(mchn) identifies",
+            "jobs",
+            "do things that you could"
+          ],
+          "answer": "big data",
+          "answers": [
+            "big data"
+          ],
+          "answer_text": "big data",
+          "select_answers": [
+            "←"
+          ],
+          "select_indices": [
+            1
+          ],
+          "selection_text": "←",
+          "complete_answer": "society will advance ← big data = imprtnt tool"
+        },
+        {
+          "number": 3,
+          "section": "Questions",
+          "type": "fill_blank",
+          "question": "big data (BD) _____ _____ not do before",
+          "options": [
+            "big data",
+            "(mchn) identifies",
+            "jobs",
+            "do things that you could"
+          ],
+          "answer": "do things that you could",
+          "answers": [
+            "do things that you could"
+          ],
+          "answer_text": "do things that you could",
+          "select_answers": [
+            "→"
+          ],
+          "select_indices": [
+            2
+          ],
+          "selection_text": "→",
+          "complete_answer": "big data (BD) → do things that you could not do before"
+        },
+        {
+          "number": 4,
+          "section": "Questions",
+          "type": "fill_blank",
+          "question": "give data to mchn _____ _____ signs of cancer",
+          "options": [
+            "big data",
+            "(mchn) identifies",
+            "jobs",
+            "do things that you could"
+          ],
+          "answer": "(mchn) identifies",
+          "answers": [
+            "(mchn) identifies"
+          ],
+          "answer_text": "(mchn) identifies",
+          "select_answers": [
+            "→"
+          ],
+          "select_indices": [
+            2
+          ],
+          "selection_text": "→",
+          "complete_answer": "give data to mchn → (mchn) identifies signs of cancer"
+        },
+        {
+          "number": 5,
+          "section": "Questions",
+          "type": "fill_blank",
+          "question": "tech _____ _____ over time after temp period of dislocation",
+          "options": [
+            "big data",
+            "(mchn) identifies",
+            "jobs",
+            "do things that you could"
+          ],
+          "answer": "jobs",
+          "answers": [
+            "jobs"
+          ],
+          "answer_text": "jobs",
+          "select_answers": [
+            "→"
+          ],
+          "select_indices": [
+            2
+          ],
+          "selection_text": "→",
+          "complete_answer": "tech → jobs over time after temp period of dislocation"
+        }
+      ],
+      "fill_options": [
+        "big data",
+        "(mchn) identifies",
+        "jobs",
+        "do things that you could"
+      ],
+      "direction": "Watch Segment 4, which includes excerpts from the edited TED Talk. Complete the notes by filling in the missing words and drawing an arrow from the cause to the effect."
+    }
+  ],
+  "question_count": 5
+}

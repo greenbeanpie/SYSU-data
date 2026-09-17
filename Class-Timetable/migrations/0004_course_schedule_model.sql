@@ -1,0 +1,4 @@
+ALTER TABLE calendars ADD COLUMN first_week_date TEXT NOT NULL DEFAULT '2026-09-07';
+ALTER TABLE calendars ADD COLUMN periods_json TEXT NOT NULL DEFAULT '[{"period":1,"startTime":"08:00","endTime":"08:45"},{"period":2,"startTime":"08:55","endTime":"09:40"},{"period":3,"startTime":"10:00","endTime":"10:45"},{"period":4,"startTime":"10:55","endTime":"11:40"},{"period":5,"startTime":"14:00","endTime":"14:45"},{"period":6,"startTime":"14:55","endTime":"15:40"},{"period":7,"startTime":"16:00","endTime":"16:45"},{"period":8,"startTime":"16:55","endTime":"17:40"},{"period":9,"startTime":"18:30","endTime":"19:15"},{"period":10,"startTime":"19:25","endTime":"20:10"},{"period":11,"startTime":"20:20","endTime":"21:05"},{"period":12,"startTime":"21:15","endTime":"22:00"}]';
+
+ALTER TABLE events ADD COLUMN schedule_json TEXT NOT NULL DEFAULT '[]';

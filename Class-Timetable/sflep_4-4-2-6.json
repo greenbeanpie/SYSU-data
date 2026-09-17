@@ -1,0 +1,126 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/4-2-6.html",
+  "sections": [
+    {
+      "name": "Questions",
+      "questions": [
+        {
+          "question": "Now, you probably all have heard the term “big data.” In fact, you’re probably sick of hearing the term “big data.”",
+          "options": {
+            "A": "not feeling well due to illness",
+            "B": "feeling tired after experiencing too much of something",
+            "C": "feeling sad or upset"
+          },
+          "answer": "B",
+          "answer_text": "feeling tired after experiencing too much of something",
+          "type": "phrase_choice",
+          "phrases": [
+            "sick of"
+          ],
+          "complete_question": "Now, you probably all have heard the term “big data.” In fact, you’re probably sick of hearing the term “big data.”",
+          "source_index": "1",
+          "number": 1,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        },
+        {
+          "question": "Big data is important, and big data is new, and when you think about it, the only way this planet is going to deal with its global challenges — to feed people, supply them with medical care, supply them with energy, electricity, and to make sure they’re not burnt to a crisp because of global warming — is because of the effective use of data.",
+          "options": {
+            "A": "destroyed with heat",
+            "B": "heated with a fire",
+            "C": "left in the sun"
+          },
+          "answer": "A",
+          "answer_text": "destroyed with heat",
+          "type": "phrase_choice",
+          "phrases": [
+            "burnt to a crisp"
+          ],
+          "complete_question": "Big data is important, and big data is new, and when you think about it, the only way this planet is going to deal with its global challenges — to feed people, supply them with medical care, supply them with energy, electricity, and to make sure they’re not burnt to a crisp because of global warming — is because of the effective use of data.",
+          "source_index": "2",
+          "number": 2,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        },
+        {
+          "question": "And what we can do is we can reuse this information for uses that we never even imagined when we first collected the data. In this respect , the data has gone from a stock to a flow, from something that is stationary and static to something that is fluid and dynamic.",
+          "options": {
+            "A": "concerning a new situation",
+            "B": "regarding a specific point",
+            "C": "relating to a previous idea"
+          },
+          "answer": "B",
+          "answer_text": "regarding a specific point",
+          "type": "phrase_choice",
+          "phrases": [
+            "In this respect"
+          ],
+          "complete_question": "And what we can do is we can reuse this information for uses that we never even imagined when we first collected the data. In this respect , the data has gone from a stock to a flow, from something that is stationary and static to something that is fluid and dynamic.",
+          "source_index": "3",
+          "number": 3,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        },
+        {
+          "question": "Through a machine-learning algorithm, the machine was able to identify the 12 telltale signs that best predict that this biopsy of the breast cancer cells are indeed cancerous.",
+          "options": {
+            "A": "signs that are hard to distinguish",
+            "B": "signs that clearly indicate something",
+            "C": "signs that only experts recognize"
+          },
+          "answer": "B",
+          "answer_text": "signs that clearly indicate something",
+          "type": "phrase_choice",
+          "phrases": [
+            "telltale signs"
+          ],
+          "complete_question": "Through a machine-learning algorithm, the machine was able to identify the 12 telltale signs that best predict that this biopsy of the breast cancer cells are indeed cancerous.",
+          "source_index": "4",
+          "number": 4,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        },
+        {
+          "question": "Big data and algorithms are going to challenge white-collar, professional knowledge work in the 21st century in the same way that factory automation and the assembly line challenged blue-collar labor in the 20th century.",
+          "options": {
+            "A": "a group of people who share responsibility for the development of an idea",
+            "B": "a location in an office or other workplace where people discuss production",
+            "C": "a series of workers or machines in a factory that put together a product"
+          },
+          "answer": "C",
+          "answer_text": "a series of workers or machines in a factory that put together a product",
+          "type": "phrase_choice",
+          "phrases": [
+            "assembly line"
+          ],
+          "complete_question": "Big data and algorithms are going to challenge white-collar, professional knowledge work in the 21st century in the same way that factory automation and the assembly line challenged blue-collar labor in the 20th century.",
+          "source_index": "5",
+          "number": 5,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        },
+        {
+          "question": "Now, we like to think that technology creates jobs over a period of time after a short, temporary period of dislocation, and that is true for the frame of reference with which we all live, the Industrial Revolution, because that’s precisely what happened.",
+          "options": {
+            "A": "an idea or set of values that people understand and use as the basis for judging something",
+            "B": "a period of time that many people know about during which historical events took place",
+            "C": "the way that media sources refer to specific events or situations over and over again"
+          },
+          "answer": "A",
+          "answer_text": "an idea or set of values that people understand and use as the basis for judging something",
+          "type": "phrase_choice",
+          "phrases": [
+            "frame of reference"
+          ],
+          "complete_question": "Now, we like to think that technology creates jobs over a period of time after a short, temporary period of dislocation, and that is true for the frame of reference with which we all live, the Industrial Revolution, because that’s precisely what happened.",
+          "source_index": "6",
+          "number": 6,
+          "section": "Questions",
+          "video": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P4_I.mp4"
+        }
+      ],
+      "direction": "Watch the excerpts from the TED Talk. Fill in the blanks with the phrases you hear and choose their meaning."
+    }
+  ],
+  "question_count": 6
+}

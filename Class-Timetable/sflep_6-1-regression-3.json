@@ -1,0 +1,290 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/6-1.html",
+  "sections": [
+    {
+      "name": "Vocabulary",
+      "questions": [
+        {
+          "number": 1,
+          "section": "Vocabulary",
+          "question": "You should be _____ yourself for your behavior.",
+          "options": {
+            "A": "shame of",
+            "B": "shy of",
+            "C": "ashamed of",
+            "D": "shameless of"
+          },
+          "answer": "C",
+          "answer_text": "ashamed of"
+        },
+        {
+          "number": 2,
+          "section": "Vocabulary",
+          "question": "Still some people in the world are not _______, and their food budgets are limited.",
+          "options": {
+            "A": "destitute",
+            "B": "affluent",
+            "C": "bankrupt",
+            "D": "scarce"
+          },
+          "answer": "B",
+          "answer_text": "affluent"
+        },
+        {
+          "number": 3,
+          "section": "Vocabulary",
+          "question": "Immigration is a _________ issue in many countries.",
+          "options": {
+            "A": "controversial",
+            "B": "negotiable",
+            "C": "non-existing",
+            "D": "past"
+          },
+          "answer": "A",
+          "answer_text": "controversial"
+        },
+        {
+          "number": 4,
+          "section": "Vocabulary",
+          "question": "The government should be _________ to all the people of the country.",
+          "options": {
+            "A": "capable",
+            "B": "able",
+            "C": "willing",
+            "D": "accountable"
+          },
+          "answer": "D",
+          "answer_text": "accountable"
+        },
+        {
+          "number": 5,
+          "section": "Vocabulary",
+          "question": "I cannot _______ more of what we are doing but something has to be changed.",
+          "options": {
+            "A": "discover",
+            "B": "disclose",
+            "C": "disclaim",
+            "D": "discard"
+          },
+          "answer": "B",
+          "answer_text": "disclose"
+        },
+        {
+          "number": 6,
+          "section": "Vocabulary",
+          "question": "Early ______ of the disease is vital.",
+          "options": {
+            "A": "detect",
+            "B": "detection",
+            "C": "detective",
+            "D": "detected"
+          },
+          "answer": "B",
+          "answer_text": "detection"
+        },
+        {
+          "number": 7,
+          "section": "Vocabulary",
+          "question": "Children are most ________ to abuse within their own home.",
+          "options": {
+            "A": "prevented",
+            "B": "protected",
+            "C": "vulnerable",
+            "D": "resistant"
+          },
+          "answer": "C",
+          "answer_text": "vulnerable"
+        },
+        {
+          "number": 8,
+          "section": "Vocabulary",
+          "question": "To gain trust from the people, the company has to make its accounts and operations as ________ as possible.",
+          "options": {
+            "A": "mysterious",
+            "B": "messy",
+            "C": "controversial",
+            "D": "transparent"
+          },
+          "answer": "D",
+          "answer_text": "transparent"
+        },
+        {
+          "number": 9,
+          "section": "Vocabulary",
+          "question": "— Look! ______.— Yeah, fantastic, isn’t it?",
+          "options": {
+            "A": "The stars are blinking at me",
+            "B": "It is going to rain",
+            "C": "Watch out",
+            "D": "The door is closing"
+          },
+          "answer": "A",
+          "answer_text": "The stars are blinking at me"
+        },
+        {
+          "number": 10,
+          "section": "Vocabulary",
+          "question": "— Good news! Tom won the first prize in the final game.— I can tell. Look, _____.",
+          "options": {
+            "A": "he worked so hard",
+            "B": "it serves him right",
+            "C": "he is as cheerful as a lark",
+            "D": "he is running"
+          },
+          "answer": "C",
+          "answer_text": "he is as cheerful as a lark"
+        }
+      ],
+      "fill_options": [],
+      "direction": "Choose the appropriate word or expression to fill in each blank."
+    },
+    {
+      "name": "Listening Comprehension",
+      "questions": [
+        {
+          "number": 1,
+          "section": "Long Conversation",
+          "question": null,
+          "options": {
+            "A": "In June.",
+            "B": "In November.",
+            "C": "In May.",
+            "D": "In January."
+          },
+          "answer": "B",
+          "answer_text": "In November.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-longconversation.mp3"
+        },
+        {
+          "number": 2,
+          "section": "Long Conversation",
+          "question": null,
+          "options": {
+            "A": "It is not really bad.",
+            "B": "Heavy foods may bring it on.",
+            "C": "It travels to other parts of the body.",
+            "D": "It comes and goes."
+          },
+          "answer": "C",
+          "answer_text": "It travels to other parts of the body.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-longconversation.mp3"
+        },
+        {
+          "number": 3,
+          "section": "Long Conversation",
+          "question": null,
+          "options": {
+            "A": "Teacher and student.",
+            "B": "Employer and employee.",
+            "C": "Waiter and customer.",
+            "D": "Doctor and patient."
+          },
+          "answer": "D",
+          "answer_text": "Doctor and patient.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-longconversation.mp3"
+        },
+        {
+          "number": 4,
+          "section": "Long Conversation",
+          "question": null,
+          "options": {
+            "A": "The woman has a serious problem with her stomach.",
+            "B": "The reason for the woman’s problem is that she eats too much.",
+            "C": "The woman will not pay a large sum of money for the examination.",
+            "D": "The woman has changed her eating habits to avoid the problem."
+          },
+          "answer": "C",
+          "answer_text": "The woman will not pay a large sum of money for the examination.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-longconversation.mp3"
+        },
+        {
+          "number": 5,
+          "section": "Passage",
+          "question": null,
+          "options": {
+            "A": "The temperature is high all year round.",
+            "B": "It is sunny and warm throughout the year.",
+            "C": "It has big waves.",
+            "D": "There are many surfers in California."
+          },
+          "answer": "B",
+          "answer_text": "It is sunny and warm throughout the year.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-passage.mp3"
+        },
+        {
+          "number": 6,
+          "section": "Passage",
+          "question": null,
+          "options": {
+            "A": "He learned how to surf at the age of thirteen.",
+            "B": "He is one of the best surfers in the West Coast.",
+            "C": "He is two years younger than Chad.",
+            "D": "He and Chad became good friends immediately when they first met in a competition."
+          },
+          "answer": "B",
+          "answer_text": "He is one of the best surfers in the West Coast.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-passage.mp3"
+        },
+        {
+          "number": 7,
+          "section": "Passage",
+          "question": null,
+          "options": {
+            "A": "Jeffery and Chad felt exhilarated when surfing.",
+            "B": "Surfing is an exciting sport.",
+            "C": "Surfing can be stressful.",
+            "D": "Jeffery and Chad won’t stopping surfing in their life."
+          },
+          "answer": "C",
+          "answer_text": "Surfing can be stressful.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-passage.mp3"
+        },
+        {
+          "number": 8,
+          "section": "Lecture",
+          "question": null,
+          "options": {
+            "A": "Spiritual uplift.",
+            "B": "Economic efficiency.",
+            "C": "Issues of morality.",
+            "D": "Human values."
+          },
+          "answer": "B",
+          "answer_text": "Economic efficiency.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-lecture.mp3"
+        },
+        {
+          "number": 9,
+          "section": "Lecture",
+          "question": null,
+          "options": {
+            "A": "They support for the idea of high taxation.",
+            "B": "They believe moral questions should be left to philosophers and theologians.",
+            "C": "They think it’s government’s responsibility to provide public education.",
+            "D": "They oppose the government’s behavior that may reduce economic efficiency."
+          },
+          "answer": "C",
+          "answer_text": "They think it’s government’s responsibility to provide public education.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-lecture.mp3"
+        },
+        {
+          "number": 10,
+          "section": "Lecture",
+          "question": null,
+          "options": {
+            "A": "It analyzes the possibility that the personal morality of shareholders may influence the behavior of the companies they invest in.",
+            "B": "It urges the executives of supermarket giant Wal-Mart to sell automatic weapons.",
+            "C": "It raises the possibility that the incentives in the system of stock-market listed companies might be behind a “moral drift” in corporate behavior.",
+            "D": "It proves that the personal morality of shareholders will maximize the profits of the companies they invest in."
+          },
+          "answer": "A",
+          "answer_text": "It analyzes the possibility that the personal morality of shareholders may influence the behavior of the companies they invest in.",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/2/st-lecture.mp3"
+        }
+      ],
+      "fill_options": [],
+      "direction": "In this section, you will hear the first part of a lecture. At the end of the lecture, you will hear three questions. Both the lecture and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D)."
+    }
+  ],
+  "question_count": 20
+}

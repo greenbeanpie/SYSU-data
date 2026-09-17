@@ -1,0 +1,150 @@
+{
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/2-1-3.html",
+  "sections": [
+    {
+      "name": "Questions",
+      "questions": [
+        {
+          "type": "true_false_not_mentioned",
+          "question": "Hospitals are usually profit-driven. So doctors and patients may place money issues before health.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "T",
+          "answers": [
+            "T"
+          ],
+          "answer_indices": [
+            1
+          ],
+          "answer_text": "True",
+          "answer_labels": [
+            "True"
+          ],
+          "number": 1,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        },
+        {
+          "type": "true_false_not_mentioned",
+          "question": "The government thinks the health care and health insurance systems do not necessarily need any change.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "F",
+          "answers": [
+            "F"
+          ],
+          "answer_indices": [
+            2
+          ],
+          "answer_text": "False",
+          "answer_labels": [
+            "False"
+          ],
+          "number": 2,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        },
+        {
+          "type": "true_false_not_mentioned",
+          "question": "Big data can help to reduce costs for everyone involved in the health care industry except for doctors.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "F",
+          "answers": [
+            "F"
+          ],
+          "answer_indices": [
+            2
+          ],
+          "answer_text": "False",
+          "answer_labels": [
+            "False"
+          ],
+          "number": 3,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        },
+        {
+          "type": "true_false_not_mentioned",
+          "question": "Patients with higher levels of education tend to have higher expectations of their doctors.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "T",
+          "answers": [
+            "T"
+          ],
+          "answer_indices": [
+            1
+          ],
+          "answer_text": "True",
+          "answer_labels": [
+            "True"
+          ],
+          "number": 4,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        },
+        {
+          "type": "true_false_not_mentioned",
+          "question": "Big data can help to increase patient engagement, which is welcomed not only by patients but also by doctors.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "N",
+          "answers": [
+            "N"
+          ],
+          "answer_indices": [
+            3
+          ],
+          "answer_text": "Not mentioned",
+          "answer_labels": [
+            "Not mentioned"
+          ],
+          "number": 5,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        },
+        {
+          "type": "true_false_not_mentioned",
+          "question": "With the help of scientific devices, the patients’ health information can be tracked and sent to the patients themselves.",
+          "options": {
+            "1": "T",
+            "2": "F",
+            "3": "N"
+          },
+          "answer": "F",
+          "answers": [
+            "F"
+          ],
+          "answer_indices": [
+            2
+          ],
+          "answer_text": "False",
+          "answer_labels": [
+            "False"
+          ],
+          "number": 6,
+          "section": "Questions",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/4/U4_P2_B.mp3"
+        }
+      ],
+      "direction": "Read the statements. Listen to the passage again and choose T if the statement is true, F if it is false, or N if it is not mentioned."
+    }
+  ],
+  "question_count": 6
+}

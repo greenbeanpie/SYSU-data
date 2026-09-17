@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a84ff">
+  <meta name="description" content="课程台 · 可同步的个人日历 PWA">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>课程台 · 动态日历</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner shell">
+      <a class="brand" href="/#/week" aria-label="课程台首页">课程台</a>
+      <nav class="view-nav" aria-label="视图切换">
+        <button class="nav-button is-active" data-view="week" type="button">周视图</button>
+        <button class="nav-button" data-view="table" type="button">表格视图</button>
+      </nav>
+      <div class="session-area">
+        <button class="button install-button is-hidden" id="installAppButton" type="button">安装到设备</button>
+        <span class="sync-meta"><span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncStatus">正在加载</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div>
+        <p class="eyebrow">Class timetable · PWA</p>
+        <h1>安排你的<br>每一个时间点。</h1>
+        <p class="lead">日历、课程和临时日程统一保存，支持离线编辑，并在联网后自动同步。</p>
+      </div>
+      <aside class="hero-note" aria-label="当前日历概览">
+        <span class="hero-label">当前日历</span>
+        <strong id="activeCalendarName">正在加载</strong>
+        <span id="heroSummary">准备同步你的课程</span>
+      </aside>
+    </section>
+
+    <div class="shell app-layout">
+      <aside class="calendar-sidebar" aria-label="我的日历">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Calendars</p><h2>我的日历</h2></div>
+          <button class="icon-button" id="addCalendarButton" type="button" aria-label="新增日历">＋</button>
+        </div>
+        <p class="panel-hint">只有当前日历会在课程表中生效。</p>
+        <div class="calendar-list" id="calendarList"></div>
+        <section class="notification-panel" aria-labelledby="notificationTitle">
+          <div class="panel-heading"><div><p class="eyebrow">Notifications</p><h2 id="notificationTitle">上课提醒</h2></div><span class="notification-state" id="notificationState">未开启</span></div>
+          <p class="panel-hint">即使关闭网页，已授权的设备仍可收到提醒。</p>
+          <label class="notification-setting">默认提前
+            <span class="input-suffix"><input class="field" id="defaultAdvanceMinutes" type="number" min="0" max="180" step="1" value="10" aria-label="默认提前分钟数"><span>分钟</span></span>
+          </label>
+          <div class="notification-actions"><button class="button primary" id="enableNotifications" type="button">开启提醒</button><button class="button is-hidden" id="disableNotifications" type="button">关闭提醒</button></div>
+          <button class="button quiet notification-save" id="saveNotificationSettings" type="button">保存默认时间</button>
+          <p class="form-error" id="notificationError" role="alert"></p>
+        </section>
+      </aside>
+
+      <section class="content-panel">
+        <div class="toolbar" aria-label="日历工具栏">
+          <button class="button quiet" id="previousWeek" type="button">← 上周</button>
+          <button class="button primary" id="todayButton" type="button">回到今天</button>
+          <input class="field date-field" id="datePicker" type="date" aria-label="选择日期">
+          <input class="field search-field" id="searchField" type="search" placeholder="搜索日程、教师或地点" aria-label="搜索日程">
+          <select class="field" id="categoryFilter" aria-label="课程类别">
+            <option value="all">全部类别</option><option value="必修">必修</option><option value="选修">选修</option><option value="实践">实践</option>
+          </select>
+          <button class="button quiet" id="nextWeek" type="button">下周 →</button>
+          <button class="button" id="addEventButton" type="button">＋ 新增日程</button>
+        </div>
+        <p class="live-region" id="feedback" aria-live="polite"></p>
+
+        <section class="view-panel" id="weekPanel" aria-label="周视图">
+          <div class="section-heading">
+            <div><p class="eyebrow">Weekly rhythm</p><h2 id="weekTitle">本周课程</h2></div>
+            <p id="resultSummary">正在加载</p>
+          </div>
+          <div class="stats" aria-label="课程统计">
+            <div class="stat"><strong id="statCount">0</strong><span>本周日程</span></div>
+            <div class="stat"><strong id="statHours">0h</strong><span>预计时长</span></div>
+            <div class="stat"><strong id="statDays">0</strong><span>有课天数</span></div>
+          </div>
+          <div class="week-grid" id="weekGrid" aria-label="周课程表"></div>
+          <div class="mobile-day" id="mobileDay">
+            <div class="mobile-heading"><div><p id="mobileDate">星期一</p><h3 id="mobileTitle">今日课程</h3></div><div class="mobile-actions"><button class="button" id="mobilePrev" type="button">前一天</button><button class="button" id="mobileNext" type="button">后一天</button></div></div>
+            <div class="mobile-list" id="mobileList"></div>
+          </div>
+        </section>
+
+        <section class="view-panel is-hidden" id="tablePanel" aria-label="表格视图">
+          <div class="section-heading"><div><p class="eyebrow">Table scan</p><h2>全部日程</h2></div><div class="sort-actions"><button class="button" data-sort="time" type="button" aria-pressed="true">按时间</button><button class="button" data-sort="name" type="button" aria-pressed="false">按名称</button></div></div>
+          <div class="table-shell"><table><thead><tr><th>日期</th><th>时间</th><th>日程</th><th>类别</th><th>教师</th><th>地点</th><th><span class="sr-only">操作</span></th></tr></thead><tbody id="eventRows"></tbody></table></div>
+          <div class="empty-state is-hidden" id="tableEmpty">没有符合条件的日程<br><small>请清除搜索词或新增日程</small></div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer shell">课程台 · 数据按登录邮箱隔离，修改会自动同步</footer>
+
+  <dialog id="calendarDialog"><form class="dialog-card" id="calendarForm" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">Calendar</p><h2 id="calendarDialogTitle">新增日历</h2></div><button class="icon-button" data-close-dialog="calendarDialog" type="button" aria-label="关闭">×</button></div><div class="form-grid"><label>日历名称<input class="field" name="name" required maxlength="80" placeholder="例如：秋季学期"></label><label>主题颜色<input class="color-field" name="accent" type="color" value="#2997ff"></label><label class="wide">第一周日期（必须是星期一）<input class="field" name="firstWeekDate" type="date" required></label></div><div class="period-settings"><div class="panel-heading"><div><p class="eyebrow">Periods</p><h3>节次时间表</h3></div><button class="button quiet" id="resetPeriodsButton" type="button">恢复默认</button></div><p class="panel-hint">节次模式课程会根据这里的时间自动换算。</p><div class="period-grid" id="periodGrid"></div></div><p class="form-error" id="calendarError" role="alert"></p><div class="dialog-actions"><button class="button" data-close-dialog="calendarDialog" type="button">取消</button><button class="button primary" type="submit">保存日历</button></div></form></dialog>
+
+  <dialog id="eventDialog"><form class="dialog-card" id="eventForm" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">Schedule</p><h2 id="eventDialogTitle">新增日程</h2></div><button class="icon-button" data-close-dialog="eventDialog" type="button" aria-label="关闭">×</button></div><input type="hidden" name="id"><div class="form-grid"><label class="wide">日程名称<input class="field" name="name" required maxlength="80" placeholder="例如：设计史"></label><label>类别<select class="field" name="category"><option>必修</option><option>选修</option><option>实践</option></select></label><label>上课提醒<select class="field" name="reminderMinutes"><option value="">跟随默认（10 分钟）</option><option value="0">关闭提醒</option><option value="5">提前 5 分钟</option><option value="10">提前 10 分钟</option><option value="15">提前 15 分钟</option><option value="30">提前 30 分钟</option><option value="60">提前 60 分钟</option></select></label></div><div class="segment-editor"><div class="panel-heading"><div><p class="eyebrow">Class schedule</p><h3>上课安排段</h3></div><button class="button" id="addSegmentButton" type="button">＋ 添加安排</button></div><p class="panel-hint">例如：第 1–17 周、星期二、第 5–6 节。不同地点或非连续周次请分别添加安排段。</p><div id="segmentList"></div></div><p class="form-error" id="eventError" role="alert"></p><div class="dialog-actions"><button class="button" data-close-dialog="eventDialog" type="button">取消</button><button class="button primary" type="submit">保存日程</button></div></form></dialog>
+
+  <dialog id="detailDialog"><div class="dialog-card"><div class="dialog-heading"><div><p class="eyebrow">Schedule detail</p><h2 id="detailTitle">日程详情</h2></div><button class="icon-button" data-close-dialog="detailDialog" type="button" aria-label="关闭">×</button></div><dl class="detail-list" id="detailList"></dl><div class="dialog-actions" id="detailActions"><button class="button" data-close-dialog="detailDialog" type="button">关闭</button></div></div></dialog>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage"><div class="dialog-card"><div class="dialog-heading"><div><p class="eyebrow">Confirm action</p><h2 id="confirmTitle">确认操作</h2></div><button class="icon-button" id="confirmClose" type="button" aria-label="关闭">×</button></div><p class="confirm-copy" id="confirmMessage"></p><div class="dialog-actions"><button class="button" id="confirmCancel" type="button">取消</button><button class="button primary" id="confirmOk" type="button">确认删除</button></div></div></dialog>
+  <dialog id="installDialog" aria-labelledby="installDialogTitle" aria-describedby="installDialogCopy"><div class="dialog-card"><div class="dialog-heading"><div><p class="eyebrow">Install app</p><h2 id="installDialogTitle">安装到设备</h2></div><button class="icon-button" data-close-dialog="installDialog" type="button" aria-label="关闭">×</button></div><p class="confirm-copy" id="installDialogCopy"></p><ol class="install-steps" id="installInstructions"></ol><p class="form-error" id="installError" role="alert"></p><div class="dialog-actions"><button class="button" data-close-dialog="installDialog" type="button">稍后</button><button class="button primary" id="confirmInstall" type="button">安装到设备</button></div></div></dialog>
+  <dialog id="updateDialog" aria-labelledby="updateDialogTitle" aria-describedby="updateDialogCopy"><div class="dialog-card"><div class="dialog-heading"><div><p class="eyebrow">Update ready</p><h2 id="updateDialogTitle">更新已准备好</h2></div><button class="icon-button" data-close-dialog="updateDialog" type="button" aria-label="稍后重启">×</button></div><p class="confirm-copy" id="updateDialogCopy">课程台已经在后台完成更新。现在重启即可使用最新版本，当前已保存的数据不会丢失。</p><div class="dialog-actions"><button class="button" id="updateLater" type="button">稍后重启</button><button class="button primary" id="restartForUpdate" type="button">立即重启</button></div></div></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js?v=12"></script>
+</body>
+</html>
