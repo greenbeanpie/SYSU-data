@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en" data-od-deck-protocol="1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LOVE — From First Attraction to a Changing Relationship</title>
+  <style>
+    /* ===========================================================
+       Deck framework — DO NOT EDIT the rules in this \3c style> block.
+       Edit only inside the second \3c style> block below (per-deck
+       styles) and inside <section class="slide"> bodies.
+
+       Contract this framework provides:
+         - 1920×1080 fixed canvas, scaled to fit the viewport
+         - Only .slide.active is visible at a time
+         - Programmatic prev/next + counter elements kept outside the scaled
+           stage but hidden by default so the host can render the UI chrome
+         - OD Deck Protocol v1 absolute navigation + slide-state events
+         - Keyboard (← → space PgUp PgDn Home End R), half-slide click, and stored
+           position survive iframe focus quirks
+         - "Save as PDF" produces a multi-page vertical PDF, one slide
+           per page, by toggling every slide visible under @media print
+       =========================================================== */
+    :root {
+      /* SLOT: theme tokens — the only top-level CSS the agent edits.
+         Add or override --bg / --fg / --accent / etc. here. */
+      --bg: #F7F1EB;
+      --fg: #1E2A3B;
+      --muted: #5F666E;
+      --accent: #B46E76;
+      --gold: #C3A46B;
+      --teal: #507A78;
+      --surface: #FFFFFF;
+      --line: #DED7D1;
+      --shell: #08090d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--shell);
+      color: var(--fg);
+      font: 18px/1.5 -apple-system, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .deck-shell {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    .deck-stage {
+      width: 1920px;
+      height: 1080px;
+      background: var(--bg);
+      position: relative;
+      transform-origin: top left;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    /* Visibility toggle hardened with :not(.active) + !important so cascade
+       order can't break it. The previous `.slide { display:none }` rule
+       lost the cascade whenever a per-slide variant class (e.g.
+       `.s-cold { display:grid }`) was declared after it on the same
+       element — every slide silently became visible at once. The
+       `!important` is a belt-and-suspenders against agent code that adds
+       `!important` on variant classes too. */
+    .slide:not(.active) { display: none !important; }
+    /* The active default uses :where() so it has zero specificity. Per-slide
+       variant classes like `.s-cold { display:grid }` or
+       `.s-magazine { display:block }` can override the default flex layout
+       just by declaring `display` — no need for the variant to be more
+       specific. The hide rule above still wins for inactive slides. */
+    :where(.slide.active) { display: flex; flex-direction: column; }
+
+    /* Programmatic chrome — counter + prev/next live outside the scaled
+       stage so the host bridge can read/update them, but they stay hidden
+       in preview, presentation, fullscreen, and new-tab modes. */
+    .deck-counter {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(10, 14, 26, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.18em;
+      z-index: 1000;
+    }
+    .deck-counter button {
+      width: 36px; height: 36px;
+      background: transparent;
+      color: #fff;
+      border: 0;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.15s;
+    }
+    .deck-counter button:hover { background: rgba(255, 255, 255, 0.12); }
+    .deck-counter button[disabled] { opacity: 0.3; cursor: default; }
+    .deck-counter .deck-count {
+      padding: 0 14px;
+      letter-spacing: 0.22em;
+    }
+    .deck-counter .deck-count .total { color: rgba(255, 255, 255, 0.5); }
+    .deck-hint {
+      position: fixed;
+      bottom: 26px;
+      right: 28px;
+      color: rgba(255, 255, 255, 0.4);
+      font: 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      z-index: 999;
+      pointer-events: none;
+      display: none;
+    }
+
+    /* Print / PDF stitching — every slide stacks top-to-bottom, one per
+       page. The viewer's "Share → PDF" relies on this; do not remove. */
+    @media print {
+      @page { size: 1920px 1080px; margin: 0; }
+      html, body {
+        width: 1920px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      .deck-shell {
+        position: static !important;
+        display: block !important;
+        inset: auto !important;
+      }
+      .deck-stage {
+        width: 1920px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        position: static !important;
+      }
+      .slide {
+        display: flex !important;
+        position: relative !important;
+        inset: auto !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .deck-counter, .deck-hint { display: none !important; }
+    }
+  </style>
+  <style>
+    /* SLOT: per-deck styles */
+    :root {
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Aptos", -apple-system, "Segoe UI", system-ui, sans-serif;
+    }
+    .slide { font-family: var(--sans); }
+    .pad { padding: 56px 96px 0 96px; }
+    .main { height: 800px; display: flex; flex-direction: column; justify-content: flex-start; }
+    .main.top { justify-content: flex-start; padding-top: 0; }
+    .main > .grid-2, .main > .grid-3, .main > .grid-5 { margin-top: auto !important; margin-bottom: auto; width: 100%; }
+    .main > .card { margin-top: auto !important; margin-bottom: auto; width: 100%; }
+    section[data-screen-label="01 Cover"] .main, section[data-screen-label="21 Discussion"] .main, section[data-screen-label="22 Thank you"] .main { justify-content: center; }
+    .kicker {
+      font: 600 21px/1 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .kicker.teal { color: var(--teal); }
+    .kicker.gold { color: #8A6A2F; }
+    .h-display {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 136px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+    .h1 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      max-width: 28ch;
+    }
+    .h2 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 46px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      font-size: 32px;
+      line-height: 1.4;
+      color: var(--fg);
+      font-weight: 500;
+      max-width: 60ch;
+    }
+    .lead {
+      font-size: 29px;
+      line-height: 1.5;
+      max-width: 64ch;
+      color: var(--fg);
+    }
+    .body-t { font-size: 26px; line-height: 1.5; }
+    .muted-t { color: var(--muted); }
+    .timer {
+      display: inline-block;
+      font: 600 20px/1 var(--sans);
+      letter-spacing: 0.06em;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.6);
+    }
+    .divider { width: 80px; height: 6px; border-radius: 3px; background: var(--accent); margin: 24px 0; }
+    .divider.teal { background: var(--teal); }
+    .divider.gold { background: var(--gold); }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 36px 38px;
+      box-shadow: 0 12px 32px rgba(30,42,59,0.07);
+      min-height: 230px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .card.accent-top { border-top: 6px solid var(--accent); }
+    .card.teal-top { border-top: 6px solid var(--teal); }
+    .card.gold-top { border-top: 6px solid var(--gold); }
+    .num {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 700;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--fg);
+      color: #fff;
+    }
+    .pill.rose { background: var(--accent); }
+    .pill.teal { background: var(--teal); }
+    .pill.gold { background: var(--gold); color: #1E2A3B; }
+    .foot {
+      position: absolute;
+      left: 96px; right: 96px; bottom: 40px;
+      height: 96px;
+      border-top: 1.5px solid var(--line);
+      padding-top: 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .steps { display: flex; gap: 22px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; }
+    .steps span { color: #A39E96; }
+    .steps span.on { color: var(--fg); border-bottom: 3px solid var(--accent); padding-bottom: 6px; }
+    .steps span.done { color: var(--fg); }
+    .src { font-size: 18px; line-height: 1.5; color: var(--muted); max-width: 640px; }
+    .pageno { font-size: 19px; color: var(--muted); font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+    .quote-mark { font-family: var(--serif); font-size: 110px; line-height: 0.8; color: var(--accent); }
+    /* Page transition + entrance */
+    @keyframes pageIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    .slide.active .page-anim { animation: pageIn 260ms ease-out both; }
+    .slide.active .rv { opacity: 0; animation: riseIn 260ms ease-out forwards; animation-delay: var(--d, 0ms); }
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active .page-anim, .slide.active .rv { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    @media print {
+      .slide.active .page-anim, .slide.active .rv { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <div class="deck-stage" id="deck-stage">
+
+      <section class="slide active" data-screen-label="01 Cover">
+        <div class="pad"><div class="main page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Group Presentation · Five Speakers</span></div>
+          <div class="h-display rv" style="--d:50ms">LOVE</div>
+          <div class="sub rv" style="--d:100ms">From First Attraction to a Changing Relationship</div>
+          <div class="divider rv" style="--d:140ms"></div>
+          <p class="lead rv" style="--d:180ms">How does love begin, evolve, and respond to context? A formal synthesis of attraction theory and six love styles.</p>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">COVER</span><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Academic Encounters, Ch. 8 · Formal academic synthesis</div><div class="pageno">01 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="02 Opening">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Opening</span> &nbsp;<span class="timer">S1 ≈ 3:50</span></div>
+          <div class="h1 rv" style="--d:50ms">One relationship. Five formal questions.</div>
+          <p class="lead rv" style="--d:100ms">From first meeting to wider context — five stages, one continuous story.</p>
+          <div class="grid-5 rv" style="--d:150ms; margin-top:32px">
+            <div class="card accent-top"><div class="num">1</div><div class="body-t"><strong>We Meet</strong><br><span class="muted-t">proximity</span></div></div>
+            <div class="card teal-top"><div class="num">2</div><div class="body-t"><strong>Attraction Grows</strong><br><span class="muted-t">attraction</span></div></div>
+            <div class="card gold-top"><div class="num">3</div><div class="body-t"><strong>Love Takes Shape</strong><br><span class="muted-t">love styles</span></div></div>
+            <div class="card accent-top"><div class="num">4</div><div class="body-t"><strong>Love Changes</strong><br><span class="muted-t">development</span></div></div>
+            <div class="card teal-top"><div class="num">5</div><div class="body-t"><strong>Wider Context</strong><br><span class="muted-t">gender · culture</span></div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">OPENING</span><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Relationship-process framework</div><div class="pageno">02 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="03 Speaker 1">
+        <div class="pad"><div class="main page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Speaker 1 · Stage 1 — We Meet</span> &nbsp;<span class="timer">S1 · 0:50</span></div>
+          <div class="h1 rv" style="--d:50ms">Why this person, rather than another?</div>
+          <div class="grid-2 rv" style="--d:110ms; margin-top:28px">
+            <div class="card"><span class="pill">Alex + Jamie</span><div class="h2" style="margin-top:16px">First year · same class</div><p class="lead">Weekly encounters raise a precise question: does repeated contact matter?</p></div>
+            <div class="card accent-top"><div class="body-t muted-t">CASE LENS</div><div class="h2">Same class ·<br>repeated contact</div><p class="body-t" style="margin-top:12px">Meet → Attract → Love → Change → Context</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="done">MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">03 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="04 Proximity">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 1 · We Meet</span> &nbsp;<span class="timer">S1 · 1:05</span></div>
+          <div class="h1 rv" style="--d:50ms">Proximity creates opportunity.</div>
+          <p class="lead rv" style="--d:100ms">Physical closeness matters early — yet opportunity alone does not constitute love.</p>
+          <div class="grid-3 rv" style="--d:150ms; margin-top:28px">
+            <div class="card"><span class="pill teal">Class</span><p class="body-t" style="margin-top:14px">Lecture · discussion<br>eye contact</p></div>
+            <div class="card"><span class="pill teal">Campus</span><p class="body-t" style="margin-top:14px">Shared spaces<br>familiar faces</p></div>
+            <div class="card accent-top"><span class="pill">Interaction</span><p class="body-t" style="margin-top:14px">Repeated contact<br>→ opportunity</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">04 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="05 Similarity">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 1 · We Meet</span> &nbsp;<span class="timer">S1 · 1:25</span></div>
+          <div class="h1 rv" style="--d:50ms">Similarity connects more reliably than opposites.</div>
+          <div class="grid-2 rv" style="--d:120ms; margin-top:24px">
+            <div class="card teal-top"><div class="h2">Similarity</div><p class="body-t">Interests · attitudes · values · ways of thinking</p><p class="body-t muted-t" style="margin-top:10px">Opportunity + common ground → initial attraction</p></div>
+            <div class="card"><div class="h2">Complementarity</div><p class="body-t">Different traits may fit — e.g. dominant + submissive.</p><p class="body-t muted-t" style="margin-top:10px">A counter-pattern, not the general rule.</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">05 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="06 Speaker 2">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Speaker 2 · Stage 2 — Attraction Grows</span> &nbsp;<span class="timer">S2 · 1:00</span></div>
+          <div class="h1 rv" style="--d:50ms">Positive interaction strengthens liking.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:26px">
+            <div class="card gold-top"><span class="pill gold">Praise</span><p class="body-t" style="margin-top:12px">Compliment · encouragement</p></div>
+            <div class="card teal-top"><span class="pill teal">Support</span><p class="body-t" style="margin-top:12px">Help · favour</p></div>
+            <div class="card accent-top"><span class="pill rose">Good feeling</span><p class="body-t" style="margin-top:12px">Comfort · enjoyment</p></div>
+          </div>
+          <p class="lead rv" style="--d:180ms; margin-top:22px">Reinforcement: helping someone can also increase our own liking — the effect operates in both directions.</p>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span class="on">ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">06 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="07 Attractive qualities">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 2 · Attraction Grows</span> &nbsp;<span class="timer">S2 · 1:05</span></div>
+          <div class="h1 rv" style="--d:50ms">Appearance opens; character sustains.</div>
+          <div class="grid-2 rv" style="--d:120ms; margin-top:24px">
+            <div class="card"><div class="h2">Physical attractiveness</div><p class="body-t">Initial liking · familiarity · pleasantness</p></div>
+            <div class="card teal-top"><div class="h2">Personality</div><p class="body-t">Subjective fit — what feels right for this perceiver.</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span class="on">ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">07 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="08 Romantic choice">
+        <div class="pad"><div class="main page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 2 · Attraction Grows</span> &nbsp;<span class="timer">S2 · 1:15</span></div>
+          <div class="h1 rv" style="--d:50ms">From liking to deliberate choice.</div>
+          <div class="card rv" style="--d:120ms; margin-top:24px"><div class="quote-mark">“</div><div class="h2">Would I choose this person as a romantic partner?</div></div>
+          <div class="grid-2 rv" style="--d:170ms; margin-top:24px">
+            <div class="card"><span class="pill">Status</span><p class="body-t" style="margin-top:10px">Resources · position</p></div>
+            <div class="card"><span class="pill teal">Education</span><p class="body-t" style="margin-top:10px">Background · suitability</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span class="on">ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">08 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="09 Synthesis">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Stage 2 · Synthesis</span> &nbsp;<span class="timer">S2 · 0:30</span></div>
+          <div class="h1 rv" style="--d:50ms">Five factors, one central question.</div>
+          <p class="lead rv" style="--d:100ms">Why does this person become romantically significant?</p>
+          <div class="grid-5 rv" style="--d:150ms; margin-top:24px">
+            <div class="card"><div class="body-t"><strong>Proximity</strong><br><span class="muted-t">opportunity</span></div></div>
+            <div class="card"><div class="body-t"><strong>Similarity</strong><br><span class="muted-t">common ground</span></div></div>
+            <div class="card"><div class="body-t"><strong>Reinforcement</strong><br><span class="muted-t">positive feeling</span></div></div>
+            <div class="card"><div class="body-t"><strong>Qualities</strong><br><span class="muted-t">appearance + character</span></div></div>
+            <div class="card accent-top"><div class="body-t"><strong>Status + Education</strong><br><span class="muted-t">romantic choice</span></div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span class="on">ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Attraction Theory”</div><div class="pageno">09 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="10 Speaker 3">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker gold">Speaker 3 · Stage 3 — Love Takes Shape</span> &nbsp;<span class="timer">S3 · 0:45</span></div>
+          <div class="h1 rv" style="--d:50ms">Six styles, distinct tendencies.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:24px">
+            <div class="card accent-top"><div class="body-t"><strong>Eros</strong> — beauty &amp; sexuality</div></div>
+            <div class="card"><div class="body-t"><strong>Ludus</strong> — fun &amp; play</div></div>
+            <div class="card teal-top"><div class="body-t"><strong>Storge</strong> — friendship &amp; calm</div></div>
+          </div>
+          <div class="grid-3 rv" style="--d:170ms; margin-top:20px">
+            <div class="card"><div class="body-t"><strong>Mania</strong> — highs &amp; lows</div></div>
+            <div class="card gold-top"><div class="body-t"><strong>Pragma</strong> — practical fit</div></div>
+            <div class="card teal-top"><div class="body-t"><strong>Agape</strong> — selfless care</div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span class="on">LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Types of Love”</div><div class="pageno">10 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="11 Tendencies vs risks">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 3 · Love Takes Shape</span> &nbsp;<span class="timer">S3 · 2:10</span></div>
+          <div class="h1 rv" style="--d:50ms">Constructive strengths carry specific risks.</div>
+          <div class="grid-2 rv" style="--d:120ms; margin-top:22px">
+            <div class="card teal-top"><div class="body-t muted-t">MORE CONSTRUCTIVE TENDENCIES</div><div class="body-t" style="margin-top:10px"><strong>Storge</strong> — friendship · gradual<br><strong>Pragma</strong> — compatibility · realism<br><strong>Agape</strong> — care · self-giving</div></div>
+            <div class="card accent-top"><div class="body-t muted-t">MORE POTENTIAL RISKS</div><div class="body-t" style="margin-top:10px"><strong>Eros</strong> — passion · idealisation risk<br><strong>Ludus</strong> — fun · low commitment<br><strong>Mania</strong> — intensity · jealousy / obsession</div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span class="on">LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Ch. 8 — “Types of Love”; grouping by our group</div><div class="pageno">11 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="12 Key idea">
+        <div class="pad"><div class="main page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 3 · Key Idea</span> &nbsp;<span class="timer">S3 · 1:05</span></div>
+          <div class="h1 rv" style="--d:50ms">Not six boxes. The mix matters.</div>
+          <p class="lead rv" style="--d:110ms">Love styles overlap. A relationship may hold passion, friendship, and practicality at once.</p>
+          <div class="card rv" style="--d:160ms; margin-top:24px"><div class="h2">Better question: how does the mix change over time?</div><p class="body-t muted-t">Eros + Storge + Pragma — not “good versus bad”.</p></div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span class="on">LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Types of Love”</div><div class="pageno">12 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="13 Speaker 4">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Speaker 4 · Stage 4 — Love Changes</span> &nbsp;<span class="timer">S4 · 1:15</span></div>
+          <div class="h1 rv" style="--d:50ms">Love is dynamic, not fixed.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:24px">
+            <div class="card"><div class="h2">More passion</div><p class="body-t">Pragma → Ludus / Eros</p></div>
+            <div class="card teal-top"><div class="h2">More companionship</div><p class="body-t">Eros → Storge</p></div>
+            <div class="card gold-top"><div class="h2">More practicality</div><p class="body-t">Eros → Pragma · Risk: dependence</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span class="on">CHANGE</span><span>CONTEXT</span></div><div class="src">Source: Seal, Academic Encounters, Ch. 8 — “Types of Love”</div><div class="pageno">13 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="14 Timeline">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 4 · Love Changes</span> &nbsp;<span class="timer">S4 · 1:25</span></div>
+          <div class="h1 rv" style="--d:50ms">One illustrative timeline.</div>
+          <p class="lead rv" style="--d:100ms">An illustration — not a universal sequence. The mix can change.</p>
+          <div class="grid-3 rv" style="--d:150ms; margin-top:22px">
+            <div class="card accent-top"><span class="pill rose">First months</span><div class="h2" style="margin-top:12px">Eros</div><p class="body-t">Attraction</p></div>
+            <div class="card teal-top"><span class="pill teal">More time</span><div class="h2" style="margin-top:12px">Eros + Storge</div><p class="body-t">Passion + friendship</p></div>
+            <div class="card gold-top"><span class="pill gold">Long term</span><div class="h2" style="margin-top:12px">Storge + Pragma</div><p class="body-t">Companionship + fit · Possible risk: Mania</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span class="on">CHANGE</span><span>CONTEXT</span></div><div class="src">Illustration based on the six-style model</div><div class="pageno">14 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="15 Interaction">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker gold">Stage 4 · Audience Interaction</span> &nbsp;<span class="timer">S4 · 1:10</span></div>
+          <div class="h1 rv" style="--d:50ms">Become a “Love Chef”: choose two.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:22px">
+            <div class="card"><div class="body-t"><strong>Eros</strong> — passion · <strong>Ludus</strong> — fun</div></div>
+            <div class="card"><div class="body-t"><strong>Storge</strong> — friendship · <strong>Mania</strong> — intensity</div></div>
+            <div class="card accent-top"><div class="body-t"><strong>Pragma</strong> — fit · <strong>Agape</strong> — selfless care</div></div>
+          </div>
+          <p class="lead rv" style="--d:170ms; margin-top:20px">No single “correct” recipe — defend your combination.</p>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span class="on">CHANGE</span><span>CONTEXT</span></div><div class="src">Source: adapted from the “Love Chef” activity, Academic Encounters, Ch. 8</div><div class="pageno">15 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="16 Speaker 5">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Speaker 5 · Stage 5 — Wider Context</span> &nbsp;<span class="timer">S5 · 1:35</span></div>
+          <div class="h1 rv" style="--d:50ms">Stereotypes do not tell the full story.</div>
+          <div class="grid-2 rv" style="--d:120ms; margin-top:22px">
+            <div class="card"><div class="body-t muted-t">STEREOTYPE</div><div class="h2">Women = emotional<br>Men = logical</div></div>
+            <div class="card teal-top"><div class="body-t muted-t">EVIDENCE: SUBSTANTIAL SIMILARITIES</div><div class="h2">13.6 vs 13.0 <span class="body-t">first infatuation</span><br>17.6 vs 17.1 <span class="body-t">first love</span></div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span class="on">CONTEXT</span></div><div class="src">Source: Kephart survey, summarised in Academic Encounters, Ch. 8</div><div class="pageno">16 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="17 Culture">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Stage 5 · Culture</span> &nbsp;<span class="timer">S5 · 1:20</span></div>
+          <div class="h1 rv" style="--d:50ms">Culture reshapes what “romantic” means.</div>
+          <div class="grid-2 rv" style="--d:120ms; margin-top:22px">
+            <div class="card"><div class="body-t muted-t">WOULD YOU MARRY WITHOUT LOVE?</div><p class="body-t">1994 historical snapshot — not a timeless rule.</p><p class="body-t muted-t">LeVine et al.</p></div>
+            <div class="card gold-top"><div class="h2">缘 · Yuan</div><p class="body-t">Higher agapic / pragmatic emphasis; lower erotic emphasis.</p></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span class="on">CONTEXT</span></div><div class="src">Sources: LeVine et al.; Seal, Academic Encounters, Ch. 8</div><div class="pageno">17 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="18 Digital">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Stage 5 · Contemporary Extension</span> &nbsp;<span class="timer">S5 · 0:55</span></div>
+          <div class="h1 rv" style="--d:50ms">Technology reshapes encounter.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:22px">
+            <div class="card"><span class="pill">Who we meet</span><p class="body-t" style="margin-top:12px">Dating apps — wider pool, online communities</p></div>
+            <div class="card"><span class="pill teal">Repeated contact</span><p class="body-t" style="margin-top:12px">Messaging — interaction at a distance</p></div>
+            <div class="card"><span class="pill gold">Public love</span><p class="body-t" style="margin-top:12px">Social media — visibility · comparison</p></div>
+          </div>
+          <p class="lead rv" style="--d:170ms; margin-top:20px">Must proximity still mean physical closeness?</p>
+        </div></div>
+        <div class="foot"><div class="steps"><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span class="on">CONTEXT</span></div><div class="src">Contemporary extension — conceptual discussion</div><div class="pageno">18 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="19 Conclusion">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker">Conclusion</span> &nbsp;<span class="timer">S5 · 0:35</span></div>
+          <div class="h1 rv" style="--d:50ms">Five stages — not five rigid rules.</div>
+          <div class="grid-5 rv" style="--d:120ms; margin-top:24px">
+            <div class="card"><div class="num">1</div><div class="body-t"><strong>Meet</strong><br><span class="muted-t">proximity + similarity</span></div></div>
+            <div class="card"><div class="num">2</div><div class="body-t"><strong>Attract</strong><br><span class="muted-t">reinforcement · qualities</span></div></div>
+            <div class="card"><div class="num">3</div><div class="body-t"><strong>Love</strong><br><span class="muted-t">six styles</span></div></div>
+            <div class="card"><div class="num">4</div><div class="body-t"><strong>Change</strong><br><span class="muted-t">mix · development</span></div></div>
+            <div class="card accent-top"><div class="num">5</div><div class="body-t"><strong>Context</strong><br><span class="muted-t">gender · culture · tech</span></div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">CONCLUSION</span><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Synthesis + contemporary extension</div><div class="pageno">19 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="20 Sources">
+        <div class="pad"><div class="main top page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker muted-t">Sources · 20</span></div>
+          <div class="h1 rv" style="--d:50ms">Evidence behind the argument.</div>
+          <div class="grid-3 rv" style="--d:120ms; margin-top:22px">
+            <div class="card teal-top"><div class="body-t muted-t">CORE</div><div class="body-t"><strong>Attraction Theory</strong><br>Types of Love<br>Gender Differences in Loving</div></div>
+            <div class="card"><div class="body-t muted-t">REFERENCE</div><div class="body-t"><strong>Academic Encounters, Ch. 8</strong><br>+ cited studies</div></div>
+            <div class="card gold-top"><div class="body-t muted-t">DATA</div><div class="body-t">“Love Chef” activity · Figure 8.1<br>LeVine et al. · Kephart survey</div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">SOURCES</span><span>Q&amp;A NEXT</span></div><div class="src">Core references · Q&amp;A next</div><div class="pageno">20 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="21 Discussion">
+        <div class="pad"><div class="main page-anim">
+          <div class="rv" style="--d:0ms"><span class="kicker teal">Discussion</span></div>
+          <div class="h-display rv" style="--d:50ms; font-size:110px">Q &amp; A</div>
+          <p class="lead rv" style="--d:110ms">Questions, comments, or another “Love Chef” recipe?</p>
+          <div class="grid-3 rv" style="--d:150ms; margin-top:24px">
+            <div class="card"><div class="body-t"><strong>Attraction</strong><br><span class="muted-t">Why this person?</span></div></div>
+            <div class="card"><div class="body-t"><strong>Love styles</strong><br><span class="muted-t">What kind of love?</span></div></div>
+            <div class="card"><div class="body-t"><strong>Context</strong><br><span class="muted-t">Gender, culture, society?</span></div></div>
+          </div>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">DISCUSSION</span><span>ATTRACTION</span><span>STYLES</span><span>CONTEXT</span></div><div class="src">Open discussion</div><div class="pageno">21 / 22</div></div>
+      </section>
+
+      <section class="slide" data-screen-label="22 Thank you">
+        <div class="pad"><div class="main page-anim" style="text-align:left">
+          <div class="rv" style="--d:0ms"><span class="kicker">Thank you</span></div>
+          <div class="h1 rv" style="--d:50ms">Love may be universal — expression is not.</div>
+          <div class="divider rv" style="--d:110ms"></div>
+          <p class="lead rv" style="--d:150ms">Love: From First Attraction to a Changing Relationship.<br>Thank you for listening.</p>
+        </div></div>
+        <div class="foot"><div class="steps"><span class="on">THANK YOU</span><span>MEET</span><span>ATTRACT</span><span>LOVE</span><span>CHANGE</span><span>CONTEXT</span></div><div class="src">Group presentation · Academic Encounters, Ch. 8</div><div class="pageno">22 / 22</div></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Framework chrome — DO NOT EDIT below this line. -->
+  <nav class="deck-counter" role="navigation" aria-label="Deck navigation">
+    <button type="button" id="deck-prev" aria-label="Previous slide">‹</button>
+    <span class="deck-count"><span id="deck-cur">01</span> <span class="total">/ <span id="deck-total">01</span></span></span>
+    <button type="button" id="deck-next" aria-label="Next slide">›</button>
+  </nav>
+  <div class="deck-hint">← / → · space · R reset</div>
+
+  <script>
+    (function () {
+      var stage = document.getElementById('deck-stage');
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var prev = document.getElementById('deck-prev');
+      var next = document.getElementById('deck-next');
+      var cur = document.getElementById('deck-cur');
+      var total = document.getElementById('deck-total');
+      var STORE = 'deck:idx:' + (location.pathname || '/');
+      var idx = 0;
+
+      // ---- scale-to-fit ---------------------------------------------------
+      // The stage is 1920×1080 and sits at .deck-shell's (0, 0) in normal
+      // block flow — the shell is intentionally NOT a grid/flex container,
+      // so the stage's natural top-left is (0, 0). We scale via transform
+      // with transform-origin:top-left, then translate by the remainder to
+      // center the scaled box in the viewport. This survives nested
+      // transforms (e.g. when the OD viewer wraps the iframe in its own
+      // scale wrapper at zoom != 100%).
+      function fit() {
+        var sw = window.innerWidth;
+        var sh = window.innerHeight;
+        var pad = 32;
+        var s = Math.min((sw - pad) / 1920, (sh - pad) / 1080);
+        if (!isFinite(s) || s <= 0) s = 1;
+        var tx = (sw - 1920 * s) / 2;
+        var ty = (sh - 1080 * s) / 2;
+        stage.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+      }
+
+      // ---- navigation -----------------------------------------------------
+      function pad2(n) { return (n < 10 ? '0' : '') + n; }
+      function paint() {
+        slides.forEach(function (el, i) { el.classList.toggle('active', i === idx); });
+        if (cur) cur.textContent = pad2(idx + 1);
+        if (total) total.textContent = pad2(slides.length);
+        if (prev) prev.toggleAttribute('disabled', idx <= 0);
+        if (next) next.toggleAttribute('disabled', idx >= slides.length - 1);
+        postDeckState();
+      }
+      function go(i) {
+        idx = Math.max(0, Math.min(slides.length - 1, i));
+        paint();
+        try { localStorage.setItem(STORE, String(idx)); } catch (_) {}
+      }
+      var OD_DECK_PROTOCOL_VERSION = 1;
+      function postDeckState() {
+        try {
+          window.parent.postMessage({
+            type: 'od:slide-state',
+            protocolVersion: OD_DECK_PROTOCOL_VERSION,
+            active: idx,
+            count: slides.length
+          }, '*');
+        } catch (_) {}
+      }
+      function announceDeckProtocol() {
+        try {
+          window.parent.postMessage({
+            type: 'od:deck-ready',
+            protocolVersion: OD_DECK_PROTOCOL_VERSION,
+            capabilities: ["absolute-navigation","state-events"]
+          }, '*');
+        } catch (_) {}
+      }
+      window.addEventListener('message', function (event) {
+        var data = event && event.data;
+        if (!data || data.type !== 'od:slide') return;
+        if (data.protocolVersion != null && data.protocolVersion !== OD_DECK_PROTOCOL_VERSION) return;
+        var target = idx;
+        if (data.action === 'go') {
+          if (typeof data.index !== 'number' || !isFinite(data.index)) return;
+          target = Math.floor(data.index);
+        } else if (data.action === 'next') target = idx + 1;
+        else if (data.action === 'prev') target = idx - 1;
+        else if (data.action === 'first') target = 0;
+        else if (data.action === 'last') target = slides.length - 1;
+        else return;
+        go(target);
+      });
+      function onKey(e) {
+        if (e.__odDeckKeyHandled) return;
+        var t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.__odDeckKeyHandled = true; e.preventDefault(); go(idx + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.__odDeckKeyHandled = true; e.preventDefault(); go(idx - 1); }
+        else if (e.key === 'Home' || String(e.key).toLowerCase() === 'r') { e.__odDeckKeyHandled = true; e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.__odDeckKeyHandled = true; e.preventDefault(); go(slides.length - 1); }
+      }
+      // Capture phase + listen on both targets — inside the OD iframe,
+      // focus may be on window OR document; a single non-capture listener
+      // silently misses presses.
+      window.addEventListener('keydown', onKey, true);
+      document.addEventListener('keydown', onKey, true);
+      if (prev) prev.addEventListener('click', function () { go(idx - 1); });
+      if (next) next.addEventListener('click', function () { go(idx + 1); });
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        if (e.button !== undefined && e.button !== 0) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        var t = e.target;
+        while (t && t !== document.body && t !== document.documentElement) {
+          var tag = String(t.tagName || '').toUpperCase();
+          if (
+            tag === 'A' ||
+            tag === 'BUTTON' ||
+            tag === 'INPUT' ||
+            tag === 'TEXTAREA' ||
+            tag === 'SELECT' ||
+            t.isContentEditable ||
+            t.getAttribute('role') === 'button' ||
+            t.getAttribute('role') === 'link'
+          ) return;
+          t = t.parentElement;
+        }
+        focusDeck();
+        if (e.clientX < window.innerWidth / 2) go(idx - 1);
+        else go(idx + 1);
+      }, true);
+
+      // Auto-focus body so arrow keys work without an initial click.
+      document.body.setAttribute('tabindex', '-1');
+      document.body.style.outline = 'none';
+      function focusDeck() { try { window.focus(); document.body.focus({ preventScroll: true }); } catch (_) {} }
+      document.addEventListener('mousedown', focusDeck);
+      window.addEventListener('load', focusDeck);
+
+      // Restore last position.
+      try {
+        var saved = parseInt(localStorage.getItem(STORE) || '0', 10);
+        if (!isNaN(saved) && saved >= 0 && saved < slides.length) idx = saved;
+      } catch (_) {}
+
+      window.addEventListener('resize', fit);
+      announceDeckProtocol();
+      fit();
+      paint();
+      focusDeck();
+    })();
+  </script>
+</body>
+</html>
