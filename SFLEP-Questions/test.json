@@ -1,68 +1,11 @@
 {
-  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/2-4-4.html",
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/4-2-5.html",
   "sections": [
     {
       "name": "Questions",
-      "questions": [
-        {
-          "question": null,
-          "options": {
-            "A": "Constantly talking about it.",
-            "B": "Constantly thinking about it.",
-            "C": "Constantly seeking it out.",
-            "D": "Constantly thinking it out."
-          },
-          "answer": "C",
-          "answer_text": "Constantly seeking it out.",
-          "number": 1,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "By following the strategy on a website.",
-            "B": "By learning difficult tasks.",
-            "C": "By making strange requests.",
-            "D": "By making funny excuses."
-          },
-          "answer": "C",
-          "answer_text": "By making strange requests.",
-          "number": 2,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "Failures in being rejected.",
-            "B": "Successes in being rejected.",
-            "C": "Neither failures nor successes in being rejected.",
-            "D": "Both failures and successes in being rejected."
-          },
-          "answer": "D",
-          "answer_text": "Both failures and successes in being rejected.",
-          "number": 3,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "How you are rejected.",
-            "B": "How often you are rejected.",
-            "C": "How you react to rejection.",
-            "D": "How you define rejection."
-          },
-          "answer": "C",
-          "answer_text": "How you react to rejection.",
-          "number": 4,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        }
-      ],
-      "direction": "Read the choices. Listen to Section II of the lecture again. Choose the best answer to each question you hear."
+      "questions": [],
+      "direction": "Watch Segment 5, which includes two excerpts from the edited TED Talk. Then answer the questions."
     }
   ],
-  "question_count": 4
+  "question_count": 0
 }

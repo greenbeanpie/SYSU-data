@@ -16,7 +16,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-def DEFAULT_URL(CHAPTER="5", SECTION="2-4-4"):
+def DEFAULT_URL(CHAPTER="7", SECTION="4-2-5"):
     return (
         "https://centercourseware.sflep.com/"
         "New%20College%20English%20Viewing%20Listening%20Speaking%204/"
