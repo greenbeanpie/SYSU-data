@@ -16,7 +16,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-def DEFAULT_URL(CHAPTER="5", SECTION="2-4-4"):
+def DEFAULT_URL(CHAPTER="7", SECTION="6-1"):
     return (
         "https://centercourseware.sflep.com/"
         "New%20College%20English%20Viewing%20Listening%20Speaking%204/"
@@ -211,12 +211,16 @@ class SectionParser:
             "et-tof": self._parse_tof,
             "ol": self._parse_fill_list,
             "table": self._parse_fill_table,
+            # The 6/1-2-2 sample uses two summary paragraphs wrapped in
+            # <div noinput> rather than an <ol> or <table>.
+            "div": self._parse_fill_div,
         }
         self.question_matchers: dict[str, Callable[[ElementNode], bool]] = {
             "et-choice": lambda node: True,
             "et-tof": lambda node: True,
             "ol": lambda node: "noinput" in node.attrs,
             "table": lambda node: "noinput" in node.attrs,
+            "div": lambda node: "noinput" in node.attrs,
         }
         self.metadata_handlers: dict[str, Callable[[ElementNode], None]] = {
             "h3": self._set_subsection,
@@ -402,6 +406,16 @@ class SectionParser:
 
     def _parse_fill_table(self, node: ElementNode) -> None:
         self._parse_fill_item(node, mode="table", title=self.context.subsection)
+
+    def _parse_fill_div(self, node: ElementNode) -> None:
+        """Parse summary-style fill-in questions stored in <div noinput>.
+
+        In the 6/1-2-2 page each summary is one noinput div containing an
+        image and a single paragraph with several et-blank elements.  The
+        list-item parser already handles the paragraph/token logic, so reuse
+        it here instead of introducing a second answer-building path.
+        """
+        self._parse_fill_item(node, mode="list")
 
     def _parse_select(self, node: ElementNode) -> dict[str, Any]:
         options = [clean_text(node_text(item)) for item in descendants(node, "option")]

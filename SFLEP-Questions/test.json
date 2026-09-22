@@ -1,68 +1,288 @@
 {
-  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/2-4-4.html",
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/6-1.html",
   "sections": [
     {
-      "name": "Questions",
+      "name": "Vocabulary",
+      "questions": [
+        {
+          "question": "The artist has reproduced your facial features very well in this ___________.",
+          "options": {
+            "A": "portrait",
+            "B": "profile",
+            "C": "illustration",
+            "D": "demonstration"
+          },
+          "answer": "A",
+          "answer_text": "portrait",
+          "number": 1,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "Detailed study of folk music from a variety of countries reveals many close __________.",
+          "options": {
+            "A": "analogy",
+            "B": "parallels",
+            "C": "diversities",
+            "D": "variations"
+          },
+          "answer": "B",
+          "answer_text": "parallels",
+          "number": 2,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "The carnival got off to a _________ trouble-free start with the police reporting only one arrest.",
+          "options": {
+            "A": "completely",
+            "B": "totally",
+            "C": "definitely",
+            "D": "virtually"
+          },
+          "answer": "D",
+          "answer_text": "virtually",
+          "number": 3,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "She is a popular designer in the town and has received many ________ to design public buildings.",
+          "options": {
+            "A": "commissions",
+            "B": "commitments",
+            "C": "commands",
+            "D": "commandments"
+          },
+          "answer": "A",
+          "answer_text": "commissions",
+          "number": 4,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "The museum contains 6,000 ___________ and modern artworks.",
+          "options": {
+            "A": "rudimentary",
+            "B": "preliminary",
+            "C": "temporary",
+            "D": "contemporary"
+          },
+          "answer": "D",
+          "answer_text": "contemporary",
+          "number": 5,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "I think it may take some time before we can have an accurate _____________ of the damage.",
+          "options": {
+            "A": "consent",
+            "B": "assent",
+            "C": "assessment",
+            "D": "assassin"
+          },
+          "answer": "C",
+          "answer_text": "assessment",
+          "number": 6,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "At the age of five he showed ____________ talent as a musician.",
+          "options": {
+            "A": "eccentric",
+            "B": "exceptional",
+            "C": "atypical",
+            "D": "abnormal"
+          },
+          "answer": "B",
+          "answer_text": "exceptional",
+          "number": 7,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "The evidence suggests that our sense of touch is programmed to __________ with age.",
+          "options": {
+            "A": "devalue",
+            "B": "demean",
+            "C": "diminish",
+            "D": "depreciate"
+          },
+          "answer": "C",
+          "answer_text": "diminish",
+          "number": 8,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "— What do you think of studying abroad?— I think it’s a great idea. _________ will offer you plenty of new opportunities. Are you planning on __________?",
+          "options": {
+            "A": "Studying abroad, going abroad",
+            "B": "This, the great idea",
+            "C": "It, too",
+            "D": "This, as well"
+          },
+          "answer": "A",
+          "answer_text": "Studying abroad, going abroad",
+          "number": 9,
+          "section": "Vocabulary"
+        },
+        {
+          "question": "— In your interview, you seemed to talk a lot about keeping business reputation in good shape.— It’s not easy to keep business reputation. ___________ I’d like to illustrate this point by quoting Warren Buffet “It takes 20 years to build a reputation and five minutes to ruin it.”",
+          "options": {
+            "A": "You know?",
+            "B": "Why?",
+            "C": "That is why.",
+            "D": "You can never tell."
+          },
+          "answer": "B",
+          "answer_text": "Why?",
+          "number": 10,
+          "section": "Vocabulary"
+        }
+      ],
+      "direction": "Choose the appropriate word or expression to fill in each blank."
+    },
+    {
+      "name": "Listening Comprehension",
       "questions": [
         {
           "question": null,
           "options": {
-            "A": "Constantly talking about it.",
-            "B": "Constantly thinking about it.",
-            "C": "Constantly seeking it out.",
-            "D": "Constantly thinking it out."
-          },
-          "answer": "C",
-          "answer_text": "Constantly seeking it out.",
-          "number": 1,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "By following the strategy on a website.",
-            "B": "By learning difficult tasks.",
-            "C": "By making strange requests.",
-            "D": "By making funny excuses."
-          },
-          "answer": "C",
-          "answer_text": "By making strange requests.",
-          "number": 2,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "Failures in being rejected.",
-            "B": "Successes in being rejected.",
-            "C": "Neither failures nor successes in being rejected.",
-            "D": "Both failures and successes in being rejected."
+            "A": "There are not enough efficient managers.",
+            "B": "It lacks in guidelines for new employees.",
+            "C": "The conference schedule should change immediately.",
+            "D": "It is short of representatives for conferences."
           },
           "answer": "D",
-          "answer_text": "Both failures and successes in being rejected.",
-          "number": 3,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
+          "answer_text": "It is short of representatives for conferences.",
+          "number": 1,
+          "section": "Long Conversation",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
         },
         {
           "question": null,
           "options": {
-            "A": "How you are rejected.",
-            "B": "How often you are rejected.",
-            "C": "How you react to rejection.",
-            "D": "How you define rejection."
+            "A": "Because she is on the executive staff.",
+            "B": "Because she is familiar with the company.",
+            "C": "Because she has knowledge of management.",
+            "D": "Because she has made outstanding achievements."
           },
           "answer": "C",
-          "answer_text": "How you react to rejection.",
+          "answer_text": "Because she has knowledge of management.",
+          "number": 2,
+          "section": "Long Conversation",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "Print materials for visitors.",
+            "B": "Study referential reports.",
+            "C": "Ask Sally to make arrangements.",
+            "D": "Apply to the chief executive."
+          },
+          "answer": "B",
+          "answer_text": "Study referential reports.",
+          "number": 3,
+          "section": "Long Conversation",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "Confident.",
+            "B": "Shocked.",
+            "C": "Nervous.",
+            "D": "Reluctant."
+          },
+          "answer": "A",
+          "answer_text": "Confident.",
           "number": 4,
-          "section": "Questions",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/5/U5_P2_H.mp3"
+          "section": "Long Conversation",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "They think they are going to get clear-cut assignments.",
+            "B": "They have to ask, “What can I help with?”",
+            "C": "They empty the full supply closet.",
+            "D": "They avoid taking on a project everyone else is avoiding."
+          },
+          "answer": "A",
+          "answer_text": "They think they are going to get clear-cut assignments.",
+          "number": 5,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "Respect to people.",
+            "B": "The company’s reputation.",
+            "C": "Their own benefit.",
+            "D": "Nothing."
+          },
+          "answer": "A",
+          "answer_text": "Respect to people.",
+          "number": 6,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "Coworkers are your best friends.",
+            "B": "Coworkers are not worth trust.",
+            "C": "It’s no good treating your coworkers like any other friends.",
+            "D": "It’s no good hanging out with coworkers after work."
+          },
+          "answer": "C",
+          "answer_text": "It’s no good treating your coworkers like any other friends.",
+          "number": 7,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "People who suffered from heart disease.",
+            "B": "People who suffered from a mental disease.",
+            "C": "People who suffered from a muscle-wasting disease.",
+            "D": "People who suffered from a muscle-twisting disease."
+          },
+          "answer": "C",
+          "answer_text": "People who suffered from a muscle-wasting disease.",
+          "number": 8,
+          "section": "Lecture",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "The business owner’s name.",
+            "B": "A brand name of oil.",
+            "C": "A branch company of Shell.",
+            "D": "An office of the company."
+          },
+          "answer": "B",
+          "answer_text": "A brand name of oil.",
+          "number": 9,
+          "section": "Lecture",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "It’s a tough job to build and maintain a company’s reputation.",
+            "B": "It’s easy to establish, build, and maintain a company’s reputation.",
+            "C": "If a company has a good reputation, everything becomes easy.",
+            "D": "Shell has made little effort to build and maintain its reputation."
+          },
+          "answer": "A",
+          "answer_text": "It’s a tough job to build and maintain a company’s reputation.",
+          "number": 10,
+          "section": "Lecture",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
         }
       ],
-      "direction": "Read the choices. Listen to Section II of the lecture again. Choose the best answer to each question you hear."
+      "direction": "In this section, you will hear one long conversation. At the end of the conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D)."
     }
   ],
-  "question_count": 4
+  "question_count": 20
 }
