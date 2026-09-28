@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>思政课展示问题汇报 多 AI 选题的同质合并与分类总结</title>
+<style>
+        @page { size: A4 landscape; margin: 14mm 13mm 13mm 13mm; }
+        :root { color: #000; }
+        * { box-sizing: border-box; }
+        body { font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #000; margin: 0; }
+        h1 { font-size: 20pt; line-height: 1.2; margin: 0 0 12pt; font-weight: 700; }
+        h2 { font-size: 15pt; line-height: 1.25; margin: 14pt 0 6pt; font-weight: 700; page-break-after: avoid; }
+        h3 { font-size: 12.5pt; line-height: 1.25; margin: 10pt 0 5pt; font-weight: 700; page-break-after: avoid; }
+        p { margin: 0 0 5pt; }
+        ul, ol { margin: 0 0 6pt 20pt; padding-left: 14pt; }
+        li { margin: 0 0 2pt; }
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 7pt 0 9pt; font-size: 8.2pt; line-height: 1.25; page-break-inside: auto; }
+        thead { display: table-header-group; }
+        tr { page-break-inside: avoid; page-break-after: auto; }
+        th { background: #1F4E78; color: #fff; font-weight: 700; text-align: left; }
+        th, td { border: 0.6pt solid #D9D9D9; padding: 5pt 6pt; vertical-align: middle; overflow-wrap: anywhere; }
+        tbody tr:nth-child(even) td { background: #EAF2F8; }
+        tbody tr:nth-child(odd) td { background: #fff; }
+        code { font-family: Consolas, monospace; font-size: 0.92em; }
+        strong { font-weight: 700; }
+        </style></head><body>
+<h1>思政课展示问题汇报：多 AI 选题的同质合并与分类总结</h1>
+<h2>一、统计范围与合并原则</h2>
+<p>本次统计以 <code>Politics_Presentatioon</code> 文件夹中实际存在的 8 份问题设计材料为准，共约 69 条原始选题：</p>
+<table><thead><tr>
+<th>来源</th>
+<th>文件</th>
+<th>原始条目数（约）</th>
+</tr></thead><tbody>
+<tr>
+<td>Claude</td>
+<td><code>problem-design-report-claude-s5.md</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td><code>problem-design-report-deepseek.md</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>Gemini F3.6</td>
+<td><code>problem-design-report-gemini-f3.6.md</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td>Gemini F3.8</td>
+<td><code>problem-design-report-gemini-f3.8.md</code></td>
+<td>13</td>
+</tr>
+<tr>
+<td>Gemini P3.1</td>
+<td><code>problem-design-report-gemini-p3.1.md</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>GPT</td>
+<td><code>problem-design-report-gpt.md</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td>Kimi</td>
+<td><code>problem-design-report-kimi.md</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>Qwen</td>
+<td><code>problem-design-report-qwen.doc</code></td>
+<td>5</td>
+</tr>
+</tbody></table>
+<p>本版重点按“共同的现实矛盾、治理对象和价值冲突”合并，不再仅按表面关键词分类。例如：</p>
+<ul><li>“骑手算法压迫”和“AI 数据标注员权益”统一归入<strong>数字劳动与算法控制</strong>，但在主题下区分平台劳动和 AI 底层劳工两个场景。</li><li>“历史碳债务”“绿色新殖民主义”“热正义”“气候移民”统一归入<strong>气候风险与责任分配</strong>，分别标注全球、城市和个人迁移层面的表现。</li><li>“商业航天”“低轨卫星”“深海采矿”“地外资源”统一归入<strong>全球公地的商业圈占与治理</strong>。</li><li>“时间银行”“全职儿女”“机器人照护”“养老金代际契约”统一归入<strong>老龄化社会的照护责任与代际公平</strong>。</li></ul>
+<p>统计口径：同一 AI 在同一合并问题中只计 1 次；同一 AI 如果确实提出了不同的子问题，可以出现在多个合并主题中。因此各主题数量不能简单相加为 8。</p>
+<p>来源简称：Claude（C）、DeepSeek（D）、Gemini F3.6（G36）、Gemini F3.8（G38）、Gemini P3.1（P31）、GPT（G）、Kimi（K）、Qwen（Q）。</p>
+<h2>二、按事实同质性合并后的问题总表</h2>
+<table><thead><tr>
+<th>合并后的主问题</th>
+<th>AI 数量</th>
+<th>提及来源</th>
+<th>归并后的共同矛盾</th>
+<th>主要子场景</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>数字劳动与算法控制</strong></td>
+<td><strong>6</strong></td>
+<td>C、D、G36、G38、P31、K</td>
+<td>数字平台或 AI 系统通过算法、数据和计件规则控制劳动过程，劳动者缺少知情、协商和收益分享权</td>
+<td>骑手/网约车算法派单；算法抵抗；数据标注员、内容审核员等 AI 底层劳工</td>
+</tr>
+<tr>
+<td><strong>气候风险、绿色转型与责任分配</strong></td>
+<td><strong>8</strong></td>
+<td>C、D、G36、G38、P31、G、K、Q</td>
+<td>气候成本、资源风险和适应能力分配不均，发展权与减排责任如何平衡</td>
+<td>历史碳债务；绿色新殖民主义；关键矿产；碳市场公平；极端高温；气候移民</td>
+</tr>
+<tr>
+<td><strong>生成式 AI、信息真实性与认知/意识形态治理</strong></td>
+<td><strong>6</strong></td>
+<td>C、D、G36、P31、G、K</td>
+<td>AI 生成、推荐和深度伪造改变信息传播与公共认知，平台、政府和个人如何共同承担真实性责任</td>
+<td>AI 内容标识；深度伪造；数字水印与来源溯源；信息茧房；文化领导权</td>
+</tr>
+<tr>
+<td><strong>AI 对青年主体性、教育和社会交往的影响</strong></td>
+<td><strong>7</strong></td>
+<td>C、D、G38、P31、G、K、Q</td>
+<td>AI 工具、AI 伴侣和自动生成答案究竟促进人的发展，还是造成思考退化、情感商品化和社会原子化</td>
+<td>AI 课堂评价；数字公民素养；AI 伴侣；虚拟恋爱；Z 世代 AI 使用矛盾</td>
+</tr>
+<tr>
+<td><strong>数据/AI 主权与技术治理能力</strong></td>
+<td><strong>5</strong></td>
+<td>C、D、G36、K、Q</td>
+<td>数据、模型和关键技术由谁控制，数字化收益如何分配，国家如何保持技术自主与治理能力</td>
+<td>数据殖民；训练数据产权；数据收益回流；主权 AI；高风险模型审计；AI 军事误判</td>
+</tr>
+<tr>
+<td><strong>太空、深海等全球公地的商业圈占与治理</strong></td>
+<td><strong>5</strong></td>
+<td>C、D、G38、P31、K</td>
+<td>公共资源开发速度超过国际治理能力，“先到先得”是否造成新的圈地运动</td>
+<td>近地轨道拥堵；卫星频谱；月球/地外资源；深海采矿；全球公地信托</td>
+</tr>
+<tr>
+<td><strong>老龄化社会的照护责任、代际公平与数字包容</strong></td>
+<td><strong>4</strong></td>
+<td>C、D、G、K</td>
+<td>老龄化成本不能只看养老金和床位，还要看无偿照护时间、技术排斥、陪伴和尊严由谁承担</td>
+<td>时间银行；全职儿女；无偿照护；机器人照护；老年人数字遗弃</td>
+</tr>
+<tr>
+<td><strong>数字遗产、数字永生与逝者人格权</strong></td>
+<td><strong>3</strong></td>
+<td>D、G38、P31</td>
+<td>逝者账号、虚拟资产、数据记忆和 AI 复活形象如何继承、遗忘和受到人格保护</td>
+<td>数字遗嘱；数字遗产信托；AI 悼念；可继承的遗忘权</td>
+</tr>
+<tr>
+<td><strong>生命科技、基因伦理与生物资源权益</strong></td>
+<td><strong>3</strong></td>
+<td>D、G38、Q</td>
+<td>生物技术创新、科研资本和医疗资源分配如何服从生命尊严与公共利益，传统生物知识如何避免被剽窃</td>
+<td>基因增强；基因编辑事故；传统医药知识；遗传资源惠益分享</td>
+</tr>
+<tr>
+<td><strong>乡村发展中的资本进入、绿色项目与本地权益</strong></td>
+<td><strong>3</strong></td>
+<td>D、G38、P31</td>
+<td>外来资本、青年和数字游民进入乡村后，收益是否留在本地，风险是否转嫁给农户和原住民</td>
+<td>县域青年回流；光伏租赁；乡村生态绅士化；村集体能源合作社</td>
+</tr>
+<tr>
+<td><strong>国际金融秩序与金融主权</strong></td>
+<td><strong>2</strong></td>
+<td>C、K</td>
+<td>本币结算和数字货币跨境化是支付工具创新，还是国际金融规则和主权边界的重构</td>
+<td>金砖本币结算；数字人民币跨境；反洗钱和金融安全护栏</td>
+</tr>
+</tbody></table>
+<h2>三、各合并问题的内容总结</h2>
+<h3>1. 数字劳动与算法控制（6 个 AI）</h3>
+<p>这是最集中、也最容易形成现实案例的问题之一。共同核心不是“算法是否先进”，而是<strong>谁制定劳动规则、谁能修改规则、谁承担算法错误和安全风险</strong>。</p>
+<ul><li>平台劳动场景：算法派单、路线控制、超时处罚和顾客评价把劳动者置于黑箱规则之下。</li><li>AI 底层劳动场景：数据标注、内容审核和 RLHF 等工作支撑模型运行，却容易被计件化、碎片化和低可见化。</li><li>共同方案：算法协商、算法审计员、数字工会、劳动者参与的算法董事会、数字劳动产权追溯、异常天气降速免责和收益分享。</li><li>思政落点：马克思主义劳动价值论、以人民为中心、全过程人民民主、新就业形态劳动者保障、人的全面发展。</li></ul>
+<h3>2. 气候风险、绿色转型与责任分配（8 个 AI）</h3>
+<p>虽然各材料的标题不同，但矛盾高度一致：<strong>气候变化和绿色转型带来的成本、风险与机会并没有被平等分配</strong>。</p>
+<ul><li>全球层面：历史排放大国是否应承担更多责任；气候移民是否应拥有可迁移权利。</li><li>产业层面：锂、钴、镍等关键矿产和绿色供应链是否把全球南方锁定为原材料供应者。</li><li>制度层面：碳市场、碳边境标准和绿色认证是否形成新的准入歧视。</li><li>城市层面：极端高温下，户外劳动者、老年人等高暴露群体能否获得优先保护。</li><li>共同方案：气候债务补偿、债务换气候韧性、南南绿色认证联盟、技术开源、气候保险、“15 分钟清凉圈”和公共制冷网络。</li><li>思政落点：生态文明、共同但有区别的责任、全球发展不平衡、公平正义、人类命运共同体。</li></ul>
+<h3>3. 生成式 AI、信息真实性与认知/意识形态治理（6 个 AI）</h3>
+<p>这些材料共同追问：<strong>当信息可以低成本生成、个性化推送和伪造时，公共信任如何维持？</strong></p>
+<ul><li>内容真实性：AI 标签、隐式水印、元数据和来源链能否让受众识别生成内容。</li><li>认知安全：深度伪造和自动化情绪动员是否会破坏历史认知、政治互信和社会共识。</li><li>推荐治理：信息茧房、后真相和“看不见的课程表”如何塑造青年兴趣与价值判断。</li><li>共同方案：多模态内容溯源、来源标准互认、平台快速核验、公共推荐池、随机公共议题流和全民认知安全素养。</li></ul>
+<h3>4. AI 对青年主体性、教育和社会交往的影响（7 个 AI）</h3>
+<p>这里的不同表述本质上都在讨论：<strong>AI 是增强人的能力，还是替代人的思考、情感和公共交往？</strong></p>
+<ul><li>教育：生成式 AI 是否造成“答案平权”背后的思考退化；评价是否应从结果正确转向过程证据、提问迭代和口头答辩。</li><li>情感：AI 伴侣和虚拟恋爱是在缓解孤独，还是把情感关系平台化、私有化和商品化。</li><li>青年发展：Z 世代对 AI 既高频使用又深度抵触，数字公民教育如何兼顾工具理性和人文价值。</li><li>相关方案：AI 使用伦理档案、批判性提示素养、算法情感影响评估、社区共情实践和真实公共交往空间。</li></ul>
+<h3>5. 数据/AI 主权与技术治理能力（5 个 AI）</h3>
+<p>这一组问题共同关注<strong>数字时代的生产资料、技术标准和治理权掌握在谁手中</strong>。</p>
+<ul><li>数据主权：全球南方数据被平台抽取后，收益和模型能力是否回流来源地。</li><li>产权与分配：训练数据“合理使用”如何在创新、产权保护和数据贡献者收益之间平衡。</li><li>技术自主：主权 AI 模型、数字丝绸之路和技术标准竞争如何影响国家发展空间。</li><li>安全治理：高风险模型应否接受独立审计，军事 AI 出现误判时人类责任边界在哪里。</li><li>共同方案：数据合作社、收益回流基金、利益—权利双元共生、红队结果披露、模型独立审计和人类最终责任。</li></ul>
+<h3>6. 太空、深海等全球公地的商业圈占与治理（5 个 AI）</h3>
+<p>不同材料分别讨论近地轨道、卫星频谱、月球资源和深海采矿，但共同问题是：<strong>全球公共资源是否会在治理规则形成前被资本和强国先占</strong>。</p>
+<ul><li>共同风险：资源私有化、环境不可逆损害、发展中国家缺少进入机会、代际利益被透支。</li><li>共同方案：多边信托、资源配额、空间资源碳预算、公共责任基金、环境影响一票暂缓和公地开采许可证。</li><li>思政落点：人类命运共同体、总体国家安全、全球治理体系变革、代际正义。</li></ul>
+<h3>7. 老龄化社会的照护责任、代际公平与数字包容（4 个 AI）</h3>
+<p>这组材料共同把老龄化从“养老金够不够”推进到<strong>谁承担照护时间、情感劳动和技术适应成本</strong>。</p>
+<ul><li>家庭与社会：时间银行、照护劳动社保积分、社区互助和可携带照护账户。</li><li>技术与尊严：机器人照护应保留人类责任人和情感在场；数字化养老不能把不会使用技术的老人排除在外。</li><li>代际关系：现收现付养老金、全职儿女和无偿照护体现了代际契约与家庭责任的重新分配。</li></ul>
+<h3>8. 数字遗产、数字永生与逝者人格权（3 个 AI）</h3>
+<p>共同问题是：<strong>人的数字身份在死亡之后是否仍受人格、隐私、记忆和遗忘权保护</strong>。可以围绕账号继承、虚拟资产、AI 复活、平台删除权和数字遗嘱设计制度方案。</p>
+<h3>9. 生命科技、基因伦理与生物资源权益（3 个 AI）</h3>
+<p>材料分别提出基因增强、基因编辑事故和传统医药知识保护，但共同价值冲突是：<strong>科技创新和资本收益不能突破生命尊严、科研伦理和公平分享的底线</strong>。可从伦理审查、医疗资源分配、传统知识确权和遗传资源惠益分享展开。</p>
+<h3>10. 乡村发展中的资本进入、绿色项目与本地权益（3 个 AI）</h3>
+<p>乡村青年回流、光伏下乡和数字游民下乡的共同问题是：<strong>外来资源进入乡村后，是否真正形成了本地可持续发展，而不是只带来短期流量、租金争议和生活成本上升</strong>。可重点讨论村集体能源合作社、青年友好微生态、居住权和收益闭环。</p>
+<h2>四、仍然独立、暂不宜强行合并的低频问题</h2>
+<p>以下问题虽然与其他主题有一定关联，但核心矛盾或治理对象不同，继续单列更准确：</p>
+<table><thead><tr>
+<th>AI 数量</th>
+<th>独立问题</th>
+<th>来源</th>
+<th>适合的展示切口</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>核军控“护栏”消失后如何降低大国核误判</td>
+<td>GPT</td>
+<td>从核武器数量转向危机热线、核查、预警和风险降低机制</td>
+</tr>
+<tr>
+<td>1</td>
+<td>抗生素是否是一种跨代公共资源</td>
+<td>GPT</td>
+<td>以“同一健康”连接个人用药、医院、养殖、环境和全球治理</td>
+</tr>
+<tr>
+<td>1</td>
+<td>企业公益捐赠与“第三次分配”的悖论</td>
+<td>Claude</td>
+<td>讨论慈善是否缓解矛盾但延缓结构性分配改革</td>
+</tr>
+<tr>
+<td>1</td>
+<td>种业专利与粮食主权</td>
+<td>Claude</td>
+<td>从种源控制、技术殖民和农业自主可控切入</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Z 世代参与式冷漠与社区公共参与</td>
+<td>DeepSeek</td>
+<td>将圈层动员转化为社区议题众包和公共参与</td>
+</tr>
+<tr>
+<td>1</td>
+<td>国潮出海的文化折扣与价值共创</td>
+<td>DeepSeek</td>
+<td>从符号输出转向文化转译和共同生产</td>
+</tr>
+<tr>
+<td>1</td>
+<td>老旧小区加装电梯的楼层权益冲突</td>
+<td>Gemini F3.8</td>
+<td>用协商民主和空间权益置换解决基层调解困局</td>
+</tr>
+<tr>
+<td>1</td>
+<td>学术出版寡头与全球南方科研知识赤字</td>
+<td>Gemini F3.8</td>
+<td>讨论开放科学、知识公地和科技自立自强</td>
+</tr>
+</tbody></table>
+<h2>五、最终判断</h2>
+<p>按“事实同质性”合并后，最集中的共同问题是：</p>
+<ol><li><strong>气候风险与责任分配</strong>：8 个 AI 提到，覆盖全球气候治理、绿色产业和城市高温等不同层级。</li><li><strong>AI 对认知、青年主体性和教育社会交往的影响</strong>：相关材料几乎覆盖全部 AI 输出，但应按“信息真实性”和“人的主体性”两个子问题组织汇报，不能把所有 AI 议题混成一个空泛的“AI 利弊”。</li><li><strong>数字劳动与算法控制</strong>：6 个 AI 提到，平台骑手和 AI 底层劳工可以作为同一结构问题的两个案例。</li><li><strong>太空/深海全球公地治理</strong>：5 个 AI 提到，近地轨道、卫星频谱和深海采矿属于同一类“公地圈占”问题。</li><li><strong>老龄化照护与代际公平</strong>：4 个 AI 提到，养老金、照护时间、机器人照护和数字包容可以放在同一条责任分配主线下。</li></ol>
+<p>如果目标是选择一个既有共同材料、又能做出自己分析的展示题，建议优先考虑：</p>
+<ul><li><strong>AI 内容标识与信息真实性</strong>：材料多，且可以设计简单的标签实验；</li><li><strong>平台算法与数字劳动权益</strong>：现实案例具体，适合讨论劳动者参与规则制定；</li><li><strong>极端高温与气候公平</strong>：可把全球气候正义落到校园或城市公共服务；</li><li><strong>无偿照护时间与代际公平</strong>：民生关联强，容易形成有温度的课堂讨论；</li><li><strong>抗微生物药物耐药性</strong>：只有 GPT 明确提出，但差异化最强，适合做公共责任与全球健康治理。</li></ul>
+</body></html>

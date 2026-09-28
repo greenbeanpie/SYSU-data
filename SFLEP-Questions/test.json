@@ -1,136 +1,136 @@
 {
-  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/6-1.html",
+  "url": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/6-1.html",
   "sections": [
     {
       "name": "Vocabulary",
       "questions": [
         {
-          "question": "The artist has reproduced your facial features very well in this ___________.",
+          "question": "I followed him, _________ him in the snow until finally he got tired.",
           "options": {
-            "A": "portrait",
-            "B": "profile",
-            "C": "illustration",
-            "D": "demonstration"
+            "A": "trampling",
+            "B": "treading",
+            "C": "tracking",
+            "D": "hacking"
           },
-          "answer": "A",
-          "answer_text": "portrait",
+          "answer": "C",
+          "answer_text": "tracking",
           "number": 1,
           "section": "Vocabulary"
         },
         {
-          "question": "Detailed study of folk music from a variety of countries reveals many close __________.",
+          "question": "Lead can _________ in the body until toxic levels are reached.",
           "options": {
-            "A": "analogy",
-            "B": "parallels",
-            "C": "diversities",
-            "D": "variations"
+            "A": "accumulate",
+            "B": "stimulate",
+            "C": "dispel",
+            "D": "disperse"
           },
-          "answer": "B",
-          "answer_text": "parallels",
+          "answer": "A",
+          "answer_text": "accumulate",
           "number": 2,
           "section": "Vocabulary"
         },
         {
-          "question": "The carnival got off to a _________ trouble-free start with the police reporting only one arrest.",
+          "question": "He __________ to work by train every Tuesday and Friday.",
           "options": {
-            "A": "completely",
-            "B": "totally",
-            "C": "definitely",
-            "D": "virtually"
+            "A": "emigrates",
+            "B": "migrates",
+            "C": "transfers",
+            "D": "commutes"
           },
           "answer": "D",
-          "answer_text": "virtually",
+          "answer_text": "commutes",
           "number": 3,
           "section": "Vocabulary"
         },
         {
-          "question": "She is a popular designer in the town and has received many ________ to design public buildings.",
+          "question": "I didn’t know whether to _________ her silence as acceptance or refusal.",
           "options": {
-            "A": "commissions",
-            "B": "commitments",
-            "C": "commands",
-            "D": "commandments"
+            "A": "interpret",
+            "B": "instruct",
+            "C": "infer",
+            "D": "imply"
           },
           "answer": "A",
-          "answer_text": "commissions",
+          "answer_text": "interpret",
           "number": 4,
           "section": "Vocabulary"
         },
         {
-          "question": "The museum contains 6,000 ___________ and modern artworks.",
+          "question": "He said it was too early to ___________ the total financial impact of the hurricanes.",
           "options": {
-            "A": "rudimentary",
-            "B": "preliminary",
-            "C": "temporary",
-            "D": "contemporary"
+            "A": "qualify",
+            "B": "quantify",
+            "C": "amplify",
+            "D": "intensify"
           },
-          "answer": "D",
-          "answer_text": "contemporary",
+          "answer": "B",
+          "answer_text": "quantify",
           "number": 5,
           "section": "Vocabulary"
         },
         {
-          "question": "I think it may take some time before we can have an accurate _____________ of the damage.",
+          "question": "Almost half the population are ________ to vote in today’s election.",
           "options": {
-            "A": "consent",
-            "B": "assent",
-            "C": "assessment",
-            "D": "assassin"
+            "A": "sustainable",
+            "B": "feasible",
+            "C": "equitable",
+            "D": "eligible"
           },
-          "answer": "C",
-          "answer_text": "assessment",
+          "answer": "D",
+          "answer_text": "eligible",
           "number": 6,
           "section": "Vocabulary"
         },
         {
-          "question": "At the age of five he showed ____________ talent as a musician.",
+          "question": "Less than confident, she went to see a former teacher who assured her that the examiners would not ask __________ complicated questions.",
           "options": {
-            "A": "eccentric",
-            "B": "exceptional",
-            "C": "atypical",
-            "D": "abnormal"
+            "A": "moderately",
+            "B": "modestly",
+            "C": "overly",
+            "D": "overtly"
           },
-          "answer": "B",
-          "answer_text": "exceptional",
+          "answer": "C",
+          "answer_text": "overly",
           "number": 7,
           "section": "Vocabulary"
         },
         {
-          "question": "The evidence suggests that our sense of touch is programmed to __________ with age.",
+          "question": "Some futurologists, in particular, have taken this important moment to _________ and describe a new century to us.",
           "options": {
-            "A": "devalue",
-            "B": "demean",
-            "C": "diminish",
-            "D": "depreciate"
+            "A": "detect",
+            "B": "envision",
+            "C": "induce",
+            "D": "deduce"
           },
-          "answer": "C",
-          "answer_text": "diminish",
+          "answer": "B",
+          "answer_text": "envision",
           "number": 8,
           "section": "Vocabulary"
         },
         {
-          "question": "— What do you think of studying abroad?— I think it’s a great idea. _________ will offer you plenty of new opportunities. Are you planning on __________?",
+          "question": "— Do I need a Visa to visit Vietnam?— I think you may need a Visa on arrival, and you ___________________ of course.",
           "options": {
-            "A": "Studying abroad, going abroad",
-            "B": "This, the great idea",
-            "C": "It, too",
-            "D": "This, as well"
+            "A": "had better take your passport",
+            "B": "will be OK",
+            "C": "must take your passport",
+            "D": "are ready"
           },
-          "answer": "A",
-          "answer_text": "Studying abroad, going abroad",
+          "answer": "C",
+          "answer_text": "must take your passport",
           "number": 9,
           "section": "Vocabulary"
         },
         {
-          "question": "— In your interview, you seemed to talk a lot about keeping business reputation in good shape.— It’s not easy to keep business reputation. ___________ I’d like to illustrate this point by quoting Warren Buffet “It takes 20 years to build a reputation and five minutes to ruin it.”",
+          "question": "— Lisa wins the first prize in the English speech contest of her college.— _____________________________. I’m so happy for her.",
           "options": {
-            "A": "You know?",
-            "B": "Why?",
-            "C": "That is why.",
-            "D": "You can never tell."
+            "A": "Really? That's really wonderful",
+            "B": "Certainly",
+            "C": "That’s for sure",
+            "D": "Absolutely"
           },
-          "answer": "B",
-          "answer_text": "Why?",
+          "answer": "A",
+          "answer_text": "Really? That's really wonderful",
           "number": 10,
           "section": "Vocabulary"
         }
@@ -143,142 +143,142 @@
         {
           "question": null,
           "options": {
-            "A": "There are not enough efficient managers.",
-            "B": "It lacks in guidelines for new employees.",
-            "C": "The conference schedule should change immediately.",
-            "D": "It is short of representatives for conferences."
+            "A": "Help her prepare the presentation.",
+            "B": "Give her extra time to finish the report.",
+            "C": "Give her some advice on doing the report.",
+            "D": "Hand in her report next Wednesday."
           },
-          "answer": "D",
-          "answer_text": "It is short of representatives for conferences.",
+          "answer": "B",
+          "answer_text": "Give her extra time to finish the report.",
           "number": 1,
           "section": "Long Conversation",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-longconversation.mp3"
         },
         {
           "question": null,
           "options": {
-            "A": "Because she is on the executive staff.",
-            "B": "Because she is familiar with the company.",
-            "C": "Because she has knowledge of management.",
-            "D": "Because she has made outstanding achievements."
+            "A": "The professor will often extend the time limit for assignments.",
+            "B": "The students will gain extra scores for handing in assignments ahead of time.",
+            "C": "The professor will penalize lightly for late assignments.",
+            "D": "The students will lose scores for late assignments."
           },
-          "answer": "C",
-          "answer_text": "Because she has knowledge of management.",
+          "answer": "D",
+          "answer_text": "The students will lose scores for late assignments.",
           "number": 2,
           "section": "Long Conversation",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-longconversation.mp3"
         },
         {
           "question": null,
           "options": {
-            "A": "Print materials for visitors.",
-            "B": "Study referential reports.",
-            "C": "Ask Sally to make arrangements.",
-            "D": "Apply to the chief executive."
+            "A": "Sympathetic.",
+            "B": "Skeptical.",
+            "C": "Grateful.",
+            "D": "Indifferent."
           },
-          "answer": "B",
-          "answer_text": "Study referential reports.",
+          "answer": "A",
+          "answer_text": "Sympathetic.",
           "number": 3,
           "section": "Long Conversation",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-longconversation.mp3"
         },
         {
           "question": null,
           "options": {
-            "A": "Confident.",
-            "B": "Shocked.",
-            "C": "Nervous.",
-            "D": "Reluctant."
-          },
-          "answer": "A",
-          "answer_text": "Confident.",
-          "number": 4,
-          "section": "Long Conversation",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-longconversation.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "They think they are going to get clear-cut assignments.",
-            "B": "They have to ask, “What can I help with?”",
-            "C": "They empty the full supply closet.",
-            "D": "They avoid taking on a project everyone else is avoiding."
-          },
-          "answer": "A",
-          "answer_text": "They think they are going to get clear-cut assignments.",
-          "number": 5,
-          "section": "Passage",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "Respect to people.",
-            "B": "The company’s reputation.",
-            "C": "Their own benefit.",
-            "D": "Nothing."
-          },
-          "answer": "A",
-          "answer_text": "Respect to people.",
-          "number": 6,
-          "section": "Passage",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "Coworkers are your best friends.",
-            "B": "Coworkers are not worth trust.",
-            "C": "It’s no good treating your coworkers like any other friends.",
-            "D": "It’s no good hanging out with coworkers after work."
-          },
-          "answer": "C",
-          "answer_text": "It’s no good treating your coworkers like any other friends.",
-          "number": 7,
-          "section": "Passage",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-passage.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "People who suffered from heart disease.",
-            "B": "People who suffered from a mental disease.",
-            "C": "People who suffered from a muscle-wasting disease.",
-            "D": "People who suffered from a muscle-twisting disease."
-          },
-          "answer": "C",
-          "answer_text": "People who suffered from a muscle-wasting disease.",
-          "number": 8,
-          "section": "Lecture",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
-        },
-        {
-          "question": null,
-          "options": {
-            "A": "The business owner’s name.",
-            "B": "A brand name of oil.",
-            "C": "A branch company of Shell.",
-            "D": "An office of the company."
+            "A": "He lost everything including his computer.",
+            "B": "He suffered from a serious car accident.",
+            "C": "He went abroad to join his family.",
+            "D": "He was transferred to another class."
           },
           "answer": "B",
-          "answer_text": "A brand name of oil.",
-          "number": 9,
-          "section": "Lecture",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
+          "answer_text": "He suffered from a serious car accident.",
+          "number": 4,
+          "section": "Long Conversation",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-longconversation.mp3"
         },
         {
           "question": null,
           "options": {
-            "A": "It’s a tough job to build and maintain a company’s reputation.",
-            "B": "It’s easy to establish, build, and maintain a company’s reputation.",
-            "C": "If a company has a good reputation, everything becomes easy.",
-            "D": "Shell has made little effort to build and maintain its reputation."
+            "A": "It records how many hours you sleep each night.",
+            "B": "It collects personal data and leads to self-improvement.",
+            "C": "It watches your eating habits.",
+            "D": "It increases your movement."
+          },
+          "answer": "B",
+          "answer_text": "It collects personal data and leads to self-improvement.",
+          "number": 5,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "We depend too much on them.",
+            "B": "They do harm to people’s health.",
+            "C": "Self-tracking is easy today.",
+            "D": "Equipment is necessary to do self-tracking."
+          },
+          "answer": "C",
+          "answer_text": "Self-tracking is easy today.",
+          "number": 6,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "Two magazine editors.",
+            "B": "Athletes and their coaches.",
+            "C": "Doctors and their patients.",
+            "D": "Scientists from Data Speaks Health Solutions."
           },
           "answer": "A",
-          "answer_text": "It’s a tough job to build and maintain a company’s reputation.",
+          "answer_text": "Two magazine editors.",
+          "number": 7,
+          "section": "Passage",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-passage.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "How culture changes a language.",
+            "B": "How war changes a language.",
+            "C": "How technology influences a language.",
+            "D": "How life influences a language."
+          },
+          "answer": "B",
+          "answer_text": "How war changes a language.",
+          "number": 8,
+          "section": "Lecture",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-lecture.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "They would think phone conversations should be pretty private.",
+            "B": "They would think phone conversations could be made in public.",
+            "C": "They would think phone conversations should be made in the daytime.",
+            "D": "They would think phone conversations should be done quickly."
+          },
+          "answer": "A",
+          "answer_text": "They would think phone conversations should be pretty private.",
+          "number": 9,
+          "section": "Lecture",
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-lecture.mp3"
+        },
+        {
+          "question": null,
+          "options": {
+            "A": "We are too busy to talk for long.",
+            "B": "We talk with each other a lot.",
+            "C": "We become more impatient.",
+            "D": "We want to save money."
+          },
+          "answer": "D",
+          "answer_text": "We want to save money.",
           "number": 10,
           "section": "Lecture",
-          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/7/st-lecture.mp3"
+          "audio": "https://centercourseware.sflep.com/New%20College%20English%20Viewing%20Listening%20Speaking%204/data/8/st-lecture.mp3"
         }
       ],
       "direction": "In this section, you will hear one long conversation. At the end of the conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D)."

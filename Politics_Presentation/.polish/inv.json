@@ -1,0 +1,2466 @@
+[
+ {
+  "slide": 1,
+  "slot": "shape0/p0",
+  "text": "01",
+  "nruns": 1,
+  "idx": 0
+ },
+ {
+  "slide": 1,
+  "slot": "shape2/p0",
+  "text": "科技进步",
+  "nruns": 1,
+  "idx": 1
+ },
+ {
+  "slide": 1,
+  "slot": "shape3/p0",
+  "text": "劳动者待遇会更好吗？",
+  "nruns": 1,
+  "idx": 2
+ },
+ {
+  "slide": 1,
+  "slot": "shape4/p0",
+  "text": "以AI与算法管理为例的马克思主义分析",
+  "nruns": 1,
+  "idx": 3
+ },
+ {
+  "slide": 1,
+  "slot": "shape5/p0",
+  "text": "收入    工时    压力    发展机会",
+  "nruns": 1,
+  "idx": 4
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p0",
+  "text": "演讲稿（约55秒）",
+  "nruns": 1,
+  "idx": 5
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 6
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p2",
+  "text": "各位老师、同学，大家好。",
+  "nruns": 1,
+  "idx": 7
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 8
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p4",
+  "text": "今天，我们想请大家想一想：当机器越来越聪明，劳动者的生活会不会也越来越好？",
+  "nruns": 1,
+  "idx": 9
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 10
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p6",
+  "text": "现在，AI能帮助我们整理资料、撰写文案，也能辅助企业安排生产、分配订单。很多过去费时费力的工作，确实变得容易了。但走进真实的工作场景，我们还会遇到另一组问题：效率提高以后，工资有没有增加？下班有没有更准时？工作压力有没有减轻？",
+  "nruns": 1,
+  "idx": 11
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 12
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p8",
+  "text": "这些问题，与我们未来的职业生活息息相关。我们今天讨论的“待遇”，也正是这个意义上的待遇：既有收入和保障，也有休息、压力，以及一个人继续成长的机会。带着这些问题，让我们一起看看，科技进步究竟怎样影响劳动者。",
+  "nruns": 1,
+  "idx": 13
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 14
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 15
+ },
+ {
+  "slide": 1,
+  "slot": "notes/p11",
+  "text": "本页为小组的问题或总结，依据前述论证。",
+  "nruns": 1,
+  "idx": 16
+ },
+ {
+  "slide": 2,
+  "slot": "shape0/p0",
+  "text": "技术进步的两面：劳动者得到什么？",
+  "nruns": 1,
+  "idx": 17
+ },
+ {
+  "slide": 2,
+  "slot": "shape1/p0",
+  "text": "02",
+  "nruns": 1,
+  "idx": 18
+ },
+ {
+  "slide": 2,
+  "slot": "shape2/p0",
+  "text": "[1] Brynjolfsson等，Generative AI at Work，QJE，2025；[2] Jiang等，AI and the Extended Workday，2025（工作论文）",
+  "nruns": 1,
+  "idx": 19
+ },
+ {
+  "slide": 2,
+  "slot": "shape2/p1",
+  "text": "[6]《互联网信息服务算法推荐管理规定》第二十条，2022年施行。表格为综合分析，风险并非必然发生。",
+  "nruns": 1,
+  "idx": 20
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r0c0/p0",
+  "text": "AI辅助：可能的改善",
+  "nruns": 1,
+  "idx": 21
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r0c1/p0",
+  "text": "“AI压迫”：需要防范的风险",
+  "nruns": 1,
+  "idx": 22
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r1c0/p0",
+  "text": "提升能力与生产率[1]",
+  "nruns": 2,
+  "idx": 23
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r1c1/p0",
+  "text": "工作时间延长[2]",
+  "nruns": 2,
+  "idx": 24
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r2c0/p0",
+  "text": "减轻重复劳动、改善工时",
+  "nruns": 1,
+  "idx": 25
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r2c1/p0",
+  "text": "休闲时间减少[2]",
+  "nruns": 2,
+  "idx": 26
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r3c0/p0",
+  "text": "增收与职业发展的空间",
+  "nruns": 1,
+  "idx": 27
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r3c1/p0",
+  "text": "收益分配失衡、技能依赖",
+  "nruns": 1,
+  "idx": 28
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r4c0/p0",
+  "text": "更合理的工作调度",
+  "nruns": 1,
+  "idx": 29
+ },
+ {
+  "slide": 2,
+  "slot": "tbl3.r4c1/p0",
+  "text": "过度控制、申诉困难[6]",
+  "nruns": 2,
+  "idx": 30
+ },
+ {
+  "slide": 2,
+  "slot": "shape4/p0",
+  "text": "结果取决于如何应用技术，以及如何组织劳动和分配收益",
+  "nruns": 1,
+  "idx": 31
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p0",
+  "text": "演讲稿（约60秒）",
+  "nruns": 1,
+  "idx": 32
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 33
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p2",
+  "text": "同样一套AI工具，可能带来两种很不一样的工作体验。",
+  "nruns": 1,
+  "idx": 34
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 35
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p4",
+  "text": "对一名刚入职的员工来说，它可以帮助自己迅速熟悉业务，减少重复操作，把更多精力放在真正需要判断的问题上。但另一方面，当“有了AI就应该做得更多”逐渐成为新的要求，工作量也可能随之增加。工具越来越方便，休息的边界却越来越模糊。",
+  "nruns": 1,
+  "idx": 36
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 37
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p6",
+  "text": "所以，一个人完全可能同时感受到帮助和压力：能力确实提高了，工作却未必轻松了。屏幕上“AI压迫”这个比较鲜明的说法，指的就是劳动强化、过度控制和收益分配失衡等问题。它背后值得追问的，是人怎样安排技术、怎样安排劳动。",
+  "nruns": 1,
+  "idx": 38
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 39
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p8",
+  "text": "我们先来看，AI究竟已经给劳动者带来了哪些真实的帮助。",
+  "nruns": 1,
+  "idx": 40
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 41
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 42
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p11",
+  "text": "[1] Brynjolfsson, Li & Raymond. Generative AI at Work. QJE 140(2), 2025, 889–942. https://doi.org/10.1093/qje/qjae044",
+  "nruns": 1,
+  "idx": 43
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p12",
+  "text": "https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work",
+  "nruns": 1,
+  "idx": 44
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p13",
+  "text": "",
+  "nruns": 1,
+  "idx": 45
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p14",
+  "text": "[2] Jiang, Park, Xiao & Zhang. AI and the Extended Workday: Productivity, Contracting Efficiency, and Distribution of Rents. NBER Working Paper 33536 (2025), working paper. Page data use author draft dated 2025-02-25, Introduction and empirical analysis. https://www.nber.org/papers/w33536",
+  "nruns": 1,
+  "idx": 46
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p15",
+  "text": "Author paper hosted by AFA: https://afajof.org/management/viewp.php?n=139692",
+  "nruns": 1,
+  "idx": 47
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p16",
+  "text": "",
+  "nruns": 1,
+  "idx": 48
+ },
+ {
+  "slide": 2,
+  "slot": "notes/p17",
+  "text": "[6] 《互联网信息服务算法推荐管理规定》，2022年3月1日起施行，第二十条。https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+  "nruns": 1,
+  "idx": 49
+ },
+ {
+  "slide": 3,
+  "slot": "shape0/p0",
+  "text": "能力与生产率：AI已经带来的帮助",
+  "nruns": 1,
+  "idx": 50
+ },
+ {
+  "slide": 3,
+  "slot": "shape1/p0",
+  "text": "03",
+  "nruns": 1,
+  "idx": 51
+ },
+ {
+  "slide": 3,
+  "slot": "shape2/p0",
+  "text": "[1] Brynjolfsson、Li、Raymond，Generative AI at Work，QJE 140(2)，2025，889–942。",
+  "nruns": 1,
+  "idx": 52
+ },
+ {
+  "slide": 3,
+  "slot": "shape2/p1",
+  "text": "指标为每小时解决问题数，不能直接解释为工资涨幅。",
+  "nruns": 1,
+  "idx": 53
+ },
+ {
+  "slide": 3,
+  "slot": "shape3/p0",
+  "text": "+15%",
+  "nruns": 1,
+  "idx": 54
+ },
+ {
+  "slide": 3,
+  "slot": "shape4/p0",
+  "text": "平均生产率[1]",
+  "nruns": 2,
+  "idx": 55
+ },
+ {
+  "slide": 3,
+  "slot": "shape5/p0",
+  "text": "5,172名客服[1]",
+  "nruns": 2,
+  "idx": 56
+ },
+ {
+  "slide": 3,
+  "slot": "shape6/p0",
+  "text": "AI提供实时建议",
+  "nruns": 1,
+  "idx": 57
+ },
+ {
+  "slide": 3,
+  "slot": "shape7/p0",
+  "text": "新手和较低技能员工",
+  "nruns": 1,
+  "idx": 58
+ },
+ {
+  "slide": 3,
+  "slot": "shape7/p1",
+  "text": "通常获益更多[1]",
+  "nruns": 2,
+  "idx": 59
+ },
+ {
+  "slide": 3,
+  "slot": "shape8/p0",
+  "text": "能力提升之后，报酬与职业发展如何跟上？",
+  "nruns": 1,
+  "idx": 60
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p0",
+  "text": "演讲稿（约60秒）",
+  "nruns": 1,
+  "idx": 61
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 62
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p2",
+  "text": "请大家看屏幕上的百分之十五。",
+  "nruns": 1,
+  "idx": 63
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 64
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p4",
+  "text": "《经济学季刊》发表的一项研究，分析了五千一百七十二名客服人员的工作。引入生成式AI辅助后，员工每小时解决的问题数量平均提高了约百分之十五。其中，新手和较低技能员工获得的帮助往往更大。",
+  "nruns": 1,
+  "idx": 65
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 66
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p6",
+  "text": "这意味着，面对客户的问题，新员工能够更方便地获得回答建议，一些原本需要慢慢积累的经验，也更容易被他们掌握。对刚进入职场的人来说，这样的帮助很有价值。",
+  "nruns": 1,
+  "idx": 67
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 68
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p8",
+  "text": "不过，如果我们站在员工的角度，还会关心下一步：我能够处理更多问题了，报酬会不会提高？有没有机会接受更好的培训，承担更有发展空间的工作？",
+  "nruns": 1,
+  "idx": 69
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 70
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p10",
+  "text": "这项研究给出了生产率提高的证据。至于这些进步怎样进入劳动者的工资单和职业生涯，还需要继续追问。",
+  "nruns": 1,
+  "idx": 71
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p11",
+  "text": "",
+  "nruns": 1,
+  "idx": 72
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p12",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 73
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p13",
+  "text": "[1] Brynjolfsson, Li & Raymond. Generative AI at Work. QJE 140(2), 2025, 889–942. https://doi.org/10.1093/qje/qjae044",
+  "nruns": 1,
+  "idx": 74
+ },
+ {
+  "slide": 3,
+  "slot": "notes/p14",
+  "text": "https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work",
+  "nruns": 1,
+  "idx": 75
+ },
+ {
+  "slide": 4,
+  "slot": "shape0/p0",
+  "text": "工时与压力：AI的影响超出任务效率",
+  "nruns": 1,
+  "idx": 76
+ },
+ {
+  "slide": 4,
+  "slot": "shape1/p0",
+  "text": "04",
+  "nruns": 1,
+  "idx": 77
+ },
+ {
+  "slide": 4,
+  "slot": "shape2/p0",
+  "text": "[2] Jiang等，AI and the Extended Workday，NBER WP 33536，2025（工作论文，采用2025-02-25稿）。",
+  "nruns": 1,
+  "idx": 78
+ },
+ {
+  "slide": 4,
+  "slot": "shape2/p1",
+  "text": "美国时间使用调查；职业AI暴露程度不等于实际使用AI。结果不能作为每个劳动者的固定因果效应。",
+  "nruns": 1,
+  "idx": 79
+ },
+ {
+  "slide": 4,
+  "slot": "shape3/p0",
+  "text": "2004–2023",
+  "nruns": 1,
+  "idx": 80
+ },
+ {
+  "slide": 4,
+  "slot": "shape4/p0",
+  "text": "美国时间使用调查[2]",
+  "nruns": 2,
+  "idx": 81
+ },
+ {
+  "slide": 4,
+  "slot": "shape5/p0",
+  "text": "比较职业AI暴露程度",
+  "nruns": 1,
+  "idx": 82
+ },
+ {
+  "slide": 4,
+  "slot": "shape5/p1",
+  "text": "与工作、休闲时间的关系",
+  "nruns": 1,
+  "idx": 83
+ },
+ {
+  "slide": 4,
+  "slot": "shape6/p0",
+  "text": "更长工时[2]",
+  "nruns": 2,
+  "idx": 84
+ },
+ {
+  "slide": 4,
+  "slot": "shape7/p0",
+  "text": "较高AI暴露与工时增加相关",
+  "nruns": 1,
+  "idx": 85
+ },
+ {
+  "slide": 4,
+  "slot": "shape8/p0",
+  "text": "更少休闲[2]",
+  "nruns": 2,
+  "idx": 86
+ },
+ {
+  "slide": 4,
+  "slot": "shape9/p0",
+  "text": "工作与生活的平衡可能受损",
+  "nruns": 1,
+  "idx": 87
+ },
+ {
+  "slide": 4,
+  "slot": "shape10/p0",
+  "text": "分配与议价[2]",
+  "nruns": 2,
+  "idx": 88
+ },
+ {
+  "slide": 4,
+  "slot": "shape11/p0",
+  "text": "议价能力影响生产率收益分享",
+  "nruns": 1,
+  "idx": 89
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p0",
+  "text": "演讲稿（约70秒）",
+  "nruns": 1,
+  "idx": 90
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 91
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p2",
+  "text": "能力增强以后，人们会不会少工作一些、多休息一些？一项关于美国劳动者的研究，给出了值得思考的结果。",
+  "nruns": 1,
+  "idx": 92
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 93
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p4",
+  "text": "研究者利用二〇〇四年至二〇二三年的时间使用调查，比较不同职业受到AI影响的程度，以及劳动者怎样分配工作和休闲时间。他们发现，受到AI影响较大的职业，与更长的工时、更少的休闲存在联系。在AI更能增强人类工作能力的岗位上，这种联系更加明显。",
+  "nruns": 1,
+  "idx": 94
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 95
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p6",
+  "text": "为什么更有能力，反而可能工作得更久？论文提出，生产能力增强之后，企业和市场可能期待更多产出，而劳动者能分享多少收益，也受到议价能力的影响。",
+  "nruns": 1,
+  "idx": 96
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 97
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p8",
+  "text": "需要留意的是，这篇工作论文比较的是职业受到AI影响的程度，不能据此认定某个人用了AI就一定会加班。但它足以提醒我们：评价技术带来的变化，除了看完成了多少工作，还要看劳动者为此投入了多少时间。",
+  "nruns": 1,
+  "idx": 98
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 99
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 100
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p11",
+  "text": "[2] Jiang, Park, Xiao & Zhang. AI and the Extended Workday: Productivity, Contracting Efficiency, and Distribution of Rents. NBER Working Paper 33536 (2025), working paper. Page data use author draft dated 2025-02-25, Introduction and empirical analysis. https://www.nber.org/papers/w33536",
+  "nruns": 1,
+  "idx": 101
+ },
+ {
+  "slide": 4,
+  "slot": "notes/p12",
+  "text": "Author paper hosted by AFA: https://afajof.org/management/viewp.php?n=139692",
+  "nruns": 1,
+  "idx": 102
+ },
+ {
+  "slide": 5,
+  "slot": "shape0/p0",
+  "text": "管理与自主权：算法如何进入劳动过程",
+  "nruns": 1,
+  "idx": 103
+ },
+ {
+  "slide": 5,
+  "slot": "shape1/p0",
+  "text": "05",
+  "nruns": 1,
+  "idx": 104
+ },
+ {
+  "slide": 5,
+  "slot": "shape2/p0",
+  "text": "[3] 人民政协网《回应两会呼声，政企协同推进骑手权益保障》，新华网转载，2026-03-12。",
+  "nruns": 1,
+  "idx": 105
+ },
+ {
+  "slide": 5,
+  "slot": "shape2/p1",
+  "text": "[6]《互联网信息服务算法推荐管理规定》第二十条，2022年施行。算法管理并不都使用AI。",
+  "nruns": 1,
+  "idx": 106
+ },
+ {
+  "slide": 5,
+  "slot": "shape3/p0",
+  "text": "以骑手为例",
+  "nruns": 1,
+  "idx": 107
+ },
+ {
+  "slide": 5,
+  "slot": "shape4/p0",
+  "text": "技术层面",
+  "nruns": 1,
+  "idx": 108
+ },
+ {
+  "slide": 5,
+  "slot": "shape5/p0",
+  "text": "预测、匹配、调度",
+  "nruns": 1,
+  "idx": 109
+ },
+ {
+  "slide": 5,
+  "slot": "shape6/p0",
+  "text": "劳动关系层面",
+  "nruns": 1,
+  "idx": 110
+ },
+ {
+  "slide": 5,
+  "slot": "shape7/p0",
+  "text": "报酬、考核、申诉[6]",
+  "nruns": 2,
+  "idx": 111
+ },
+ {
+  "slide": 5,
+  "slot": "shape8/p0",
+  "text": "规则可以改变",
+  "nruns": 1,
+  "idx": 112
+ },
+ {
+  "slide": 5,
+  "slot": "shape9/p0",
+  "text": "据报道，美团已于2025年底取消超时罚款[3]",
+  "nruns": 2,
+  "idx": 113
+ },
+ {
+  "slide": 5,
+  "slot": "shape10/p0",
+  "text": "评价重点：收入、强度与表达意见的空间是否改善",
+  "nruns": 1,
+  "idx": 114
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p0",
+  "text": "演讲稿（约65秒）",
+  "nruns": 1,
+  "idx": 115
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 116
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p2",
+  "text": "大家点外卖时，通常最关心“还有多久送到”。而对骑手来说，手机上的时间，还关系着接下来怎样跑、这一单能赚多少，以及遇到意外时有没有解释的机会。",
+  "nruns": 1,
+  "idx": 117
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 118
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p4",
+  "text": "更准确的路线和送达预测，当然能提供帮助。但如果商家出餐慢了，或者送餐时遇到门禁，这些耽误应该怎样处理？留多少缓冲，怎样考核，申诉找谁，都会直接影响骑手的工作感受。",
+  "nruns": 1,
+  "idx": 119
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 120
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p6",
+  "text": "这些规则也在改变。根据二〇二六年三月的报道，美团已于二〇二五年底取消超时罚款，改用积分机制。接下来，骑手们真正关心的，仍然是收入能否更稳定、压力能否减轻，以及自己的意见能否得到回应。",
+  "nruns": 1,
+  "idx": 121
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 122
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p8",
+  "text": "从骑手身上，我们也能想到更多岗位：当工作越来越多地由系统安排时，劳动者是否仍有了解规则、参与协商的机会？这个问题，关系到每一个在技术环境中工作的人。",
+  "nruns": 1,
+  "idx": 123
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 124
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 125
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p11",
+  "text": "[3] 人民政协网，新华网转载，2026-03-12。《回应两会呼声，政企协同推进骑手权益保障》。https://www1.xinhuanet.com/tech/20260312/a72061e14384426188c7c41ea1a3914b/c.html",
+  "nruns": 1,
+  "idx": 126
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p12",
+  "text": "美团配送预测公开说明：https://www.meituan.com/news/NN250825131002446",
+  "nruns": 1,
+  "idx": 127
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p13",
+  "text": "",
+  "nruns": 1,
+  "idx": 128
+ },
+ {
+  "slide": 5,
+  "slot": "notes/p14",
+  "text": "[6] 《互联网信息服务算法推荐管理规定》，2022年3月1日起施行，第二十条。https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+  "nruns": 1,
+  "idx": 129
+ },
+ {
+  "slide": 6,
+  "slot": "shape0/p0",
+  "text": "收入与工时：技术变化未必立即体现为待遇改善",
+  "nruns": 1,
+  "idx": 130
+ },
+ {
+  "slide": 6,
+  "slot": "shape1/p0",
+  "text": "06",
+  "nruns": 1,
+  "idx": 131
+ },
+ {
+  "slide": 6,
+  "slot": "shape2/p0",
+  "text": "[9] Humlum、Vestergaard，Still Waters, Rapid Currents，NBER WP 33777，2026年3月修订（工作论文）。",
+  "nruns": 1,
+  "idx": 132
+ },
+ {
+  "slide": 6,
+  "slot": "shape2/p1",
+  "text": "丹麦AI使用调查与行政劳动记录。结论限于研究期与研究场景，不代表长期无影响。",
+  "nruns": 1,
+  "idx": 133
+ },
+ {
+  "slide": 6,
+  "slot": "shape3/p0",
+  "text": "任务已经改变[9]",
+  "nruns": 2,
+  "idx": 134
+ },
+ {
+  "slide": 6,
+  "slot": "shape4/p0",
+  "text": "AI使用扩大",
+  "nruns": 1,
+  "idx": 135
+ },
+ {
+  "slide": 6,
+  "slot": "shape4/p1",
+  "text": "新增生成、监督与整合任务",
+  "nruns": 1,
+  "idx": 136
+ },
+ {
+  "slide": 6,
+  "slot": "shape5/p0",
+  "text": "收入与工时[9]",
+  "nruns": 2,
+  "idx": 137
+ },
+ {
+  "slide": 6,
+  "slot": "shape6/p0",
+  "text": "研究期内",
+  "nruns": 1,
+  "idx": 138
+ },
+ {
+  "slide": 6,
+  "slot": "shape6/p1",
+  "text": "收入和登记工时未见显著变化",
+  "nruns": 1,
+  "idx": 139
+ },
+ {
+  "slide": 6,
+  "slot": "shape7/p0",
+  "text": "研究可排除幅度超过约2%的收入或登记工时效应[9]",
+  "nruns": 2,
+  "idx": 140
+ },
+ {
+  "slide": 6,
+  "slot": "shape8/p0",
+  "text": "生产表现、工作体验与待遇，需要分别观察",
+  "nruns": 1,
+  "idx": 141
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p0",
+  "text": "演讲稿（约70秒）",
+  "nruns": 1,
+  "idx": 142
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 143
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p2",
+  "text": "再把目光转向丹麦。当地的一项研究，把劳动者使用AI的调查与行政劳动记录放在一起分析，发现了一个有意思的现象：工作内容已经在变，收入和登记工时却还没有出现显著变化。研究还能够排除幅度超过约百分之二的影响。",
+  "nruns": 1,
+  "idx": 144
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 145
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p4",
+  "text": "也就是说，在研究观察的这段时间里，人们已经开始承担生成内容、监督AI等新任务，但这些变化还没有明显反映到收入和工时上。",
+  "nruns": 1,
+  "idx": 146
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 147
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p6",
+  "text": "大家可能会问：这与刚才美国研究的发现，为什么不一样？因为它们研究的国家、时期和指标并不相同。一项关注职业受到AI影响的程度，另一项结合实际使用调查和劳动记录来分析。",
+  "nruns": 1,
+  "idx": 148
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 149
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p8",
+  "text": "这种差别恰恰说明，AI对待遇的影响会因具体条件而异。我们需要同时关心工资单上的数字、实际工作的时间，以及人在工作中的感受。",
+  "nruns": 1,
+  "idx": 150
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 151
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 152
+ },
+ {
+  "slide": 6,
+  "slot": "notes/p11",
+  "text": "[9] Humlum & Vestergaard. Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI. NBER Working Paper 33777, May 2025, revised March 2026. https://www.nber.org/papers/w33777",
+  "nruns": 1,
+  "idx": 153
+ },
+ {
+  "slide": 7,
+  "slot": "shape0/p0",
+  "text": "生产力与生产关系：进步怎样转化为待遇",
+  "nruns": 1,
+  "idx": 154
+ },
+ {
+  "slide": 7,
+  "slot": "shape1/p0",
+  "text": "07",
+  "nruns": 1,
+  "idx": 155
+ },
+ {
+  "slide": 7,
+  "slot": "shape2/p0",
+  "text": "[4] 马克思《资本论》第一卷，第十三章“机器和大工业”。",
+  "nruns": 1,
+  "idx": 156
+ },
+ {
+  "slide": 7,
+  "slot": "shape2/p1",
+  "text": "[5] 国务院《关于深入实施“人工智能+”行动的意见》，国发〔2025〕11号。页面为理论联系与当代分析。",
+  "nruns": 1,
+  "idx": 157
+ },
+ {
+  "slide": 7,
+  "slot": "shape3/p0",
+  "text": "生产力",
+  "nruns": 1,
+  "idx": 158
+ },
+ {
+  "slide": 7,
+  "slot": "shape4/p0",
+  "text": "工具与技能进步",
+  "nruns": 1,
+  "idx": 159
+ },
+ {
+  "slide": 7,
+  "slot": "shape4/p1",
+  "text": "生产能力与协作效率提高",
+  "nruns": 1,
+  "idx": 160
+ },
+ {
+  "slide": 7,
+  "slot": "shape5/p0",
+  "text": "生产关系",
+  "nruns": 1,
+  "idx": 161
+ },
+ {
+  "slide": 7,
+  "slot": "shape6/p0",
+  "text": "谁控制生产资料？",
+  "nruns": 1,
+  "idx": 162
+ },
+ {
+  "slide": 7,
+  "slot": "shape6/p1",
+  "text": "谁组织劳动、参与分配？",
+  "nruns": 1,
+  "idx": 163
+ },
+ {
+  "slide": 7,
+  "slot": "shape7/p0",
+  "text": "技术的社会效果，与其应用的社会关系相联系[4]",
+  "nruns": 2,
+  "idx": 164
+ },
+ {
+  "slide": 7,
+  "slot": "shape8/p0",
+  "text": "考核规则、议价空间与分配安排，会影响劳动者的实际获得",
+  "nruns": 1,
+  "idx": 165
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p0",
+  "text": "演讲稿（约80秒）",
+  "nruns": 1,
+  "idx": 166
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 167
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p2",
+  "text": "看到这里，我们可以进一步问：同样是技术进步，为什么劳动者的获得会有差别？",
+  "nruns": 1,
+  "idx": 168
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 169
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p4",
+  "text": "马克思主义关于生产力与生产关系的分析，为理解这个问题提供了重要启发。AI改进劳动工具，帮助劳动者掌握知识、提高协作效率，这些变化增强了生产能力。但劳动者在怎样的条件下使用工具，能够怎样参与劳动安排，又能够分享多少成果，还与生产关系密切相关。",
+  "nruns": 1,
+  "idx": 170
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 171
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p6",
+  "text": "具体到工作中，谁来决定工作量？谁有权修改考核？增加的产出，怎样体现在报酬和发展机会中？这些看似日常的问题，都关系着劳动者在生产中的地位，以及成果的分配。",
+  "nruns": 1,
+  "idx": 172
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 173
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p8",
+  "text": "如果更高的效率只带来更高的任务要求，劳动者就可能感到负担加重。如果劳动安排与分配方式也作出相应调整，技术进步就可能带来更合理的报酬、更好的培训和工作条件。",
+  "nruns": 1,
+  "idx": 174
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 175
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p10",
+  "text": "因此，讨论科技进步的意义，需要把生产能力的提高，与劳动者实际处境的变化联系起来。",
+  "nruns": 1,
+  "idx": 176
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p11",
+  "text": "",
+  "nruns": 1,
+  "idx": 177
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p12",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 178
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p13",
+  "text": "[4] 马克思：《资本论》第一卷，第十三章“机器和大工业”。https://www.marxists.org/chinese/marx/capital/13.htm",
+  "nruns": 1,
+  "idx": 179
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p14",
+  "text": "",
+  "nruns": 1,
+  "idx": 180
+ },
+ {
+  "slide": 7,
+  "slot": "notes/p15",
+  "text": "[5] 国务院：《关于深入实施“人工智能+”行动的意见》，国发〔2025〕11号。https://www.cac.gov.cn/2025-08/27/c_1758018277755538.htm",
+  "nruns": 1,
+  "idx": 181
+ },
+ {
+  "slide": 8,
+  "slot": "shape0/p0",
+  "text": "劳动强化：工作多久，也要看工作多紧",
+  "nruns": 1,
+  "idx": 182
+ },
+ {
+  "slide": 8,
+  "slot": "shape1/p0",
+  "text": "08",
+  "nruns": 1,
+  "idx": 183
+ },
+ {
+  "slide": 8,
+  "slot": "shape2/p0",
+  "text": "[4] 马克思《资本论》第一卷，第十三章“机器和大工业”，关于工作日延长与劳动强化的分析。",
+  "nruns": 1,
+  "idx": 184
+ },
+ {
+  "slide": 8,
+  "slot": "shape2/p1",
+  "text": "此处借用理论视角，不能将特定历史结论机械套用于全部当代岗位。",
+  "nruns": 1,
+  "idx": 185
+ },
+ {
+  "slide": 8,
+  "slot": "shape3/p0",
+  "text": "机器应用对劳动的影响，要同时考察工时与强度[4]",
+  "nruns": 2,
+  "idx": 186
+ },
+ {
+  "slide": 8,
+  "slot": "shape4/p0",
+  "text": "工时长度",
+  "nruns": 1,
+  "idx": 187
+ },
+ {
+  "slide": 8,
+  "slot": "shape5/p0",
+  "text": "加班与在线待命",
+  "nruns": 1,
+  "idx": 188
+ },
+ {
+  "slide": 8,
+  "slot": "shape6/p0",
+  "text": "劳动强度",
+  "nruns": 1,
+  "idx": 189
+ },
+ {
+  "slide": 8,
+  "slot": "shape7/p0",
+  "text": "任务密度与休息间歇",
+  "nruns": 1,
+  "idx": 190
+ },
+ {
+  "slide": 8,
+  "slot": "shape8/p0",
+  "text": "即使工时不变，劳动压力也可能上升",
+  "nruns": 1,
+  "idx": 191
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p0",
+  "text": "演讲稿（约70秒）",
+  "nruns": 1,
+  "idx": 192
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 193
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p2",
+  "text": "《资本论》关于机器和大工业的讨论，还提醒我们注意劳动强度。",
+  "nruns": 1,
+  "idx": 194
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 195
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p4",
+  "text": "设想两个人都工作八小时。一位能够从容处理任务，中间有必要的休息；另一位始终同时处理几个任务，还要不断检查AI输出，几乎没有喘息的间隙。虽然工时一样，两个人承受的负担显然不同。",
+  "nruns": 1,
+  "idx": 196
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 197
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p6",
+  "text": "这就是为什么，观察劳动条件，既要看一天工作多久，也要看每小时工作多紧。今天的加班、在线待命和不断增加的任务密度，都值得放进这个问题里考察。",
+  "nruns": 1,
+  "idx": 198
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 199
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p8",
+  "text": "当然，如果技术减少了无效等待，让工作更顺畅，效率和体验也可能一起改善。我们真正关心的是：劳动者能不能以合理、可持续的节奏完成工作？",
+  "nruns": 1,
+  "idx": 200
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 201
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p10",
+  "text": "从工业机器到今天的AI，技术形态已经发生巨大变化，但劳动者在生产过程中付出多少、承受多少，始终是一个重要问题。",
+  "nruns": 1,
+  "idx": 202
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p11",
+  "text": "",
+  "nruns": 1,
+  "idx": 203
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p12",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 204
+ },
+ {
+  "slide": 8,
+  "slot": "notes/p13",
+  "text": "[4] 马克思：《资本论》第一卷，第十三章“机器和大工业”。https://www.marxists.org/chinese/marx/capital/13.htm",
+  "nruns": 1,
+  "idx": 205
+ },
+ {
+  "slide": 9,
+  "slot": "shape0/p0",
+  "text": "人的全面发展：待遇不只体现为工资",
+  "nruns": 1,
+  "idx": 206
+ },
+ {
+  "slide": 9,
+  "slot": "shape1/p0",
+  "text": "09",
+  "nruns": 1,
+  "idx": 207
+ },
+ {
+  "slide": 9,
+  "slot": "shape2/p0",
+  "text": "[8] 马克思、恩格斯《共产党宣言》第二章，关于人的自由发展的论述。",
+  "nruns": 1,
+  "idx": 208
+ },
+ {
+  "slide": 9,
+  "slot": "shape2/p1",
+  "text": "四个维度为小组对该价值目标的当代应用，并非原典列出的指标。",
+  "nruns": 1,
+  "idx": 209
+ },
+ {
+  "slide": 9,
+  "slot": "shape3/p0",
+  "text": "收入与保障",
+  "nruns": 1,
+  "idx": 210
+ },
+ {
+  "slide": 9,
+  "slot": "shape4/p0",
+  "text": "实际报酬、福利与职业保障",
+  "nruns": 1,
+  "idx": 211
+ },
+ {
+  "slide": 9,
+  "slot": "shape5/p0",
+  "text": "时间与压力",
+  "nruns": 1,
+  "idx": 212
+ },
+ {
+  "slide": 9,
+  "slot": "shape6/p0",
+  "text": "实际工时、休息与劳动强度",
+  "nruns": 1,
+  "idx": 213
+ },
+ {
+  "slide": 9,
+  "slot": "shape7/p0",
+  "text": "能力与机会",
+  "nruns": 1,
+  "idx": 214
+ },
+ {
+  "slide": 9,
+  "slot": "shape8/p0",
+  "text": "培训、职业流动与独立判断",
+  "nruns": 1,
+  "idx": 215
+ },
+ {
+  "slide": 9,
+  "slot": "shape9/p0",
+  "text": "自主与参与",
+  "nruns": 1,
+  "idx": 216
+ },
+ {
+  "slide": 9,
+  "slot": "shape10/p0",
+  "text": "理解规则、参与协商与申诉",
+  "nruns": 1,
+  "idx": 217
+ },
+ {
+  "slide": 9,
+  "slot": "shape11/p0",
+  "text": "以人的发展，评价技术发展的社会成效[8]",
+  "nruns": 2,
+  "idx": 218
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p0",
+  "text": "演讲稿（约65秒）",
+  "nruns": 1,
+  "idx": 219
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 220
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p2",
+  "text": "那么，一项技术应用得好不好，最终应该怎样判断？",
+  "nruns": 1,
+  "idx": 221
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 222
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p4",
+  "text": "马克思主义关于人的自由和全面发展的思想，启发我们把目光放回劳动者本身。一个人的发展，需要物质保障，也需要时间、能力和参与的机会。",
+  "nruns": 1,
+  "idx": 223
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 224
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p6",
+  "text": "因此，我们认为，至少可以问四个问题。第一，收入和保障有没有改善，劳动者的付出能不能得到合理回报？第二，工时与压力是否合理，下班之后能不能安心休息？第三，有没有机会学习新技能、获得新的职业选择，而不只是被动追赶不断变化的要求？第四，影响自己工作的规则，能不能听得懂、说得上话，遇到问题能不能有效申诉？",
+  "nruns": 1,
+  "idx": 225
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 226
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p8",
+  "text": "如果技术进步能够在这些方面带来改善，它就不仅体现为企业产出的增长，也体现在劳动者能够过上怎样的生活、拥有怎样的未来。",
+  "nruns": 1,
+  "idx": 227
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 228
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 229
+ },
+ {
+  "slide": 9,
+  "slot": "notes/p11",
+  "text": "[8] 马克思、恩格斯：《共产党宣言》第二章。https://www.marxists.org/chinese/marx/01.htm",
+  "nruns": 1,
+  "idx": 230
+ },
+ {
+  "slide": 10,
+  "slot": "shape0/p0",
+  "text": "中国政策：技术发展与劳动者权益相衔接",
+  "nruns": 1,
+  "idx": 231
+ },
+ {
+  "slide": 10,
+  "slot": "shape1/p0",
+  "text": "10",
+  "nruns": 1,
+  "idx": 232
+ },
+ {
+  "slide": 10,
+  "slot": "shape2/p0",
+  "text": "[5] 国务院“人工智能+”行动意见，2025；[6] 算法推荐管理规定第二十条，2022年施行。",
+  "nruns": 1,
+  "idx": 233
+ },
+ {
+  "slide": 10,
+  "slot": "shape2/p1",
+  "text": "[7] 人社部办公厅新就业形态劳动者“两指引一指南”，2024年公开发布。适用范围各有区别。",
+  "nruns": 1,
+  "idx": 234
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r0c0/p0",
+  "text": "依据",
+  "nruns": 1,
+  "idx": 235
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r0c1/p0",
+  "text": "与本题的联系",
+  "nruns": 1,
+  "idx": 236
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r1c0/p0",
+  "text": "“人工智能+”行动意见[5]",
+  "nruns": 2,
+  "idx": 237
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r1c0/p1",
+  "text": "2025年，政策文件",
+  "nruns": 1,
+  "idx": 238
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r1c1/p0",
+  "text": "赋能传统岗位",
+  "nruns": 1,
+  "idx": 239
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r1c1/p1",
+  "text": "共享AI发展成果",
+  "nruns": 1,
+  "idx": 240
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r2c0/p0",
+  "text": "算法推荐管理规定第二十条[6]",
+  "nruns": 2,
+  "idx": 241
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r2c0/p1",
+  "text": "2022年施行，部门规章",
+  "nruns": 1,
+  "idx": 242
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r2c1/p0",
+  "text": "工作调度算法",
+  "nruns": 1,
+  "idx": 243
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r2c1/p1",
+  "text": "保护报酬与休息权益",
+  "nruns": 1,
+  "idx": 244
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r3c0/p0",
+  "text": "新就业形态“两指引一指南”[7]",
+  "nruns": 2,
+  "idx": 245
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r3c0/p1",
+  "text": "2024年公开发布",
+  "nruns": 1,
+  "idx": 246
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r3c1/p0",
+  "text": "规则公示与意见征集",
+  "nruns": 1,
+  "idx": 247
+ },
+ {
+  "slide": 10,
+  "slot": "tbl3.r3c1/p1",
+  "text": "工时、报酬与权益维护",
+  "nruns": 1,
+  "idx": 248
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p0",
+  "text": "演讲稿（约60秒）",
+  "nruns": 1,
+  "idx": 249
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 250
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p2",
+  "text": "在我国，推动技术发展与保障劳动者权益，已经有相应的政策方向。",
+  "nruns": 1,
+  "idx": 251
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 252
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p4",
+  "text": "二〇二五年的“人工智能加”行动意见提出，要赋能传统岗位，探索人机协同，并使全体人民共享人工智能发展成果。这意味着，发展AI的目标，也包括让发展成果惠及劳动者。",
+  "nruns": 1,
+  "idx": 253
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 254
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p6",
+  "text": "对于平台工作调度，《互联网信息服务算法推荐管理规定》第二十条明确涉及劳动报酬、休息休假等权益，并要求完善相关算法。针对新就业形态劳动者，相关指引又进一步提出劳动规则公示、意见征集和权益保障等安排。",
+  "nruns": 1,
+  "idx": 255
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 256
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p8",
+  "text": "这些文件分别回应不同领域的实际问题，也为我们提出了一个具体方向：在技术进入工作场景的同时，就应当考虑劳动者的报酬、休息和参与机会，而不能等到问题积累之后再来处理。",
+  "nruns": 1,
+  "idx": 257
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 258
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 259
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p11",
+  "text": "[5] 国务院：《关于深入实施“人工智能+”行动的意见》，国发〔2025〕11号。https://www.cac.gov.cn/2025-08/27/c_1758018277755538.htm",
+  "nruns": 1,
+  "idx": 260
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p12",
+  "text": "",
+  "nruns": 1,
+  "idx": 261
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p13",
+  "text": "[6] 《互联网信息服务算法推荐管理规定》，2022年3月1日起施行，第二十条。https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+  "nruns": 1,
+  "idx": 262
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p14",
+  "text": "",
+  "nruns": 1,
+  "idx": 263
+ },
+ {
+  "slide": 10,
+  "slot": "notes/p15",
+  "text": "[7] 人社部办公厅：新就业形态劳动者“两指引一指南”，2024-02公开发布，文件落款2023-11-08。https://chinajob.mohrss.gov.cn/c/2024-02-26/397990.shtml",
+  "nruns": 1,
+  "idx": 264
+ },
+ {
+  "slide": 11,
+  "slot": "shape0/p0",
+  "text": "小组建议：把劳动者待遇纳入技术应用决策",
+  "nruns": 1,
+  "idx": 265
+ },
+ {
+  "slide": 11,
+  "slot": "shape1/p0",
+  "text": "11",
+  "nruns": 1,
+  "idx": 266
+ },
+ {
+  "slide": 11,
+  "slot": "shape2/p0",
+  "text": "[7] 人社部办公厅《新就业形态劳动者劳动规则公示指引》，2024年公开发布，为参与机制提供参考。",
+  "nruns": 1,
+  "idx": 267
+ },
+ {
+  "slide": 11,
+  "slot": "shape2/p1",
+  "text": "本页是小组提出的推广建议，不是适用于全部行业的现行强制要求。",
+  "nruns": 1,
+  "idx": 268
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r0c0/p0",
+  "text": "评价生产效果",
+  "nruns": 1,
+  "idx": 269
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r0c1/p0",
+  "text": "评价劳动者待遇",
+  "nruns": 1,
+  "idx": 270
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r1c0/p0",
+  "text": "产出、质量与返工",
+  "nruns": 1,
+  "idx": 271
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r1c1/p0",
+  "text": "收入、工时与劳动强度",
+  "nruns": 1,
+  "idx": 272
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r2c0/p0",
+  "text": "业务需求与应用成本",
+  "nruns": 1,
+  "idx": 273
+ },
+ {
+  "slide": 11,
+  "slot": "tbl3.r2c1/p0",
+  "text": "休息、安全与职业发展",
+  "nruns": 1,
+  "idx": 274
+ },
+ {
+  "slide": 11,
+  "slot": "shape4/p0",
+  "text": "企业与劳动者代表共同评估",
+  "nruns": 1,
+  "idx": 275
+ },
+ {
+  "slide": 11,
+  "slot": "shape5/p0",
+  "text": "协商报酬与工作量，保障休息，提供培训和转岗支持",
+  "nruns": 1,
+  "idx": 276
+ },
+ {
+  "slide": 11,
+  "slot": "shape6/p0",
+  "text": "政策监管与有效申诉，为技术应用提供权益底线[7]",
+  "nruns": 2,
+  "idx": 277
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p0",
+  "text": "演讲稿（约70秒）",
+  "nruns": 1,
+  "idx": 278
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 279
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p2",
+  "text": "落实到一家企业，具体可以怎样做？我们建议，在引入AI时，就把劳动者待遇纳入评估。",
+  "nruns": 1,
+  "idx": 280
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 281
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p4",
+  "text": "例如，试点一套新工具，除了记录产出增加多少、错误减少多少，还应了解员工实际工作了多久，收入有没有变化，休息是否受到影响。这些目标可以由企业和劳动者代表共同讨论，试点之后再一起看结果。",
+  "nruns": 1,
+  "idx": 282
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 283
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p6",
+  "text": "如果产出增加了，员工却需要花更多时间返工，就应当调整任务安排，留出核验和培训的时间。如果岗位内容变化很大，也应提供培训和转岗支持，让劳动者有机会适应新的工作。",
+  "nruns": 1,
+  "idx": 284
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 285
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p8",
+  "text": "企业当然需要考虑成本、业务需求和持续经营。但劳动者的合理报酬、休息和发展机会，同样应当进入决策。通过协商调整工作量和收益安排，再以有效的申诉与监管保障权益，技术带来的进步才更有可能被劳动者切实感受到。",
+  "nruns": 1,
+  "idx": 286
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 287
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p10",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 288
+ },
+ {
+  "slide": 11,
+  "slot": "notes/p11",
+  "text": "[7] 人社部办公厅：新就业形态劳动者“两指引一指南”，2024-02公开发布，文件落款2023-11-08。https://chinajob.mohrss.gov.cn/c/2024-02-26/397990.shtml",
+  "nruns": 1,
+  "idx": 289
+ },
+ {
+  "slide": 12,
+  "slot": "shape0/p0",
+  "text": "12",
+  "nruns": 1,
+  "idx": 290
+ },
+ {
+  "slide": 12,
+  "slot": "shape2/p0",
+  "text": "科技进步",
+  "nruns": 1,
+  "idx": 291
+ },
+ {
+  "slide": 12,
+  "slot": "shape3/p0",
+  "text": "怎样成为劳动者的进步？",
+  "nruns": 1,
+  "idx": 292
+ },
+ {
+  "slide": 12,
+  "slot": "shape4/p0",
+  "text": "生产能力提高",
+  "nruns": 1,
+  "idx": 293
+ },
+ {
+  "slide": 12,
+  "slot": "shape5/p0",
+  "text": "应伴随劳动条件改善与发展机会增加",
+  "nruns": 1,
+  "idx": 294
+ },
+ {
+  "slide": 12,
+  "slot": "shape6/p0",
+  "text": "技术应用　劳动组织　成果分配",
+  "nruns": 1,
+  "idx": 295
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p0",
+  "text": "演讲稿（约45秒）",
+  "nruns": 1,
+  "idx": 296
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 297
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p2",
+  "text": "最后，回到我们开头的问题：科技进步，劳动者的待遇会更好吗？",
+  "nruns": 1,
+  "idx": 298
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 299
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p4",
+  "text": "今天的研究让我们看到，AI能够帮助人提高能力，也可能伴随更长的工作时间；工作内容发生变化之后，收入和保障也未必会立即跟上。技术带来的可能，需要通过具体的劳动安排和分配方式，才能转化为生活中的改善。",
+  "nruns": 1,
+  "idx": 300
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 301
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p6",
+  "text": "所以，当我们期待更先进的技术时，也应该期待更合理的报酬、更有保障的休息，以及更充分的发展机会。",
+  "nruns": 1,
+  "idx": 302
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 303
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p8",
+  "text": "对于即将走入职场的我们来说，科技进步最值得期待的结果，是在创造更多社会财富的同时，也让劳动者拥有更好的工作和生活。",
+  "nruns": 1,
+  "idx": 304
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p9",
+  "text": "",
+  "nruns": 1,
+  "idx": 305
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p10",
+  "text": "我们的分享就到这里，谢谢大家。",
+  "nruns": 1,
+  "idx": 306
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p11",
+  "text": "",
+  "nruns": 1,
+  "idx": 307
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p12",
+  "text": "参考资料",
+  "nruns": 1,
+  "idx": 308
+ },
+ {
+  "slide": 12,
+  "slot": "notes/p13",
+  "text": "本页为小组的问题或总结，依据前述论证。",
+  "nruns": 1,
+  "idx": 309
+ },
+ {
+  "slide": 13,
+  "slot": "shape0/p0",
+  "text": "参考资料：研究与职业案例",
+  "nruns": 1,
+  "idx": 310
+ },
+ {
+  "slide": 13,
+  "slot": "shape1/p0",
+  "text": "13",
+  "nruns": 1,
+  "idx": 311
+ },
+ {
+  "slide": 13,
+  "slot": "shape2/p0",
+  "text": "[1]  Generative AI at Work",
+  "nruns": 1,
+  "idx": 312
+ },
+ {
+  "slide": 13,
+  "slot": "shape3/p0",
+  "text": "Brynjolfsson等，QJE，2025　doi.org/10.1093/qje/qjae044",
+  "nruns": 1,
+  "idx": 313
+ },
+ {
+  "slide": 13,
+  "slot": "shape4/p0",
+  "text": "[2]  AI and the Extended Workday",
+  "nruns": 1,
+  "idx": 314
+ },
+ {
+  "slide": 13,
+  "slot": "shape5/p0",
+  "text": "Jiang等，NBER WP 33536，2025（工作论文）",
+  "nruns": 1,
+  "idx": 315
+ },
+ {
+  "slide": 13,
+  "slot": "shape6/p0",
+  "text": "[3]  回应两会呼声，政企协同推进骑手权益保障",
+  "nruns": 1,
+  "idx": 316
+ },
+ {
+  "slide": 13,
+  "slot": "shape7/p0",
+  "text": "人民政协网，新华网转载，2026-03-12",
+  "nruns": 1,
+  "idx": 317
+ },
+ {
+  "slide": 13,
+  "slot": "shape8/p0",
+  "text": "[9]  Still Waters, Rapid Currents",
+  "nruns": 1,
+  "idx": 318
+ },
+ {
+  "slide": 13,
+  "slot": "shape9/p0",
+  "text": "Humlum、Vestergaard，NBER WP 33777，2026年3月修订（工作论文）",
+  "nruns": 1,
+  "idx": 319
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p0",
+  "text": "[1] Brynjolfsson, Li & Raymond. Generative AI at Work. QJE 140(2), 2025, 889–942. https://doi.org/10.1093/qje/qjae044",
+  "nruns": 1,
+  "idx": 320
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p1",
+  "text": "https://www.gsb.stanford.edu/faculty-research/publications/generative-ai-work",
+  "nruns": 1,
+  "idx": 321
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p2",
+  "text": "",
+  "nruns": 1,
+  "idx": 322
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p3",
+  "text": "[2] Jiang, Park, Xiao & Zhang. AI and the Extended Workday: Productivity, Contracting Efficiency, and Distribution of Rents. NBER Working Paper 33536 (2025), working paper. Page data use author draft dated 2025-02-25, Introduction and empirical analysis. https://www.nber.org/papers/w33536",
+  "nruns": 1,
+  "idx": 323
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p4",
+  "text": "Author paper hosted by AFA: https://afajof.org/management/viewp.php?n=139692",
+  "nruns": 1,
+  "idx": 324
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 325
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p6",
+  "text": "[3] 人民政协网，新华网转载，2026-03-12。《回应两会呼声，政企协同推进骑手权益保障》。https://www1.xinhuanet.com/tech/20260312/a72061e14384426188c7c41ea1a3914b/c.html",
+  "nruns": 1,
+  "idx": 326
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p7",
+  "text": "美团配送预测公开说明：https://www.meituan.com/news/NN250825131002446",
+  "nruns": 1,
+  "idx": 327
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p8",
+  "text": "",
+  "nruns": 1,
+  "idx": 328
+ },
+ {
+  "slide": 13,
+  "slot": "notes/p9",
+  "text": "[9] Humlum & Vestergaard. Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI. NBER Working Paper 33777, May 2025, revised March 2026. https://www.nber.org/papers/w33777",
+  "nruns": 1,
+  "idx": 329
+ },
+ {
+  "slide": 14,
+  "slot": "shape0/p0",
+  "text": "参考资料：马克思主义理论与中国政策",
+  "nruns": 1,
+  "idx": 330
+ },
+ {
+  "slide": 14,
+  "slot": "shape1/p0",
+  "text": "14",
+  "nruns": 1,
+  "idx": 331
+ },
+ {
+  "slide": 14,
+  "slot": "shape2/p0",
+  "text": "[4]  马克思《资本论》第一卷",
+  "nruns": 1,
+  "idx": 332
+ },
+ {
+  "slide": 14,
+  "slot": "shape3/p0",
+  "text": "第十三章“机器和大工业”",
+  "nruns": 1,
+  "idx": 333
+ },
+ {
+  "slide": 14,
+  "slot": "shape4/p0",
+  "text": "[5]  国务院《关于深入实施“人工智能+”行动的意见》",
+  "nruns": 1,
+  "idx": 334
+ },
+ {
+  "slide": 14,
+  "slot": "shape5/p0",
+  "text": "国发〔2025〕11号",
+  "nruns": 1,
+  "idx": 335
+ },
+ {
+  "slide": 14,
+  "slot": "shape6/p0",
+  "text": "[6]  《互联网信息服务算法推荐管理规定》",
+  "nruns": 1,
+  "idx": 336
+ },
+ {
+  "slide": 14,
+  "slot": "shape7/p0",
+  "text": "第二十条，2022年3月1日起施行",
+  "nruns": 1,
+  "idx": 337
+ },
+ {
+  "slide": 14,
+  "slot": "shape8/p0",
+  "text": "[7]  新就业形态劳动者“两指引一指南”",
+  "nruns": 1,
+  "idx": 338
+ },
+ {
+  "slide": 14,
+  "slot": "shape9/p0",
+  "text": "人社部办公厅，2024年2月公开发布",
+  "nruns": 1,
+  "idx": 339
+ },
+ {
+  "slide": 14,
+  "slot": "shape10/p0",
+  "text": "[8]  马克思、恩格斯《共产党宣言》",
+  "nruns": 1,
+  "idx": 340
+ },
+ {
+  "slide": 14,
+  "slot": "shape11/p0",
+  "text": "第二章，关于人的自由发展的论述",
+  "nruns": 1,
+  "idx": 341
+ },
+ {
+  "slide": 14,
+  "slot": "shape12/p0",
+  "text": "资料核对：2026年9月26日　完整来源链接见备注",
+  "nruns": 1,
+  "idx": 342
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p0",
+  "text": "[4] 马克思：《资本论》第一卷，第十三章“机器和大工业”。https://www.marxists.org/chinese/marx/capital/13.htm",
+  "nruns": 1,
+  "idx": 343
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p1",
+  "text": "",
+  "nruns": 1,
+  "idx": 344
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p2",
+  "text": "[5] 国务院：《关于深入实施“人工智能+”行动的意见》，国发〔2025〕11号。https://www.cac.gov.cn/2025-08/27/c_1758018277755538.htm",
+  "nruns": 1,
+  "idx": 345
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p3",
+  "text": "",
+  "nruns": 1,
+  "idx": 346
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p4",
+  "text": "[6] 《互联网信息服务算法推荐管理规定》，2022年3月1日起施行，第二十条。https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+  "nruns": 1,
+  "idx": 347
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p5",
+  "text": "",
+  "nruns": 1,
+  "idx": 348
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p6",
+  "text": "[7] 人社部办公厅：新就业形态劳动者“两指引一指南”，2024-02公开发布，文件落款2023-11-08。https://chinajob.mohrss.gov.cn/c/2024-02-26/397990.shtml",
+  "nruns": 1,
+  "idx": 349
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p7",
+  "text": "",
+  "nruns": 1,
+  "idx": 350
+ },
+ {
+  "slide": 14,
+  "slot": "notes/p8",
+  "text": "[8] 马克思、恩格斯：《共产党宣言》第二章。https://www.marxists.org/chinese/marx/01.htm",
+  "nruns": 1,
+  "idx": 351
+ }
+]

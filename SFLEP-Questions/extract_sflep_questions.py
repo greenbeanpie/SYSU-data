@@ -16,7 +16,7 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-def DEFAULT_URL(CHAPTER="7", SECTION="6-1"):
+def DEFAULT_URL(CHAPTER="8", SECTION="6-1"):
     return (
         "https://centercourseware.sflep.com/"
         "New%20College%20English%20Viewing%20Listening%20Speaking%204/"
@@ -219,7 +219,12 @@ class SectionParser:
             "et-choice": lambda node: True,
             "et-tof": lambda node: True,
             "ol": lambda node: "noinput" in node.attrs,
-            "table": lambda node: "noinput" in node.attrs,
+            # Listening charts on some pages place <et-blank> directly in a
+            # normal table and do not mark that table with the site's noinput
+            # attribute (for example Chapter 8, section 2-3-3).
+            "table": lambda node: "noinput" in node.attrs
+            or any(descendants(node, "et-blank"))
+            or any(descendants(node, "et-select")),
             "div": lambda node: "noinput" in node.attrs,
         }
         self.metadata_handlers: dict[str, Callable[[ElementNode], None]] = {
@@ -405,7 +410,52 @@ class SectionParser:
             self._parse_fill_item(item, mode="list")
 
     def _parse_fill_table(self, node: ElementNode) -> None:
-        self._parse_fill_item(node, mode="table", title=self.context.subsection)
+        title = self.context.subsection
+        if title in {"Questions", "Vocabulary", "Listening Comprehension"}:
+            title = None
+        self._parse_fill_item(node, mode="table", title=title)
+
+    def _table_text_with_tokens(self, node: ElementNode, state: TokenState) -> str:
+        """Render a table as readable rows while retaining answer placeholders."""
+
+        def render(current: ElementNode | str) -> str:
+            if isinstance(current, str):
+                return current
+            if current.tag in {"script", "style"}:
+                return ""
+            if current.tag == "et-blank":
+                token = BLANK_TOKEN.format(state.blank_index)
+                state.blank_index += 1
+                return token
+            if current.tag == "et-select":
+                token = SELECT_TOKEN.format(state.select_index)
+                state.select_index += 1
+                return token
+            if current.tag == "br":
+                return " "
+            if current.tag == "tr":
+                cells = [
+                    render(child).strip()
+                    for child in element_children(current)
+                    if child.tag in {"th", "td"}
+                ]
+                return " | ".join(cell for cell in cells if cell) + "\n"
+            if current.tag in {"thead", "tbody", "tfoot"}:
+                return "".join(
+                    render(child)
+                    for child in current.children
+                    if isinstance(child, ElementNode)
+                )
+            if current.tag in {"p", "div", "li"}:
+                return "".join(render(child) for child in current.children) + " "
+            return "".join(render(child) for child in current.children)
+
+        rendered = render(node)
+        return "\n".join(
+            re.sub(r"\s+", " ", line).strip()
+            for line in rendered.splitlines()
+            if line.strip()
+        )
 
     def _parse_fill_div(self, node: ElementNode) -> None:
         """Parse summary-style fill-in questions stored in <div noinput>.
@@ -446,8 +496,20 @@ class SectionParser:
 
         state = TokenState()
         if mode == "table":
-            raw_answer = text_with_tokens(node, state)
-            question_text = title or self.context.subsection
+            raw_answer = self._table_text_with_tokens(node, state)
+            if title:
+                raw_question = f"{title}\n{raw_answer}"
+            else:
+                raw_question = raw_answer
+            question_text = "\n".join(
+                re.sub(r"\s+", " ", line).strip()
+                for line in replace_tokens(
+                    raw_question,
+                    ["_____"] * len(blanks),
+                    ["_____"] * len(selection_answers),
+                ).splitlines()
+                if line.strip()
+            )
         else:
             paragraph_nodes = list(descendants(node, "p"))
             paragraphs = [
@@ -481,8 +543,15 @@ class SectionParser:
                 return
             raise ValueError("Fill-in-the-blank question has no answer")
 
-        complete_answer = clean_text(
-            replace_tokens(raw_answer, blanks, selection_answers)
+        rendered_answer = replace_tokens(raw_answer, blanks, selection_answers)
+        complete_answer = (
+            "\n".join(
+                re.sub(r"\s+", " ", line).strip()
+                for line in rendered_answer.splitlines()
+                if line.strip()
+            )
+            if mode == "table"
+            else clean_text(rendered_answer)
         )
         question: dict[str, Any] = {
             "type": "fill_blank",
