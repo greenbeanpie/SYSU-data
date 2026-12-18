@@ -16,10 +16,10 @@ from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 
-def DEFAULT_URL(CHAPTER="8", SECTION="6-1"):
+def DEFAULT_URL(CHAPTER="8", SECTION="6-1"): # 章节名
     return (
         "https://centercourseware.sflep.com/"
-        "New%20College%20English%20Viewing%20Listening%20Speaking%204/"
+        "New%20College%20English%20Viewing%20Listening%20Speaking%204/" # 书名
         "data/" + str(CHAPTER) + "/" + str(SECTION) + ".html"
     )
 
