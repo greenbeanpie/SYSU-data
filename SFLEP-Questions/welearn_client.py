@@ -22,6 +22,10 @@ from bs4 import BeautifulSoup
 WELearn = "https://welearn.sflep.com"
 
 
+class AuthExpiredError(RuntimeError):
+    """Cookie 失效：站点返回 SSO 跳转 HTML 而非 JSON。"""
+
+
 class WeLearnClient:
     """welearn.sflep.com API 客户端（Cookie 认证）。"""
 
@@ -65,10 +69,22 @@ class WeLearnClient:
                 time.sleep(1.0 + attempt)
         raise last
 
+    def json_of(self, r):
+        """r.json()，Cookie 过期（SSO 跳转页）时抛 AuthExpiredError。"""
+        try:
+            return r.json()
+        except ValueError:
+            t = r.text or ""
+            if len(t.strip()) < 2000 and ("prelogin.aspx" in t or "loginSSO" in t
+                                          or t.lstrip()[:1] == "<"):
+                raise AuthExpiredError(
+                    "Cookie 已过期（站点返回 SSO 跳转页）：请重新粘贴 Cookie") from None
+            raise
+
     def books(self) -> list[dict]:
         r = self.get(self.base + "/ajax/authCourse.aspx",
                      params={"action": "grecentc", "nocache": str(time.time())})
-        d = r.json()
+        d = self.json_of(r)
         if d.get("ret") != 0:
             raise RuntimeError(f"books: {d}")
         return d.get("list", [])
@@ -77,6 +93,9 @@ class WeLearnClient:
         """返回 (页面变量, 单元列表[{name, unit_id, done, total, tasks:[{name, sco}]}])。"""
         r = self.get(f"{self.base}/student/course_info.aspx", params={"cid": cid})
         html = r.text
+        if len(html.strip()) < 2000 and ("loginSSO()" in html or "prelogin.aspx" in html):
+            raise AuthExpiredError(
+                "Cookie 已过期（站点返回 SSO 跳转页）：请重新粘贴 Cookie")
         vars_ = {k: v for k, v in re.findall(
             r"var (courseid|classid|userid|useracc|username)\s*=\s*'?([^';\n]*)'?", html)}
         vars_["courseid"] = str(cid)
@@ -102,13 +121,13 @@ class WeLearnClient:
                 g = re.search(r"ITEM-[0-9a-fA-F-]+", oc or "") or \
                     re.search(r"(ITEM-[0-9a-fA-F-]+)", li.get("id") or "")
                 raw_text = re.sub(r"\s+", " ", li.get_text(" "))
-                done = bool(re.search(r"用时\s*\d+:\d+", raw_text)) or \
+                t_done = bool(re.search(r"用时\s*\d+:\d+", raw_text)) or \
                     bool(re.search(r"\d+\s*分", raw_text))
                 tname = raw_text.split(" 开始学习")[0].strip()
                 if tname and (g.group(0) if g else tname) not in seen:
                     seen.add(g.group(0) if g else tname)
                     tasks.append({"name": tname, "sco": g.group(0) if g else None,
-                                  "locked": locked, "done": done})
+                                  "locked": locked, "done": t_done})
             units.append({"name": name, "unit_id": (re.search(r"#collapse_(ITEM-[0-9a-fA-F-]+)",
                           (panel.select_one(".panel-title a") or {}).get("href", "") or "") or [None, ""])[1] or None,
                           "done": done, "total": total, "tasks": tasks})
@@ -117,7 +136,7 @@ class WeLearnClient:
     def units_stat(self, cid: int, uid: int) -> list[dict]:
         r = self.get(self.base + "/ajax/StudyStat.aspx",
                      params={"action": "courseunits", "cid": cid, "uid": uid, "nocache": "1"})
-        return r.json().get("info", [])
+        return self.json_of(r).get("info", [])
 
     def sco_data_url(self, cid: int, classid: int, sco: str) -> tuple[str, str]:
         """(data html URL, 课件路由)。iframe 地址由 POST action=scoAddr 下发。"""
@@ -125,7 +144,7 @@ class WeLearnClient:
                         data={"action": "scoAddr", "cid": str(cid), "scoid": sco,
                               "nocache": str(time.time())}, timeout=30)
         r.raise_for_status()
-        d = r.json()
+        d = self.json_of(r)
         if d.get("ret") != 0 or not d.get("addr"):
             raise RuntimeError(f"scoAddr: {d}")
         addr = d["addr"].split("|")[0]
@@ -174,7 +193,7 @@ class WeLearnClient:
                 "tid": "-1", "data": data_payload, "nocache": str(time.time())}
         r = self.s.post(f"{self.base}/Ajax/SCO.aspx", params={"uid": str(uid)}, data=form, timeout=30)
         r.raise_for_status()
-        return r.json()
+        return self.json_of(r)
 
     def submit_exit(self, cid, uid, sco, progress="1", crate="100", status="passed",
                     cstatus="completed", trycount="0", endcaltime=None) -> dict:
@@ -186,7 +205,7 @@ class WeLearnClient:
         r = self.s.post(f"{self.base}/Ajax/SCO.aspx", params={"uid": str(uid)}, data=form, timeout=30)
         r.raise_for_status()
         try:
-            return r.json()
+            return self.json_of(r)
         except ValueError:
             return {"ret": 0, "raw": r.text[:200]}
 
@@ -205,7 +224,7 @@ class WeLearnClient:
                         data=form, timeout=30)
         r.raise_for_status()
         try:
-            return r.json()
+            return self.json_of(r)
         except ValueError:
             return {"ret": 0, "raw": r.text[:200]}
 

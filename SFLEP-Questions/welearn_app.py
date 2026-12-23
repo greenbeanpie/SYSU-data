@@ -321,13 +321,35 @@ class GrindDialog(QDialog):
         warn.setStyleSheet("color:#b00020; font-weight:bold;")
         lay.addWidget(warn)
         form = QFormLayout()
-        self.scope = QComboBox()
-        self.scope.addItems(["当前选中的任务", "当前书本全部任务", "全部书本所有任务"])
-        self.mode = QComboBox()
-        self.mode.addItems(["课件答案键（自动）", "保留当前屏上作答（仅当前任务）"])
-        self.delay = QSpinBox()
-        self.delay.setRange(0, 60)
-        self.delay.setValue(2)
+        # 单选组而非 combo/spinbox：AT-SPI 的 Toggle 在 radio/checkbox 上可靠生效
+        self.delay_vals = (0, 2, 5, 10)
+        self.rb_scope = []
+        g = QVBoxLayout()
+        for i, t in enumerate(["当前选中的任务", "当前书本全部任务", "全部书本所有任务"]):
+            rb = QRadioButton(t)
+            rb.setChecked(i == 0)
+            self.rb_scope.append(rb)
+            g.addWidget(rb)
+        sc = QWidget()
+        sc.setLayout(g)
+        self.rb_mode = []
+        g2 = QVBoxLayout()
+        for i, t in enumerate(["课件答案键（自动）", "保留当前屏上作答（仅当前任务）"]):
+            rb = QRadioButton(t)
+            rb.setChecked(i == 0)
+            self.rb_mode.append(rb)
+            g2.addWidget(rb)
+        md = QWidget()
+        md.setLayout(g2)
+        self.rb_delay = []
+        g3 = QHBoxLayout()
+        for i, v in enumerate(self.delay_vals):
+            rb = QRadioButton(f"{v}s")
+            rb.setChecked(v == 2)
+            self.rb_delay.append(rb)
+            g3.addWidget(rb)
+        dl = QWidget()
+        dl.setLayout(g3)
         self.do_exit = QCheckBox("每任务后记录完成度（savescoinfo160928）")
         self.do_exit.setChecked(True)
         self.dry = QCheckBox("干跑预览（只判分不提交）")
@@ -336,9 +358,9 @@ class GrindDialog(QDialog):
         self.skip_sp.setChecked(True)
         self.fill_time = QCheckBox("顺带刷学习时长（按内容推算秒数＋随机）")
         self.inc_done = QCheckBox("包含已完成任务（默认跳过）")
-        form.addRow("范围:", self.scope)
-        form.addRow("答案来源:", self.mode)
-        form.addRow("每任务间隔(秒):", self.delay)
+        form.addRow("范围:", sc)
+        form.addRow("答案来源:", md)
+        form.addRow("每任务间隔:", dl)
         form.addRow("", self.do_exit)
         form.addRow("", self.dry)
         form.addRow("", self.inc_locked)
@@ -357,9 +379,12 @@ class GrindDialog(QDialog):
         lay.addLayout(row)
 
     def params(self):
-        return (["current", "book", "all"][self.scope.currentIndex()],
-                ["auto", "screen"][self.mode.currentIndex()],
-                self.delay.value(), self.do_exit.isChecked(), self.dry.isChecked(),
+        return (["current", "book", "all"][next(i for i, r in enumerate(self.rb_scope)
+                                                if r.isChecked())],
+                ["auto", "screen"][next(i for i, r in enumerate(self.rb_mode)
+                                        if r.isChecked())],
+                next(v for v, r in zip(self.delay_vals, self.rb_delay) if r.isChecked()),
+                self.do_exit.isChecked(), self.dry.isChecked(),
                 self.inc_locked.isChecked(), self.skip_sp.isChecked(),
                 self.fill_time.isChecked(), self.inc_done.isChecked())
 
@@ -509,20 +534,36 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("welearn.sflep.com 客户端")
         self.resize(1200, 800)
         self.tree = _Tree()
+        self.tree.setMinimumWidth(320)
         self.cur_book = None
         # 右容器
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.page = QWidget()
         self.page_lay = QVBoxLayout(self.page)
+        self.page_lay.setContentsMargins(10, 10, 10, 10)
+        self.page_lay.addStretch(1)
+        self.placeholder = QLabel(
+            "从左侧树选择 书本 → 单元 → 任务 加载题目\n\n"
+            "· 树前缀：✔ 已完成（刷课默认跳过） 🔒 锁定（默认跳过）\n"
+            "· 朗读/口语交互类任务无判分题，刷课默认跳过")
+        self.placeholder.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.placeholder.setStyleSheet("color:#909090; font-size:14px;")
+        self.page_lay.addWidget(self.placeholder)
         self.page_lay.addStretch(1)
         self.scroll.setWidget(self.page)
         # 底栏
+        self.jump = QComboBox()
+        self.jump.setMaximumWidth(200)
+        self.jump.setToolTip("跳转到任务（无障碍/键盘可操作，行号不漂移）")
+        self.jump_metas: list = []
+        self.jump.currentIndexChanged.connect(self._jump_changed)
         self.btn_submit = QPushButton("提交 (setscoinfo)")
         self.btn_exit = QPushButton("记录完成度 (savescoinfo160928)")
         self.status = QLabel("")
         bar = QHBoxLayout()
         self.btn_grind = QPushButton("自动刷课…")
+        bar.addWidget(self.jump, 1)
         bar.addWidget(self.btn_submit)
         bar.addWidget(self.btn_exit)
         bar.addWidget(self.btn_grind)
@@ -561,6 +602,14 @@ class MainWindow(QMainWindow):
         w.ok.connect(on_ok)
 
         def fail(msg):
+            if msg.startswith("Cookie 已过期"):
+                self.status.setText(msg)
+                d = AuthDialog(self.client.s.headers.get("Cookie", ""), self)
+                if d.exec():
+                    self.client.s.headers["Cookie"] = d.cookie()
+                    json.dump({"cookie": d.cookie()}, open(AUTH_FILE, "w", encoding="utf-8"))
+                    self.refresh_books()
+                return
             self.status.setText("错误: " + msg)
             if callable(on_bad):
                 on_bad(msg)
@@ -582,12 +631,21 @@ class MainWindow(QMainWindow):
         self.status.setText(f"书本 {len(books)} 本")
 
     def load_units(self, cid):
-        self.cur_book = cid
+        if getattr(self, "_busy_book", None) == cid:
+            return
         node = self.tree.node(cid)
+        if self.cur_book == cid and node and node.childCount():
+            return
+        self._busy_book = cid
+        self.cur_book = cid
         if node:
             node.takeChildren()
 
+        def bad(_msg):
+            self._busy_book = None
+
         def ok(res):
+            self._busy_book = None
             vars_, units = res
             self.last_units = units
             for u in units:
@@ -596,11 +654,32 @@ class MainWindow(QMainWindow):
                     pre = ("🔒 " if t.get("locked") else "") + ("✔ " if t.get("done") else "")
                     self.tree.add_task(tnode, pre + t["name"]
                                        + ("" if t["sco"] else "  [需网页端]"), t)
+            # 自动展开：无障碍树（AT-SPI）只暴露展开节点，折叠时不可操作
+            node.setExpanded(True)
+            for i in range(node.childCount()):
+                node.child(i).setExpanded(True)
+            self.jump.blockSignals(True)
+            self.jump.clear()
+            self.jump.addItem("跳转任务…", None)
+            self.jump_metas = [None]
+            for u in units:
+                for t in u["tasks"]:
+                    pre = ("🔒 " if t.get("locked") else "") + ("✔ " if t["done"] else "")
+                    self.jump.addItem(f"{u['name'][:14]} · {pre}{t['name']}"
+                                      + ("" if t["sco"] else "  [需网页端]"), t)
+                    self.jump_metas.append(t)
+            self.jump.blockSignals(False)
             self.status.setText(f"cid={cid} uid={vars_.get('userid')} 单元 {len(units)}")
 
-        self.run_async(self.client.course_info, cid, ok)
+        self.run_async(self.client.course_info, ok, bad, cid)
 
     # -- 题目 --
+    def _jump_changed(self, idx):
+        if 0 <= idx < len(self.jump_metas):
+            meta = self.jump_metas[idx]
+            if meta:
+                self.load_task(meta)
+
     def load_task(self, task):
         cid = self.cur_book or int(self.client.vars.get("courseid") or 0)
         classid = int(self.client.vars.get("classid") or 0)
@@ -608,9 +687,16 @@ class MainWindow(QMainWindow):
         if not (cid and classid and uid and task.get("sco")):
             self.status.setText("缺少 cid/classid/uid/sco，请先点书本展开单元")
             return
+        if getattr(self, "_busy_task", None) == task["sco"]:
+            return
+        self._busy_task = task["sco"]
         self.cur = {"cid": cid, "classid": classid, "uid": uid, "sco": task["sco"], "name": task["name"]}
 
+        def bad(_msg):
+            self._busy_task = None
+
         def ok(res):
+            self._busy_task = None
             data_url, route, raw_html, parsed = res
             self.render_questions(parsed)
             sp, reason = WeLearnClient.is_speaking(raw_html, parsed)
@@ -620,12 +706,21 @@ class MainWindow(QMainWindow):
             self.status.setText(head + f"{task['name']} · {data_url}")
             if sp:
                 lbl = QLabel(f"⚠ 本任务为朗读/口语交互类（{reason}），无可判分题；刷课默认跳过。")
+                lbl.setWordWrap(True)
+                lbl.setStyleSheet(
+                    "background:#fff3cd; border:1px solid #e0c060; border-radius:6px;"
+                    " padding:8px; color:#7a5c00;")
                 self.page_lay.insertWidget(0, lbl)
+            if not self.blocks and not sp:
+                info = QLabel("该任务页无可判分题（非口语类空页）。")
+                info.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                info.setStyleSheet("color:#909090;")
+                self.page_lay.addWidget(info)
             media = WeLearnClient.extract_media(raw_html, data_url)
             if media:
                 self.page_lay.insertWidget(0, MediaPanel(media))
 
-        self.run_async(self.client.fetch_sco, cid, classid, task["sco"], ok)
+        self.run_async(self.client.fetch_sco, ok, bad, cid, classid, task["sco"])
 
     def render_questions(self, data):
         while self.page_lay.count():
@@ -723,9 +818,37 @@ class _Tree(QTreeWidget):
 
     def __init__(self):
         super().__init__()
-        self.setHeaderLabels(["书本 / 单元 / 任务"])
+        self.setColumnCount(2)
+        self.setHeaderLabels(["书本 / 单元 / 任务", "加载"])
         self._map = {}
         self.itemClicked.connect(self._clicked)
+        # 无障碍/AT-SPI 驱动入口：Toggle 展开与选择变更也触发加载
+        self.itemExpanded.connect(self._expanded)
+        self.itemSelectionChanged.connect(self._selected)
+        self.itemChanged.connect(self._item_changed)
+
+    def _expanded(self, item):
+        meta = self._map.get(id(item))
+        if meta and meta[0] == "book":
+            self.book_activated.emit(meta[1])
+
+    def _selected(self):
+        items = self.selectedItems()
+        if not items:
+            return
+        if getattr(self, "_mouse_sel", False):
+            self._mouse_sel = False
+            return          # 鼠标路径：_clicked 已触发
+        item = items[0]
+        meta = self._map.get(id(item))
+        if meta and meta[0] == "book":
+            self.book_activated.emit(meta[1])
+            return
+        # a11y 路径：选择落在漂移行上，按 +2 补偿反推意图
+        target = self._intended(item)
+        meta = self._map.get(id(target)) if target is not None else None
+        if meta and meta[0] == "task":
+            self.task_activated.emit(meta[1])
 
     def clear(self):
         super().clear()
@@ -744,19 +867,33 @@ class _Tree(QTreeWidget):
         return it
 
     def add_task(self, parent, label, meta):
-        it = QTreeWidgetItem([label])
+        it = QTreeWidgetItem([label, ""])
         self._map[id(it)] = ("task", meta)
         parent.addChild(it)
+        # 确定性无障碍入口：列0 复选框（check state 走 a11y Toggle，
+        # 不受 Qt 单元格行号漂移影响）；勾选即加载该任务
+        it.setCheckState(1, Qt.CheckState.Unchecked)
         return it
 
+    def _item_changed(self, item, column):
+        if column != 1:
+            return
+        if item.checkState(0) != Qt.CheckState.Checked:
+            return
+        meta = self._map.get(id(item))
+        if meta and meta[0] == "task":
+            self.task_activated.emit(meta[1])
+
     def node(self, cid):
-        for it in self.topLevelItems():
+        for i in range(self.topLevelItemCount()):
+            it = self.topLevelItem(i)
             meta = self._map.get(id(it))
             if meta and meta[0] == "book" and meta[1] == cid:
                 return it
         return None
 
     def _clicked(self, item, _col):
+        self._mouse_sel = True
         meta = self._map.get(id(item))
         if not meta:
             return
@@ -764,6 +901,29 @@ class _Tree(QTreeWidget):
             self.book_activated.emit(meta[1])
         elif meta[0] == "task":
             self.task_activated.emit(meta[1])
+
+    def _named_flat(self):
+        out = []
+        def rec(it):
+            if self._map.get(id(it)):
+                out.append(it)
+            for i in range(it.childCount()):
+                rec(it.child(i))
+        for i in range(self.topLevelItemCount()):
+            rec(self.topLevelItem(i))
+        return out
+
+    def _intended(self, item):
+        """a11y Toggle 的落点比意图行靠前（实测 DFS 位置 −2）：补偿 +2。"""
+        meta = self._map.get(id(item))
+        if meta and meta[0] != "task":
+            return item          # 书/单元意图即加载书本
+        flat = self._named_flat()
+        try:
+            idx = flat.index(item)
+        except ValueError:
+            return None
+        return flat[idx + 2] if idx + 2 < len(flat) else None
 
 
 def main():
