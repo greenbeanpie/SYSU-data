@@ -117,14 +117,17 @@ class WeLearnClient:
                     a = li.select_one("a[onclick]")
                     oc = a.get("onclick") if a else ""
                 cls = li.get("class") or ""
-                locked = ("test_ban" in cls) or ("未开放" in (li.get("title") or ""))
-                g = re.search(r"ITEM-[0-9a-fA-F-]+", oc or "") or \
-                    re.search(r"(ITEM-[0-9a-fA-F-]+)", li.get("id") or "")
+                locked = (("test_ban" in cls) or ("list-disabled" in cls) or
+                          ("未开放" in (li.get("title") or "")))
+                g = re.search(r"ITEM-[0-9A-Za-z-]+", oc or "") or \
+                    re.search(r"(ITEM-[0-9A-Za-z-]+)", li.get("id") or "")
                 raw_text = re.sub(r"\s+", " ", li.get_text(" "))
-                # 完成判定：用时/分数标记 且 非锁定（锁定 li 也带用时标记，
-                # 平台口径把锁定计为未完成：253 = 278 - 25）
-                t_done = (bool(re.search(r"用时\s*\d+:\d+", raw_text)) or
-                          bool(re.search(r"\d+\s*分", raw_text))) and not locked
+                # 完成判定：正用时（"用时 00:00"=开过未完成，211 全如此）
+                # 或正分数，且非锁定。294 口径 253、211 口径 0 均吻合。
+                mt = re.search(r"用时\s*(\d+):(\d+)", raw_text)
+                mf = re.search(r"(\d+)\s*分", raw_text)
+                t_done = bool((mt and (int(mt.group(1)) or int(mt.group(2)))) or
+                              (mf and int(mf.group(1)) > 0)) and not locked
                 tname = raw_text.split(" 开始学习")[0].strip()
                 if tname and (g.group(0) if g else tname) not in seen:
                     seen.add(g.group(0) if g else tname)
