@@ -32,6 +32,7 @@ COURSE_HTML = """<html><body>
 <li onclick="javascript:StartSCO('ITEM-babe-02');">Task Two 开始学习 用时 考核</li>
 <li id="liSCO_ITEM-dead-01" class="stu_testlist_2 test_ban" data-toggle="tooltip" title="练习未开放" onclick="javascript:void(0);">Locked Task 开始学习 用时 考核</li>
 <li onclick="javascript:StartSCO('ITEM-feed-01');">Speaking Task 开始学习 用时 考核</li>
+<li onclick="javascript:StartSCO('ITEM-f00d-01');">Free Task 开始学习 用时 考核</li>
 <li onclick="javascript:StartSCO('ITEM-ff00-01');">NoSco Task 开始学习 用时 考核</li>
 </ul></div></div>
 <div class="panel panel-default">
@@ -59,7 +60,8 @@ class Handler(BaseHTTPRequestHandler):
             self._send(COURSE_HTML)
         elif p.path.startswith("/cw/"):
             rel = p.path[len("/cw/data/"):]
-            alias = {"1/1-3.html": "gradable.html", "1/1-1.html": "speaking.html"}
+            alias = {"1/1-3.html": "gradable.html", "1/1-1.html": "speaking.html",
+                     "1/1-2.html": "free.html"}
             f = os.path.join(DATA_DIR, "data/1", alias.get(rel, rel))
             if os.path.exists(f):
                 self._send(open(f, encoding="utf-8").read())
@@ -76,7 +78,8 @@ class Handler(BaseHTTPRequestHandler):
         a = form.get("action")
         if a == "scoAddr":
             routes = {"ITEM-cafe-01": "1/1-3", "ITEM-babe-02": "1/1-3",
-                      "ITEM-dead-01": "1/1-3", "ITEM-feed-01": "1/1-1"}
+                      "ITEM-dead-01": "1/1-3", "ITEM-feed-01": "1/1-1",
+                      "ITEM-f00d-01": "1/1-2"}
             if form.get("scoid") == "ITEM-ff00-01":
                 self._send(json.dumps({"ret": -1}), "application/json")
                 return

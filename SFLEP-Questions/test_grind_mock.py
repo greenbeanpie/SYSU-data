@@ -43,9 +43,11 @@ print("3) targets      :", [(t["name"], t["sco"]) for t in targets])
 rows = run_grind(w.client, targets, mode="auto", delay=0, do_exit=True, dry=False)
 for r in rows:
     print("4) grind row    :", r)
-assert len(rows) == 6
+assert len(rows) == 7
 graded = [r for r in rows if r["score"]]
-assert len(graded) == 1 and graded[0]["sco"] == "ITEM-babe-02"
+assert len(graded) == 2
+assert {r["sco"]: r["score"] for r in graded} == {"ITEM-babe-02": "10/10",
+                                                  "ITEM-f00d-01": "3/3"}
 assert all("setscoinfo:0" in r["ret"] and "exit:0" in r["ret"] for r in graded)
 done_row = [r for r in rows if r["note"].startswith("已完成")]
 assert len(done_row) == 1 and done_row[0]["sco"] == "ITEM-cafe-01"
@@ -60,9 +62,12 @@ log = [json.loads(l) for l in open(M.SUBMIT_LOG, encoding="utf-8")]
 sets = [l for l in log if l["action"] == "setscoinfo"]
 exits = [l for l in log if l["action"] == "savescoinfo160928"]
 print("5) mock log     : setscoinfo x%d, savescoinfo160928 x%d" % (len(sets), len(exits)))
-assert len(sets) == 1 and len(exits) == 1
-assert "fundamental" in sets[0]["data"] and "[INTERACTIONINFO]" in sets[0]["data"]
-assert sets[0]["cid"] == "999" and sets[0]["scoid"] == "ITEM-babe-02"
+assert len(sets) == 2 and len(exits) == 2
+by_sco = {l["scoid"]: l["data"] for l in sets}
+assert "fundamental" in by_sco["ITEM-babe-02"]
+assert "fill_in" in by_sco["ITEM-f00d-01"] and "[INTERACTIONINFO]" in by_sco["ITEM-f00d-01"]
+assert "to clarify" in by_sco["ITEM-f00d-01"]
+assert all(l["cid"] == "999" for l in sets)
 
 n0 = len(log)
 sets0 = sum(1 for l in log if l["action"] == "setscoinfo")

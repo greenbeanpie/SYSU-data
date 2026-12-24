@@ -218,7 +218,9 @@ class SectionParser:
         self.question_matchers: dict[str, Callable[[ElementNode], bool]] = {
             "et-choice": lambda node: True,
             "et-tof": lambda node: True,
-            "ol": lambda node: "noinput" in node.attrs,
+            "ol": lambda node: "noinput" in node.attrs
+                  or any(descendants(node, "et-blank"))
+                  or any(descendants(node, "et-select")),
             # Listening charts on some pages place <et-blank> directly in a
             # normal table and do not mark that table with the site's noinput
             # attribute (for example Chapter 8, section 2-3-3).
@@ -528,6 +530,21 @@ class SectionParser:
                     ["_____"] * len(selection_answers),
                 )
 
+        # <et-blank block> 自由应答题：题干在 <p>，答案键在 block 内
+        blk = next((d for d in descendants(node, "et-blank")
+                    if "block" in d.attrs), None)
+        if blk is not None and mode == "list":
+            qtext = paragraphs[0] if paragraphs else clean_text(node_text(node))
+            key = clean_text(node_text(blk))
+            self._append_question({
+                "type": "free_response",
+                "question": qtext,
+                "options": [],
+                "answer": key,
+                "answer_text": key,
+            })
+            return
+
         if not blanks and not selection_answers:
             if sample and question_text:
                 self._append_question(
@@ -614,6 +631,10 @@ def _render_fill(item: dict[str, Any]) -> list[str]:
     return lines
 
 
+def _render_free(item: dict[str, Any]) -> list[str]:
+    return [f"- 自由应答（答案键仅参考）：{item.get('answer_text') or ''}"]
+
+
 def _render_example(item: dict[str, Any]) -> list[str]:
     return ["- 示例（不计入答案）：是"]
 
@@ -646,6 +667,7 @@ def _render_phrase_choice(item: dict[str, Any]) -> list[str]:
 def render_markdown(data: dict[str, Any]) -> str:
     renderers: dict[str, Callable[[dict[str, Any]], list[str]]] = {
         "fill_blank": _render_fill,
+        "free_response": _render_free,
         "example": _render_example,
         "multi_select": _render_indexed,
         "indexed_choice": _render_indexed,

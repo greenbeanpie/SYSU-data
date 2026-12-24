@@ -29,6 +29,7 @@ from PyQt6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFormLayout,
     QGroupBox, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox,
     QPlainTextEdit, QPushButton, QRadioButton, QScrollArea, QSlider, QSpinBox,
+    QTextEdit,
     QTableWidget, QTableWidgetItem, QTreeWidget, QTreeWidgetItem, QVBoxLayout,
     QWidget,
 )
@@ -134,6 +135,14 @@ class QuestionBlock(QGroupBox):
                 self.widgets.append(le)
             if opts:
                 lay.addWidget(QLabel("可选词：" + "、".join(opts)))
+        elif t == "free_response":
+            self.mode = "fill"
+            te = QTextEdit()
+            te.setFixedHeight(48)
+            lay.addWidget(te)
+            self.widgets.append(te)
+            if opts:
+                lay.addWidget(QLabel("参考答案：" + "、".join(opts)))
         elif t in ("multi_select",):
             self.mode = "multi"
             for o in opts:
@@ -195,7 +204,8 @@ def run_grind(client, targets, mode="auto", delay=0.0, do_exit=True, dry=False,
               fill_time=False, skip_done=True, include_done=False, on_progress=None):
     """刷课主循环：逐任务 取题→判分→(可选)提交→(可选)刷时长。返回逐任务结果列表。
 
-    跳过顺序：无 sco → 锁定(未 include_locked) → 已完成(未 include_done) → 口语交互(未关 skip_speaking)。
+    跳过顺序：无 sco → 锁定(未 include_locked，默认跳过) → 已完成(未 include_done) → 口语交互(未关 skip_speaking)。
+    完成判定 = 用时/分数标记 且 非锁定（与平台口径 253=278-25 一致）。
     - skip_done=True（默认）：已完成（目录带"用时 M:SS"/"NN 分"）的任务跳过。
     - fill_time=True：未被跳过且非 dry 时按推算秒数刷学习时长。
     """

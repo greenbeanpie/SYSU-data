@@ -121,8 +121,10 @@ class WeLearnClient:
                 g = re.search(r"ITEM-[0-9a-fA-F-]+", oc or "") or \
                     re.search(r"(ITEM-[0-9a-fA-F-]+)", li.get("id") or "")
                 raw_text = re.sub(r"\s+", " ", li.get_text(" "))
-                t_done = bool(re.search(r"用时\s*\d+:\d+", raw_text)) or \
-                    bool(re.search(r"\d+\s*分", raw_text))
+                # 完成判定：用时/分数标记 且 非锁定（锁定 li 也带用时标记，
+                # 平台口径把锁定计为未完成：253 = 278 - 25）
+                t_done = (bool(re.search(r"用时\s*\d+:\d+", raw_text)) or
+                          bool(re.search(r"\d+\s*分", raw_text))) and not locked
                 tname = raw_text.split(" 开始学习")[0].strip()
                 if tname and (g.group(0) if g else tname) not in seen:
                     seen.add(g.group(0) if g else tname)
@@ -276,6 +278,10 @@ def grade(item: dict, learner) -> tuple[bool, str]:
         got = norm(learner[0] if isinstance(learner, list) and learner else learner)[:1]
         ok = bool(expected) and norm(expected[0])[:1] == got
         return ok, got.upper()
+    if t == "free_response":
+        got = str(learner if not isinstance(learner, list)
+                  else (learner[0] if learner else "")).strip()
+        return bool(got), got
     if t == "multi_select":
         got = sorted(norm(x) for x in (learner if isinstance(learner, list) else [learner]))
         exp = sorted(norm(x) for x in expected)
@@ -290,7 +296,8 @@ def grade(item: dict, learner) -> tuple[bool, str]:
     return ok, str(learner)
 
 
-SCORM_TYPE = {"fill_blank": "fill_in", "multi_select": "choice", "phrase_choice": "choice",
+SCORM_TYPE = {"fill_blank": "fill_in", "free_response": "fill_in",
+              "multi_select": "choice", "phrase_choice": "choice",
               "indexed_choice": "choice", "true_false": "true-false",
               "true_false_not_mentioned": "true-false"}
 
@@ -319,6 +326,12 @@ def auto_answer(item: dict):
     val = item.get("answers") or ([item["answer"]] if item.get("answer") else [])
     if t in ("true_false", "true_false_not_mentioned"):
         return [str(val[0])[0].upper()] if val else ""
+    if t == "free_response":
+        ans = str(val[0]) if val else ""
+        m = re.search(r"\(e\.g\.\s*(.+?)\)\s*$", ans)
+        if m:
+            return m.group(1)
+        return re.sub(r"^Answers will vary\.\s*", "", ans) or "answer"
     if isinstance(val, list):
         return val
     return val[0] if val else ""
