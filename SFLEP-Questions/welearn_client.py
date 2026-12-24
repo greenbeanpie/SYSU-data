@@ -182,8 +182,9 @@ class WeLearnClient:
         n = sum(len(s.get("questions", [])) for s in parsed.get("sections", []))
         if re.search(r"<et-(recording|speak|record)\b|read aloud|recite|朗读|口语", html, re.I):
             return True, "录音/口语标记"
-        if n == 0 and ("<et-blank block>" in html or "<et-audio" in html):
+        if n == 0 and "<et-blank block>" in html:
             return True, "自由应答/交互页（0 可判分题）"
+        # 纯 et-audio/et-video 的 0 题页 = 材料/阅读页，不是口语交互
         return False, ""
 
     @staticmethod

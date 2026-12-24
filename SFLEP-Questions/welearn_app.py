@@ -692,10 +692,10 @@ class MainWindow(QMainWindow):
 
     def load_task(self, task):
         cid = self.cur_book or int(self.client.vars.get("courseid") or 0)
-        classid = int(self.client.vars.get("classid") or 0)
+        classid = int(self.client.vars.get("classid") or 0)   # 211 等课 classid=0 合法
         uid = int(self.client.vars.get("userid") or 0)
-        if not (cid and classid and uid and task.get("sco")):
-            self.status.setText("缺少 cid/classid/uid/sco，请先点书本展开单元")
+        if not (cid and uid and task.get("sco")):
+            self.status.setText("缺少 cid/uid/sco，请先点书本展开单元")
             return
         if getattr(self, "_busy_task", None) == task["sco"]:
             return
@@ -722,7 +722,7 @@ class MainWindow(QMainWindow):
                     " padding:8px; color:#7a5c00;")
                 self.page_lay.insertWidget(0, lbl)
             if not self.blocks and not sp:
-                info = QLabel("该任务页无可判分题（非口语类空页）。")
+                info = QLabel("该任务页为材料/阅读页（无判分题），刷课跳过。")
                 info.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 info.setStyleSheet("color:#909090;")
                 self.page_lay.addWidget(info)
