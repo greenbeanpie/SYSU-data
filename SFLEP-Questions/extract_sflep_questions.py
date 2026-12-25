@@ -214,6 +214,8 @@ class SectionParser:
             # The 6/1-2-2 sample uses two summary paragraphs wrapped in
             # <div noinput> rather than an <ol> or <table>.
             "div": self._parse_fill_div,
+            # 内联 et-blank（答案即空白内容）的 <p>：词汇配对/看图填标等页
+            "p": self._parse_p_fill,
         }
         self.question_matchers: dict[str, Callable[[ElementNode], bool]] = {
             "et-choice": lambda node: True,
@@ -228,6 +230,8 @@ class SectionParser:
             or any(descendants(node, "et-blank"))
             or any(descendants(node, "et-select")),
             "div": lambda node: "noinput" in node.attrs,
+            "p": lambda node: (any(descendants(node, "et-blank")) or
+                               any(descendants(node, "et-select"))),
         }
         self.metadata_handlers: dict[str, Callable[[ElementNode], None]] = {
             "h3": self._set_subsection,
@@ -339,14 +343,34 @@ class SectionParser:
             self._append_indexed_choice(stem, options, numeric_keys, node.attrs)
             return
 
-        if key not in LETTERS:
+        # 选项可能多于 4 个（键到 J 等）：按实际长度动态生成字母表
+        letters = [k.strip() for k in key.split(",") if k.strip()]
+        nlet = len(options)
+        for k in letters:
+            if k and k.isalpha():
+                nlet = max(nlet, ord(k.upper()) - 64)
+        L = "".join(chr(65 + i) for i in range(nlet))
+
+        if len(letters) > 1 and all(p in L for p in letters):
+            answers = [options[L.index(p)] for p in letters
+                       if L.index(p) < len(options)]
+            self._append_question({
+                "type": "multi_select",
+                "question": stem,
+                "options": dict(zip(L, options)),
+                "answer": answers,
+                "answers": answers,
+                "answer_text": ", ".join(answers),
+            })
+            return
+        if key not in L:
             raise ValueError(f"Invalid or missing answer key: {key!r}")
-        if not options or LETTERS.index(key) >= len(options):
+        if not options or L.index(key) >= len(options):
             raise ValueError(f"Answer {key!r} is unavailable among {len(options)} options")
-        answer = options[LETTERS.index(key)]
+        answer = options[L.index(key)]
         question: dict[str, Any] = {
             "question": stem,
-            "options": dict(zip(LETTERS, options)),
+            "options": dict(zip(L, options)),
             "answer": key,
             "answer_text": answer,
         }
@@ -459,6 +483,21 @@ class SectionParser:
             if line.strip()
         )
 
+    def _parse_p_fill(self, node: ElementNode) -> None:
+        # et-mobile-only 与 et-web-only 常并存同一段落：有 web-only 版本时跳过
+        # mobile-only 副本，避免重复题
+        anc = node.parent
+        while anc is not None:
+            if anc.tag == "et-mobile-only":
+                par = anc.parent
+                if par is not None and any(
+                        any(descendants(sib, "et-blank"))
+                        for sib in element_children(par, "et-web-only")):
+                    return
+                break
+            anc = anc.parent
+        self._parse_fill_item(node, mode="list")
+
     def _parse_fill_div(self, node: ElementNode) -> None:
         """Parse summary-style fill-in questions stored in <div noinput>.
 
@@ -514,6 +553,8 @@ class SectionParser:
             )
         else:
             paragraph_nodes = list(descendants(node, "p"))
+            if not paragraph_nodes and node.tag == "p":
+                paragraph_nodes = [node]   # _parse_p_fill 直接以 <p> 为节点
             paragraphs = [
                 clean_text(text_with_tokens(paragraph, state))
                 for paragraph in paragraph_nodes
