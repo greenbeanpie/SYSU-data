@@ -97,3 +97,15 @@
   ② `--time-only` 纯 API 补时长（真实停留+心跳+exit，WAF 返回 HTML 时重试）。
 - 站点 JS 全量存档阅读：StudyCourse.aspx 内联脚本 3717 行 + script/lms.js 1743 行
   （/tmp/inline.js、/tmp/wjs_8.js）。
+
+### 总进度 / 单元环 / APP  radio 的口径（续）
+
+- 课程卡「已学 X%」= `/ajax/authCourse.aspx?action=gmc` 的 `clist[].per`（要带
+  Referer，否则 ret 1001）。补记录后 3615/3193 均 per=100。
+- 课程页每单元 `div.progress_fix`「已完成 X/Y」分母不含锁定；分子 = 有学习记录。
+- StudyCourse 侧栏环（APP 同源）`DisplayUnitProgress(...)`：聚合有**延迟**（观测
+  89→93→100 跨数十分钟）；分子信号 = 记录存在且 `cmi.score.scaled>0`
+  （scaled=0 的任务不计入，哪怕有记录/有用时/完成状态）。
+- 因此刷课收尾要做三件事：① 有题页带答案键提交；② 0 题页空报文建记录；
+  ③ 对保存记录 scaled=0 的任务补交（dummy 或真答案）+ exit crate=100 把
+  scaled 刷成 100；④ 用时 = 心跳+exit（见上）。环/卡片的延迟属服务端聚合。
