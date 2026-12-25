@@ -200,6 +200,130 @@ def visit(cid, ws_url, sco, wait):
             pass
 
 
+def v7_comment(client, uid, cid, sco):
+    """getscoinfo_v7 的 comment（保存的学习记录 JSON 串）；无记录返回 None。"""
+    r = client.get(client.base + "/Ajax/SCO.aspx", params={
+        "uid": str(uid), "action": "getscoinfo_v7", "cid": str(cid),
+        "scoid": sco, "nocache": "1"})
+    try:
+        d = r.json()
+    except ValueError:
+        return None
+    if d.get("ret") != 0:
+        return None
+    return d.get("comment") or ""
+
+
+def _commit_one(client, cid, classid, uid, sco, wait=7, crate="100"):
+    """提交+心跳+exit 落库（与站点 EndSCO 同构：心跳攒秒、exit 落库）。"""
+    import time as _t
+    client.start_sco(cid, classid, uid, sco)
+    client.get(client.base + "/Ajax/SCO.aspx", params={
+        "uid": str(uid), "action": "getscoinfo_v7", "cid": str(cid),
+        "scoid": sco, "nocache": "1"})
+    _t.sleep(wait)
+    form = {"action": "keepsco_with_getticket_with_updatecmitime", "uid": str(uid),
+            "cid": str(cid), "scoid": sco, "session_time": "0", "total_time": "0",
+            "timelimitsec": "900", "endcaltime": "false", "nocache": str(_t.time())}
+    client.s.post(client.base + "/Ajax/SCO.aspx", params={"uid": str(uid)},
+                  data=form, timeout=30)
+    _t.sleep(2)
+    for _ in range(3):  # WAF 偶发 HTML，JSON 校验重试
+        form = {"action": "savescoinfo160928", "cid": str(cid), "scoid": sco,
+                "uid": str(uid), "progress": "1", "crate": crate, "tid": "-1",
+                "status": "unknown", "cstatus": "completed", "trycount": "0",
+                "endcaltime": "false", "nocache": str(_t.time())}
+        rr = client.s.post(client.base + "/Ajax/SCO.aspx",
+                           params={"uid": str(uid)}, data=form, timeout=30)
+        try:
+            if rr.json().get("ret") == 0:
+                return True
+        except ValueError:
+            pass
+        _t.sleep(2)
+    return False
+
+
+def _answers_for(client, cid, classid, sco):
+    try:
+        du, ro, html, parsed = client.fetch_sco(cid, classid, sco)
+        qs = [q for q in wc.flatten_questions(parsed) if q.get("type") != "example"]
+        inter = []
+        for q in qs:
+            ok, resp = wc.grade(q, wc.auto_answer(q))
+            inter.append({"type": wc.SCORM_TYPE.get(q.get("type"), "fill_in"),
+                          "learner_response": resp, "ok": ok})
+        return inter
+    except Exception:
+        return []
+
+
+def fix_records(client, cids, workers, fill):
+    """阶段①：无学习记录（v7 ret!=0，含锁定）的任务建记录+补时长。"""
+    jobs = []
+    for cid in cids:
+        v, units = client.course_info(cid)
+        uid, classid = int(v["userid"]), int(v["classid"])
+        for x in units:
+            for t in x["tasks"]:
+                if t.get("sco") and v7_comment(client, uid, cid, t["sco"]) is None:
+                    jobs.append((cid, uid, classid, x["name"], t["name"], t["sco"]))
+    log(f"无记录待补：{len(jobs)}")
+
+    def one(j):
+        cid, uid, classid, un, tn, sco = j
+        inter = _answers_for(client, cid, classid, sco)
+        tot, cor = len(inter), sum(1 for i in inter if i["ok"])
+        client.start_sco(cid, classid, uid, sco)
+        r = client.submit(cid, classid, uid, sco,
+                          wc.build_payload(sco, inter, tot, cor, 0))
+        ok = _commit_one(client, cid, classid, uid, sco, wait=fill,
+                         crate=str(round(cor / tot * 100)) if tot else "0")
+        return f"{un[:12]}/{tn[:26]} {cor}/{tot} submit={r.get('ret')} commit={ok}"
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for line in ex.map(one, jobs):
+            log("[fix-rec] " + line)
+
+
+def fix_score(client, cids, workers, fill):
+    """阶段②：保存记录 score.scaled != 100 的任务补交（真答案或 dummy）刷成 100。"""
+    jobs = []
+    for cid in cids:
+        v, units = client.course_info(cid)
+        uid, classid = int(v["userid"]), int(v["classid"])
+        for x in units:
+            for t in x["tasks"]:
+                if not t.get("sco"):
+                    continue
+                cm = v7_comment(client, uid, cid, t["sco"])
+                if cm is None:
+                    continue
+                try:
+                    scaled = json.loads(cm).get("cmi", {}).get("score", {}).get("scaled")
+                except ValueError:
+                    scaled = "?"
+                if scaled != "100":
+                    jobs.append((cid, uid, classid, x["name"], t["name"], t["sco"]))
+    log(f"scaled!=100 待补：{len(jobs)}")
+
+    def one(j):
+        cid, uid, classid, un, tn, sco = j
+        inter = _answers_for(client, cid, classid, sco)
+        if not inter:
+            inter = [{"type": "fill_in", "learner_response": "completed", "ok": True}]
+        tot, cor = len(inter), sum(1 for i in inter if i["ok"])
+        client.start_sco(cid, classid, uid, sco)
+        client.submit(cid, classid, uid, sco,
+                      wc.build_payload(sco, inter, tot, cor, 0))
+        ok = _commit_one(client, cid, classid, uid, sco, wait=fill, crate="100")
+        return f"{un[:12]}/{tn[:26]} {cor}/{tot} commit={ok}"
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        for line in ex.map(one, jobs):
+            log("[fix-score] " + line)
+
+
 def unit_bars(client, cid):
     from bs4 import BeautifulSoup
     import re
@@ -223,10 +347,23 @@ def main():
     ap.add_argument("--cookie", default="/tmp/cookie_str.txt")
     ap.add_argument("--time-only", action="store_true",
                     help="只跑访问段：给 用时 00:00 的非锁定任务补时长")
+    ap.add_argument("--fix-records", action="store_true",
+                    help="给无学习记录（v7 ret!=0，含锁定）的任务建记录+补时长")
+    ap.add_argument("--fix-score", action="store_true",
+                    help="把保存记录 score.scaled!=100 的任务补成交100")
     args = ap.parse_args()
 
     client = wc.WeLearnClient(open(args.cookie).read().strip())
     cids = args.cid or [b["cid"] for b in client.books()]
+    if args.fix_records or args.fix_score:
+        if args.fix_records:
+            fix_records(client, cids, args.workers, args.visit_seconds or 7)
+        if args.fix_score:
+            fix_score(client, cids, args.workers, args.visit_seconds or 7)
+        for cid in cids:
+            bars = unit_bars(client, cid)
+            log(f"cid={cid} 单元进度：{sum(a for a, _ in bars)}/{sum(b for _, b in bars)}")
+        return
     targets = []
     for cid in cids:
         v, units = client.course_info(cid)

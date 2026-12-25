@@ -109,3 +109,21 @@
 - 因此刷课收尾要做三件事：① 有题页带答案键提交；② 0 题页空报文建记录；
   ③ 对保存记录 scaled=0 的任务补交（dummy 或真答案）+ exit crate=100 把
   scaled 刷成 100；④ 用时 = 心跳+exit（见上）。环/卡片的延迟属服务端聚合。
+
+
+### 仓库工具一览（最终）
+
+- `welearn_client.py`：cookie 鉴权 + 全部接口（books/course_info/fetch_sco/
+  start_sco/submit[isend]/submit_exit/update_time…）+ 解析/判分/自动答案。
+- `welearn_app.py`：PyQt6 GUI（粘贴 cookie、单任务提交、刷课对话框、媒体播放）。
+- `welearn_cli.py`：命令行刷课/提交/查目录。
+- `welearn_grind_cdp.py`：批量刷课主入口。
+  - 默认：API 提交段（有题带答案键、0 题空报文建记录）+ 页面访问段（备用）；
+  - `--time-only`：纯 API 补时长（分段停留+心跳+exit，5s 档实测落库 00:0X）；
+  - `--fix-records`：给无学习记录（v7 ret!=0，含锁定）的任务建记录+补时长；
+  - `--fix-score`：把保存记录 `score.scaled != 100` 的任务补交（真答案/dummy）
+    + exit crate=100 刷成 100（环/APP 完成信号看 scaled>0）。
+  - 两阶段可叠加：`--fix-records --fix-score`。
+- `mock_welearn_server.py` + `test_grind_mock.py`：不碰真实账号的 13 步回归。
+- `test_real_submit.py`：真实账号单任务提交自检。
+- `a11y_helper.py`：AT-SPI 树 dump/act（GUI 无障碍操作）。
