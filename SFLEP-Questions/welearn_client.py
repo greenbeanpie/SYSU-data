@@ -208,7 +208,8 @@ class WeLearnClient:
     def submit(self, cid, classid, uid, sco, data_payload: str, action="setscoinfo") -> dict:
         self._throttle()
         form = {"action": action, "cid": str(cid), "scoid": sco, "uid": str(uid),
-                "tid": "-1", "data": data_payload, "nocache": str(time.time())}
+                "tid": "-1", "data": data_payload, "isend": "true",
+                "nocache": str(time.time())}
         r = self.s.post(f"{self.base}/Ajax/SCO.aspx", params={"uid": str(uid)}, data=form, timeout=30)
         r.raise_for_status()
         return self.json_of(r)

@@ -83,3 +83,17 @@
 | `mock_welearn_server.py` | 本地 mock 站点 |
 | `test_grind_mock.py` | mock 端到端测试（不触真实账号） |
 | `welearn_cli.md` / `welearn_api.md` | CLI 参数 / 接口文档 |
+
+## 完成度与用时的真实口径（逐行读站点 JS 后实证）
+
+- 课程页每单元「已完成：X/Y」：分母不含锁定任务；**分子 = 该 sco 存在学习记录**
+  （`getscoinfo_v7` ret 0；ret -1 = 无记录）。`setscoinfo` 即建记录——空报文也建。
+  页面 li 的「用时/分数」span 只是渲染标记，不是平台完成口径。
+- 「用时」落库链：`startsco160928` → `getscoinfo_v7` → 分段 `keepsco_with_getticket_
+  with_updatecmitime`（endcaltime=false，服务器按心跳间隔自计 seconds，间隔心跳
+  **本身不落库**）→ `savescoinfo160928`（exit）**才把累计 seconds 落库**，实时可见
+  （实测 6+2=8 → 00:08）。`updatecmitime` / setscoinfo 的 cmi.total_time 均不动用时。
+- 因此 `welearn_grind_cdp.py` 两段式：① API 提交（有题带答案键、0 题空报文建记录）；
+  ② `--time-only` 纯 API 补时长（真实停留+心跳+exit，WAF 返回 HTML 时重试）。
+- 站点 JS 全量存档阅读：StudyCourse.aspx 内联脚本 3717 行 + script/lms.js 1743 行
+  （/tmp/inline.js、/tmp/wjs_8.js）。

@@ -363,9 +363,11 @@ class SectionParser:
                 "answer_text": ", ".join(answers),
             })
             return
+        if not key or not options:
+            return  # key 缺失/无选项：跳过该题，不阻塞整页解析
         if key not in L:
             raise ValueError(f"Invalid or missing answer key: {key!r}")
-        if not options or L.index(key) >= len(options):
+        if L.index(key) >= len(options):
             raise ValueError(f"Answer {key!r} is unavailable among {len(options)} options")
         answer = options[L.index(key)]
         question: dict[str, Any] = {
