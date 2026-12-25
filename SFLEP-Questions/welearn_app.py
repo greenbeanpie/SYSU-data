@@ -172,7 +172,8 @@ class QuestionBlock(QGroupBox):
     def collect(self):
         m = self.mode
         if m == "fill":
-            return [w.text().strip() for w in self.widgets]
+            return [(w.toPlainText() if hasattr(w, "toPlainText") else w.text()).strip()
+                    for w in self.widgets]
         if m == "multi":
             return [w.text() for w in self.widgets if w.isChecked()]
         if m == "tf":
@@ -257,6 +258,8 @@ def run_grind(client, targets, mode="auto", delay=0.0, do_exit=True, dry=False,
                             inter = [{"type": SCORM_TYPE.get(g["type"], "fill_in"),
                                       "learner_response": g["response"], "ok": g["ok"]} for g in graded]
                             payload = build_payload(t["sco"], inter, total, correct, 60)
+                            client.start_sco(t["cid"], int(client.vars["classid"]),
+                                             int(client.vars["userid"]), t["sco"])
                             r = client.submit(t["cid"], int(client.vars["classid"]),
                                               int(client.vars["userid"]), t["sco"], payload)
                             rec["ret"] = f"setscoinfo:{r.get('ret')}"
@@ -774,8 +777,12 @@ class MainWindow(QMainWindow):
         def ok(d):
             self.status.setText(f"提交响应: {json.dumps(d, ensure_ascii=False)}")
 
-        self.run_async(self.client.submit, ok, None, self.cur["cid"], self.cur["classid"],
-                       self.cur["uid"], self.cur["sco"], payload)
+        def do():
+            self.client.start_sco(self.cur["cid"], self.cur["classid"],
+                                  self.cur["uid"], self.cur["sco"])
+            return self.client.submit(self.cur["cid"], self.cur["classid"],
+                                      self.cur["uid"], self.cur["sco"], payload)
+        self.run_async(do, ok, None)
 
     def do_exit(self):
         if not self.cur:

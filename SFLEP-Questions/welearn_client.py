@@ -193,6 +193,18 @@ class WeLearnClient:
                               str(item.get("question", "")), re.I))
 
     # -- 提交 --
+    def start_sco(self, cid, classid, uid, sco) -> dict:
+        """站点开任务先调 startsco160928 创建/激活 sco 对象；
+        缺它直接 setscoinfo 会 ret=3002 对象不存在。"""
+        self._throttle()
+        form = {"action": "startsco160928", "cid": str(cid), "scoid": sco,
+                "uid": str(uid), "classid": str(classid), "tid": "-1",
+                "nocache": str(time.time())}
+        r = self.s.post(f"{self.base}/Ajax/SCO.aspx", params={"uid": str(uid)},
+                        data=form, timeout=30)
+        r.raise_for_status()
+        return self.json_of(r)
+
     def submit(self, cid, classid, uid, sco, data_payload: str, action="setscoinfo") -> dict:
         self._throttle()
         form = {"action": action, "cid": str(cid), "scoid": sco, "uid": str(uid),

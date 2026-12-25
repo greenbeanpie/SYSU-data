@@ -199,6 +199,7 @@ def do_submit(client: WeLearnClient, vars_: dict, cid: int, sco: str, rows: list
              for r in rows]
     total, correct = len(inter), sum(1 for i in inter if i["ok"])
     payload = build_payload(sco, inter, total, correct, elapsed)
+    client.start_sco(cid, int(vars_["classid"]), int(vars_["userid"]), sco)
     return client.submit(cid, int(vars_["classid"]), int(vars_["userid"]), sco, payload)
 
 
